@@ -7,6 +7,8 @@
 <meta name="description" content="MB Apps Co. makes small, silly games and helpful apps for Android: Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count and Hush: Night Shift Escape.">
 <link rel="canonical" href="https://rajbb429.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" href="assets/teeter-smash.png">
 <meta name="theme-color" content="#1b1530">
 <meta property="og:type" content="website">
@@ -77,6 +79,38 @@ footer a{color:var(--muted)}
 footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wrap}
 @media (max-width:560px){nav a{margin-left:14px}nav a.hide{display:none}.hero{padding:56px 20px 40px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* Hush gets its own corner: a night-time security monitor, dark in both themes */
+.hush{grid-column:1/-1;margin-bottom:6px;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:0;background:#0b0a0e;color:#efe9dc;border:1px solid #2a2531;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(10,6,20,.35),0 0 0 1px rgba(255,90,74,.06);position:relative}
+.hush::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.6}
+.hush-cam{position:relative;display:block;overflow:hidden;background:#000;min-height:260px;border-right:1px solid #2a2531;--x:50%;--y:42%}
+.hush-cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(.3) contrast(1.12) brightness(.95)}
+.hush-torch{position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),transparent 0 95px,rgba(0,0,0,.72) 220px);transition:background .08s}
+.hush-osd,.hush-time{position:absolute;z-index:2;font:20px/1 VT323,ui-monospace,Menlo,monospace;letter-spacing:.06em;color:rgba(239,233,220,.85);text-shadow:0 0 6px rgba(0,0,0,.8)}
+.hush-osd{top:12px;left:14px;display:flex;flex-direction:column;gap:4px}
+.hush-osd .rec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b30;margin-right:6px;vertical-align:1px;box-shadow:0 0 8px #ff3b30;animation:hushRec 1.2s steps(2,end) infinite}
+.hush-time{bottom:12px;right:14px}
+@keyframes hushRec{50%{opacity:0}}
+.hush-body{padding:30px 30px 28px;position:relative;z-index:1;display:flex;flex-direction:column}
+.hush-kicker{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:#ff5a4a}
+.hush-kicker img{width:40px;height:40px;border-radius:11px;box-shadow:0 0 0 1px #2a2531,0 0 18px rgba(255,59,48,.25)}
+.hush h3{margin:0 0 10px;font:400 clamp(54px,7vw,76px)/.86 VT323,ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.hush h3 a{color:#efe9dc;text-decoration:none;text-shadow:0 0 22px rgba(232,215,124,.18)}
+.hush h3 span{display:block;font-size:.36em;letter-spacing:.32em;color:#e8d77c;margin-top:8px}
+.hush-hook{margin:6px 0 4px;font-size:19px;font-weight:600;color:#efe9dc}
+.hush-body p{color:#a59f92;margin:0 0 16px;font-size:15.5px}
+.hush-who{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hush-who li{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;background:#17141d;border:1px solid #2a2531;border-radius:99px;padding:6px 12px 6px 10px}
+.hush-who small{font-weight:500;color:#a59f92}
+.hush-who i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.hush-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:auto}
+.hush-play{display:inline-flex;align-items:center;gap:9px;background:#efe9dc;color:#0b0a0e;text-decoration:none;border-radius:12px;padding:11px 18px;font-weight:800;font-size:15px;transition:transform .15s}
+.hush-play:hover{transform:translateY(-2px)}
+.hush-play svg{width:18px;height:18px}
+.hush-more{color:#e8d77c;font-weight:700;font-size:15px;text-decoration:none}
+.hush-more:hover{text-decoration:underline}
+.hush a:focus-visible{outline-color:#e8d77c}
+@media (max-width:640px){.hush{grid-template-columns:1fr}.hush-cam{min-height:220px;border-right:0;border-bottom:1px solid #2a2531}.hush-body{padding:24px 22px}}
+@media (prefers-reduced-motion:reduce){.hush-osd .rec::before{animation:none}.hush-play{transition:none}}
 </style>
 </head>
 <body>
@@ -97,19 +131,35 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
   <h2>Our games and apps</h2>
   <p class="lead">Free on Android phones and tablets.</p>
   <div class="grid">
+    <article class="hush" aria-labelledby="hush-title">
+      <a class="hush-cam" href="hush/" tabindex="-1" aria-hidden="true">
+        <img src="assets/hush/cam.webp" alt="" width="420" height="667" loading="lazy">
+        <span class="hush-osd"><span>CAM 07</span><span class="rec">REC</span></span>
+        <span class="hush-time">03:14:07 AM</span>
+        <span class="hush-torch"></span>
+      </a>
+      <div class="hush-body">
+        <p class="hush-kicker"><img src="assets/hush.png" alt="" width="40" height="40"><span>New · Stealth horror</span></p>
+        <h3 id="hush-title"><a href="hush/">Hush<span>Night Shift Escape</span></a></h3>
+        <p class="hush-hook">Something else is working the night shift.</p>
+        <p>Find the key and get out across 18 dark floors. Don't run. Don't make a sound.</p>
+        <ul class="hush-who" aria-label="The creatures">
+          <li><i style="--c:#b07cff"></i>The Listener <small>hears you run</small></li>
+          <li><i style="--c:#ff9a3a"></i>The Stalker <small>sees straight ahead</small></li>
+          <li><i style="--c:#efe9dc"></i>The Watcher <small>moves in the dark</small></li>
+        </ul>
+        <div class="hush-cta">
+          <a class="hush-play" href="https://play.google.com/store/apps/details?id=com.hushnightshift.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+          <a class="hush-more" href="hush/">Step inside <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
     <article class="card">
       <a class="icon" href="screen-distance/"><img src="assets/screen-distance.png" alt="Screen Distance for Android icon" width="84" height="84"></a>
       <div class="tags"><span class="tag new">New</span><span class="tag">Eye health</span><span class="tag">Family</span></div>
       <h3><a href="screen-distance/" style="color:inherit;text-decoration:none">Screen Distance for Android</a></h3>
       <p>Gently reminds you to hold your phone further away when it's too close to your eyes. Private and on-device, with no internet access.</p>
       <div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=com.screendistance.android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small" href="screen-distance/">More about Screen Distance</a></div>
-    </article>
-    <article class="card">
-      <a class="icon" href="hush/"><img src="assets/hush.png" alt="Hush: Night Shift Escape icon" width="84" height="84"></a>
-      <div class="tags"><span class="tag new">New</span><span class="tag">Horror</span><span class="tag">Stealth</span></div>
-      <h3><a href="hush/" style="color:inherit;text-decoration:none">Hush: Night Shift Escape</a></h3>
-      <p>A stealth horror maze. Sneak past three creatures across 18 dark floors, find the key and escape. Don't make a sound.</p>
-      <div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=com.hushnightshift.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small" href="hush/">More about Hush</a></div>
     </article>
     <article class="card">
       <div class="icon"><img src="assets/teeter-smash.png" alt="Teeter Smash icon" width="84" height="84"></div>
@@ -158,5 +208,12 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
   <span>© 2026 MB Apps Co. All rights reserved.</span>
   <ul aria-label="Privacy policies"><li><a href="teeter-smash/privacy-policy.html">Teeter Smash privacy</a></li><li><a href="fart-together/privacy-policy.html">Fart, Race, Laugh Together privacy</a></li><li><a href="box-count/privacy-policy.html">Box Count privacy</a></li><li><a href="hush/privacy-policy.html">Hush privacy</a></li><li><a href="screen-distance/privacy-policy.html">Screen Distance privacy</a></li></ul>
 </div></footer>
+<script>
+document.querySelectorAll('.hush-cam').forEach(cam => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cam.addEventListener('pointermove', e => { const r = cam.getBoundingClientRect(); cam.style.setProperty('--x', (e.clientX - r.left) + 'px'); cam.style.setProperty('--y', (e.clientY - r.top) + 'px'); });
+  cam.addEventListener('pointerleave', () => { cam.style.removeProperty('--x'); cam.style.removeProperty('--y'); });
+});
+</script>
 </body>
 </html>
