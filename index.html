@@ -21,7 +21,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://rajbb429.github.io/#org","name":"MB Apps Co.","url":"https://rajbb429.github.io/","logo":"https://rajbb429.github.io/assets/logo.svg","email":"mbapps.co@gmail.com"},
- {"@type":"MobileApplication","name":"Teeter Smash: Food Pile Blast","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.teetersmash.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
+ {"@type":"MobileApplication","name":"Teeter Smash: Food Pile Blast","url":"https://rajbb429.github.io/teeter-smash/","image":"https://rajbb429.github.io/assets/teeter-smash.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.teetersmash.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Fart, Race, Laugh Together","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.fartogether.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Box Count","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Screen Distance for Android","url":"https://rajbb429.github.io/screen-distance/","image":"https://rajbb429.github.io/assets/screen-distance.png","operatingSystem":"Android","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.screendistance.android","publisher":{"@id":"https://rajbb429.github.io/#org"}},
@@ -142,6 +142,36 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
   .sd .links a.sd-more{color:#8fb7ff}
 }
 @media (prefers-reduced-motion:reduce){.sd-phone,.sd-read .ok,.sd-read .bad{animation:none}}
+/* Teeter Smash: a picnic table under a blue sky, with a ball on its way into the pile */
+@font-face{font-family:"Lilita One";src:url(teeter-smash/fonts/lilita-one-400.woff2) format("woff2");font-display:swap}
+.ts{display:flex;flex-direction:column;background:#fff7ea;color:#2b1d3a;border:3px solid #2b1d3a;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 #2b1d3a}
+.ts-sky{position:relative;display:block;height:138px;overflow:hidden;background:linear-gradient(#3f9cff,#9fd6ff)}
+.ts-cloud{position:absolute;top:18px;right:22px;width:64px;height:20px;background:#fff;border-radius:99px;opacity:.9}
+.ts-cloud::before{content:"";position:absolute;width:30px;height:30px;left:12px;bottom:6px;background:#fff;border-radius:50%}
+.ts-cloth{position:absolute;left:0;right:0;bottom:0;height:30px;background-color:#fff;background-image:linear-gradient(90deg,rgba(232,69,76,.6) 50%,transparent 50%),linear-gradient(rgba(232,69,76,.6) 50%,transparent 50%);background-size:14px 14px;border-top:3px solid #2b1d3a}
+.ts-pile{position:absolute;bottom:30px;left:50%;width:96px;display:flex;flex-wrap:wrap-reverse;justify-content:center;font-size:26px;line-height:30px;transform:translateX(-10%)}
+.ts-pile i{font-style:normal;width:32px;text-align:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.ts-ball{position:absolute;bottom:62px;left:6%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a7f95,#1d2033 70%);box-shadow:-14px 4px 0 -6px rgba(255,255,255,.6),-26px 7px 0 -8px rgba(255,255,255,.4)}
+.ts:hover .ts-ball{animation:tsFire .7s ease-in forwards}
+.ts:hover .ts-pile i:nth-child(3n+1){transform:translate(26px,-18px) rotate(40deg)}
+.ts:hover .ts-pile i:nth-child(3n+2){transform:translate(40px,-34px) rotate(-60deg)}
+.ts:hover .ts-pile i:nth-child(3n){transform:translate(14px,-8px) rotate(20deg)}
+@keyframes tsFire{to{left:52%;opacity:0}}
+.ts-icon{position:absolute;left:20px;bottom:-3px;width:64px;height:64px;border-radius:16px 16px 0 0;border:3px solid #2b1d3a;border-bottom:0}
+.ts-body{padding:16px 22px 22px;display:flex;flex-direction:column;flex:1}
+.ts-kicker{margin:0 0 6px;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#e8454c}
+.ts h3{margin:0 0 8px;font:400 34px/.95 "Lilita One",system-ui,sans-serif;letter-spacing:.5px}
+.ts h3 a{color:#fff;text-decoration:none;-webkit-text-stroke:7px #2b1d3a;paint-order:stroke fill}
+.ts h3 span{display:block;font-size:.55em;color:#ffc83a;margin-top:4px}
+.ts-body p{color:#6a5a7a;margin:0 0 16px;font-size:15px;flex:1}
+.ts-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ts-play{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#7fdc3f,#3ea21c);color:#fff;text-decoration:none;border-radius:12px;border:2px solid #2f7a12;padding:7px 14px;font-weight:800;font-size:14px;box-shadow:0 4px 0 #1d5a0c;transition:transform .12s}
+.ts-play:hover{transform:translateY(-2px)}
+.ts-play svg{width:18px;height:18px}
+.ts-more{color:#2b1d3a;font-weight:800;font-size:13px;text-decoration:none}
+.ts-more:hover{text-decoration:underline}
+@media (prefers-color-scheme:dark){.ts{border-color:#000;box-shadow:0 6px 0 #000}}
+@media (prefers-reduced-motion:reduce){.ts:hover .ts-ball{animation:none}.ts-pile i{transition:none}.ts-play{transition:none}}
 </style>
 </head>
 <body>
@@ -196,12 +226,23 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
         </div>
       </div>
     </article>
-    <article class="card">
-      <div class="icon"><img src="assets/teeter-smash.png" alt="Teeter Smash icon" width="84" height="84"></div>
-      <div class="tags"><span class="tag">Physics</span><span class="tag">Casual</span></div>
-      <h3>Teeter Smash: Food Pile Blast</h3>
-      <p>Fire a cannon at towering food piles and smash them off the table. Chain combos, 30 levels, endless mode and a weekly challenge.</p>
-      <div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=com.teetersmash.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small" href="teeter-smash/privacy-policy.html">Privacy policy</a></div>
+    <article class="ts" aria-labelledby="ts-title">
+      <a class="ts-sky" href="teeter-smash/" tabindex="-1" aria-hidden="true">
+        <span class="ts-cloud"></span>
+        <span class="ts-pile"><i>🍰</i><i>🥤</i><i>🍩</i><i>🍕</i><i>🍜</i><i>🧁</i><i>🍔</i><i>🌭</i><i>🥤</i></span>
+        <span class="ts-ball"></span>
+        <span class="ts-cloth"></span>
+        <img class="ts-icon" src="assets/teeter-smash.png" alt="" width="64" height="64">
+      </a>
+      <div class="ts-body">
+        <p class="ts-kicker">Physics smash · Weekly challenge</p>
+        <h3 id="ts-title"><a href="teeter-smash/">Teeter Smash<span>Food Pile Blast</span></a></h3>
+        <p>One cannon, one picnic table piled sky-high. Knock every last piece off, and don't break Grandma's china.</p>
+        <div class="ts-cta">
+          <a class="ts-play" href="https://play.google.com/store/apps/details?id=com.teetersmash.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
+          <a class="ts-more" href="teeter-smash/">Smash a pile <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </article>
     <article class="card">
       <div class="icon"><img src="assets/fart-race-laugh-together.png" alt="Fart, Race, Laugh Together icon" width="84" height="84"></div>
