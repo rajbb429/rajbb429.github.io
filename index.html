@@ -1,38 +1,154 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MB Apps Co.</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MB Apps Co. · Small, silly games for Android</title>
+<meta name="description" content="MB Apps Co. makes small, silly games for Android: Teeter Smash, Hippo Toot, Box Count and Hush: Night Shift Escape.">
+<link rel="canonical" href="https://rajbb429.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/teeter-smash.png">
+<meta name="theme-color" content="#1b1530">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MB Apps Co.">
+<meta property="og:title" content="MB Apps Co. · Small, silly games for Android">
+<meta property="og:description" content="Teeter Smash, Hippo Toot, Box Count and Hush: Night Shift Escape. Free on Google Play.">
+<meta property="og:url" content="https://rajbb429.github.io/">
+<meta property="og:image" content="https://rajbb429.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://rajbb429.github.io/#org","name":"MB Apps Co.","url":"https://rajbb429.github.io/","logo":"https://rajbb429.github.io/assets/logo.svg","email":"mbapps.co@gmail.com"},
+ {"@type":"MobileApplication","name":"Teeter Smash: Food Pile Blast","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.teetersmash.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
+ {"@type":"MobileApplication","name":"Hippo Toot","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.fartogether.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
+ {"@type":"MobileApplication","name":"Box Count","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount","publisher":{"@id":"https://rajbb429.github.io/#org"}},
+ {"@type":"MobileApplication","name":"Hush: Night Shift Escape","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.hushnightshift.game","publisher":{"@id":"https://rajbb429.github.io/#org"}}
+]}
+</script>
 <style>
-:root{--bg:#fff;--fg:#1E142E;--link:#2f7fd0}
-@media (prefers-color-scheme:dark){:root{--bg:#151020;--fg:#eee;--link:#7fb8ff}}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:32px 16px 64px;line-height:1.6;color:var(--fg);background:var(--bg)}
-h1{font-size:1.8rem;margin-bottom:.2rem}h2{font-size:1.2rem;margin-top:2rem}a{color:var(--link)}
-</style></head><body>
-<h1>MB Apps Co.</h1>
-<p>Small, silly games and apps for Android.</p>
-<h2>Teeter Smash: Food Pile Blast</h2>
-<p>Smash towering food piles off the table with a cannon. Physics chaos, chain combos, 30 levels, endless mode and a new weekly challenge every Monday.</p>
-<ul>
-<li><a href="https://play.google.com/store/apps/details?id=com.teetersmash.game">Get it on Google Play</a></li>
-<li><a href="teeter-smash/privacy-policy.html">Privacy policy</a></li>
-</ul>
-<h2>Hippo Toot</h2>
-<p>Steer an inflatable tube down wild rivers by farting, solo or online with friends.</p>
-<ul>
-<li><a href="https://play.google.com/store/apps/details?id=com.fartogether.game">Get it on Google Play</a></li>
-<li><a href="fart-together/privacy-policy.html">Privacy policy</a></li>
-</ul>
-<h2>Box Count</h2>
-<p>Crates flash for half a second. Count them all before your friend does, or take the daily eye test. On phones and Android TV.</p>
-<ul>
-<li><a href="https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount">Get it on Google Play</a></li>
-<li><a href="box-count/privacy-policy.html">Privacy policy</a></li>
-</ul>
-<h2>Hush: Night Shift Escape</h2>
-<p>A stealth horror maze. Sneak through dark halls, find the key and escape, and don't make a sound: something is listening.</p>
-<ul>
-<li><a href="https://play.google.com/store/apps/details?id=com.hushnightshift.game">Get it on Google Play</a></li>
-<li><a href="hush/privacy-policy.html">Privacy policy</a></li>
-</ul>
-<h2>Contact</h2>
-<p><a href="mailto:mbapps.co@gmail.com">mbapps.co@gmail.com</a></p>
-</body></html>
+:root{--bg:#fbf9ff;--surface:#fff;--ink:#1b1530;--muted:#5d5873;--line:#e8e4f2;--accent:#7b4dff;--accent2:#ff7a59;--shadow:0 10px 30px rgba(27,21,48,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#120e20;--surface:#1c1730;--ink:#f1eefb;--muted:#aba5c4;--line:#2d2645;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 14px;border-radius:8px;z-index:10}.skip:focus{left:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;margin-left:22px;font-size:15px}nav a:hover{color:var(--ink)}
+.hero{padding:84px 20px 64px;text-align:center}
+.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:600px;margin:0 auto 30px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px;font-size:15px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:56px 0}
+h2{font-size:clamp(26px,3.5vw,34px);margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.icon{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;font-size:44px;margin-bottom:16px;box-shadow:0 6px 16px rgba(0,0,0,.15);overflow:hidden}
+.icon img{width:100%;height:100%}
+.card h3{margin:0 0 6px;font-size:20px;line-height:1.25}
+.card p{margin:0 0 14px;color:var(--muted);font-size:15px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:12px;font-weight:700;color:var(--muted);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:3px 9px;border-radius:99px}
+.new{color:#fff;background:var(--accent2)}
+.card .links{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card .links a.small{font-size:13px;color:var(--muted)}
+.play{display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;text-decoration:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px}
+.play svg{width:18px;height:18px}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.about div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.about b{display:block;font-size:17px;margin-bottom:4px}.about span{color:var(--muted);font-size:15px}
+.contact{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border-radius:26px;padding:40px 28px;text-align:center}
+.contact h2{color:#fff}.contact p{opacity:.92;margin:0 0 22px}
+.contact .btn{background:#fff;color:#1b1530}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wrap}
+@media (max-width:560px){nav a{margin-left:14px}nav a.hide{display:none}.hero{padding:56px 20px 40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="34" height="34">MB Apps Co.</a>
+  <nav aria-label="Main"><a href="#games">Games</a><a class="hide" href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="main">
+<div class="wrap hero">
+  <h1>Small, silly games <span>for Android</span></h1>
+  <p>We make quick, funny games you can pick up in a minute and play for an hour. Free on Google Play.</p>
+  <div class="row"><a class="btn" href="#games">See our games</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+</div>
+
+<section id="games"><div class="wrap">
+  <h2>Our games</h2>
+  <p class="lead">Free to play on Android phones and tablets.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="icon"><img src="assets/teeter-smash.png" alt="Teeter Smash icon" width="84" height="84"></div>
+      <div class="tags"><span class="tag new">New</span><span class="tag">Physics</span><span class="tag">Casual</span></div>
+      <h3>Teeter Smash: Food Pile Blast</h3>
+      <p>Fire a cannon at towering food piles and smash them off the table. Chain combos, 30 levels, endless mode and a weekly challenge.</p>
+      <div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=com.teetersmash.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small" href="teeter-smash/privacy-policy.html">Privacy policy</a></div>
+    </article>
+    <article class="card">
+      <div class="icon" style="background:linear-gradient(135deg,#7fd0f2,#3a8fd8)" aria-hidden="true">🦛</div>
+      <div class="tags"><span class="tag">Party</span><span class="tag">Online</span></div>
+      <h3>Hippo Toot</h3>
+      <p>Steer an inflatable tube down wild rivers by farting, solo or online with friends.</p>
+      <div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=com.fartogether.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small" href="fart-together/privacy-policy.html">Privacy policy</a></div>
+    </article>
+    <article class="card">
+      <div class="icon" style="background:linear-gradient(135deg,#ffd35a,#ff9a3a)" aria-hidden="true">📦</div>
+      <div class="tags"><span class="tag">Brain</span><span class="tag">Android TV</span></div>
+      <h3>Box Count</h3>
+      <p>Crates flash for half a second. Count them all before your friend does, or take the daily eye test.</p>
+      <div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small" href="box-count/privacy-policy.html">Privacy policy</a></div>
+    </article>
+    <article class="card">
+      <div class="icon" style="background:linear-gradient(135deg,#2a2440,#0d0b16)" aria-hidden="true">🔦</div>
+      <div class="tags"><span class="tag">Horror</span><span class="tag">Stealth</span></div>
+      <h3>Hush: Night Shift Escape</h3>
+      <p>A stealth horror maze. Sneak through dark halls, find the key and escape, and don't make a sound.</p>
+      <div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=com.hushnightshift.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small" href="hush/privacy-policy.html">Privacy policy</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>About us</h2>
+  <p class="lead">MB Apps Co. is a small independent studio making light-hearted games for Android.</p>
+  <div class="about">
+    <div><b>Quick to play</b><span>Every game is built to be fun within the first minute.</span></div>
+    <div><b>Fair and free</b><span>Free to download. Ads are optional rewards, and purchases are never needed to win.</span></div>
+    <div><b>Privacy first</b><span>No accounts and no personal data collected by us. Each game has its own clear privacy policy.</span></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>Get in touch</h2>
+    <p>Questions, bug reports, ideas or business enquiries. We usually reply within two working days.</p>
+    <a class="btn" href="mailto:mbapps.co@gmail.com">mbapps.co@gmail.com</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 MB Apps Co. All rights reserved.</span>
+  <ul aria-label="Privacy policies"><li><a href="teeter-smash/privacy-policy.html">Teeter Smash privacy</a></li><li><a href="fart-together/privacy-policy.html">Hippo Toot privacy</a></li><li><a href="box-count/privacy-policy.html">Box Count privacy</a></li><li><a href="hush/privacy-policy.html">Hush privacy</a></li></ul>
+</div></footer>
+</body>
+</html>
