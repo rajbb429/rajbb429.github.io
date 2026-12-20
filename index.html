@@ -79,37 +79,34 @@ footer a{color:var(--muted)}
 footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wrap}
 @media (max-width:560px){nav a{margin-left:14px}nav a.hide{display:none}.hero{padding:56px 20px 40px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-/* Hush gets its own corner: a night-time security monitor, dark in both themes */
-.hush{grid-column:1/-1;margin-bottom:6px;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:0;background:#0b0a0e;color:#efe9dc;border:1px solid #2a2531;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(10,6,20,.35),0 0 0 1px rgba(255,90,74,.06);position:relative}
-.hush::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.6}
-.hush-cam{position:relative;display:block;overflow:hidden;background:#000;min-height:260px;border-right:1px solid #2a2531;--x:50%;--y:42%}
-.hush-cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(.3) contrast(1.12) brightness(.95)}
-.hush-torch{position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),transparent 0 95px,rgba(0,0,0,.72) 220px);transition:background .08s}
-.hush-osd,.hush-time{position:absolute;z-index:2;font:20px/1 VT323,ui-monospace,Menlo,monospace;letter-spacing:.06em;color:rgba(239,233,220,.85);text-shadow:0 0 6px rgba(0,0,0,.8)}
-.hush-osd{top:12px;left:14px;display:flex;flex-direction:column;gap:4px}
-.hush-osd .rec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b30;margin-right:6px;vertical-align:1px;box-shadow:0 0 8px #ff3b30;animation:hushRec 1.2s steps(2,end) infinite}
-.hush-time{bottom:12px;right:14px}
+/* Hush keeps the card size but has its own look: a night-time security monitor, dark in both themes */
+.hush{display:flex;flex-direction:column;background:#0b0a0e;color:#efe9dc;border:1px solid #2a2531;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(10,6,20,.3),0 0 0 1px rgba(255,90,74,.05);position:relative}
+.hush::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);opacity:.55}
+.hush-cam{position:relative;display:block;height:138px;overflow:hidden;background:#000;border-bottom:1px solid #2a2531;--x:50%;--y:45%}
+.hush-cam img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(.3) contrast(1.12) brightness(.95)}
+.hush-torch{position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),transparent 0 50px,rgba(0,0,0,.74) 130px)}
+.hush-osd,.hush-time{position:absolute;z-index:2;font:17px/1 VT323,ui-monospace,Menlo,monospace;letter-spacing:.06em;color:rgba(239,233,220,.85);text-shadow:0 0 6px rgba(0,0,0,.8)}
+.hush-osd{top:10px;left:12px;display:flex;flex-direction:column;gap:3px}
+.hush-osd .rec::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-right:5px;vertical-align:1px;box-shadow:0 0 8px #ff3b30;animation:hushRec 1.2s steps(2,end) infinite}
+.hush-time{bottom:10px;right:12px}
 @keyframes hushRec{50%{opacity:0}}
-.hush-body{padding:30px 30px 28px;position:relative;z-index:1;display:flex;flex-direction:column}
-.hush-kicker{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:#ff5a4a}
-.hush-kicker img{width:40px;height:40px;border-radius:11px;box-shadow:0 0 0 1px #2a2531,0 0 18px rgba(255,59,48,.25)}
-.hush h3{margin:0 0 10px;font:400 clamp(54px,7vw,76px)/.86 VT323,ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
-.hush h3 a{color:#efe9dc;text-decoration:none;text-shadow:0 0 22px rgba(232,215,124,.18)}
-.hush h3 span{display:block;font-size:.36em;letter-spacing:.32em;color:#e8d77c;margin-top:8px}
-.hush-hook{margin:6px 0 4px;font-size:19px;font-weight:600;color:#efe9dc}
-.hush-body p{color:#a59f92;margin:0 0 16px;font-size:15.5px}
-.hush-who{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.hush-who li{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;background:#17141d;border:1px solid #2a2531;border-radius:99px;padding:6px 12px 6px 10px}
-.hush-who small{font-weight:500;color:#a59f92}
-.hush-who i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
-.hush-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:auto}
-.hush-play{display:inline-flex;align-items:center;gap:9px;background:#efe9dc;color:#0b0a0e;text-decoration:none;border-radius:12px;padding:11px 18px;font-weight:800;font-size:15px;transition:transform .15s}
+.hush-icon{position:absolute;z-index:2;left:20px;bottom:-1px;width:64px;height:64px;border-radius:16px 16px 0 0;box-shadow:0 0 0 1px #2a2531,0 0 20px rgba(255,59,48,.3)}
+.hush-body{padding:16px 22px 22px;position:relative;z-index:1;display:flex;flex-direction:column;flex:1}
+.hush-kicker{margin:0 0 6px;font:700 11px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:#ff5a4a}
+.hush h3{margin:0 0 8px;font:400 46px/.85 VT323,ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.hush h3 a{color:#efe9dc;text-decoration:none;text-shadow:0 0 20px rgba(232,215,124,.18)}
+.hush h3 span{display:block;font-size:.42em;letter-spacing:.24em;color:#e8d77c;margin-top:6px}
+.hush-body p{color:#a59f92;margin:0 0 12px;font-size:15px;flex:1}
+.hush-who{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.hush-who li{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#17141d;border:1px solid #2a2531;border-radius:99px;padding:3px 10px 3px 8px}
+.hush-who li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.hush-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hush-play{display:inline-flex;align-items:center;gap:8px;background:#efe9dc;color:#0b0a0e;text-decoration:none;border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px;transition:transform .15s}
 .hush-play:hover{transform:translateY(-2px)}
 .hush-play svg{width:18px;height:18px}
-.hush-more{color:#e8d77c;font-weight:700;font-size:15px;text-decoration:none}
+.hush-more{color:#e8d77c;font-weight:700;font-size:13px;text-decoration:none}
 .hush-more:hover{text-decoration:underline}
 .hush a:focus-visible{outline-color:#e8d77c}
-@media (max-width:640px){.hush{grid-template-columns:1fr}.hush-cam{min-height:220px;border-right:0;border-bottom:1px solid #2a2531}.hush-body{padding:24px 22px}}
 @media (prefers-reduced-motion:reduce){.hush-osd .rec::before{animation:none}.hush-play{transition:none}}
 
 /* Screen Distance: its own little corner */
@@ -165,29 +162,6 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
   <h2>Our games and apps</h2>
   <p class="lead">Free on Android phones and tablets.</p>
   <div class="grid">
-    <article class="hush" aria-labelledby="hush-title">
-      <a class="hush-cam" href="hush/" tabindex="-1" aria-hidden="true">
-        <img src="assets/hush/cam.webp" alt="" width="420" height="667" loading="lazy">
-        <span class="hush-osd"><span>CAM 07</span><span class="rec">REC</span></span>
-        <span class="hush-time">03:14:07 AM</span>
-        <span class="hush-torch"></span>
-      </a>
-      <div class="hush-body">
-        <p class="hush-kicker"><img src="assets/hush.png" alt="" width="40" height="40"><span>New · Stealth horror</span></p>
-        <h3 id="hush-title"><a href="hush/">Hush<span>Night Shift Escape</span></a></h3>
-        <p class="hush-hook">Something else is working the night shift.</p>
-        <p>Find the key and get out across 18 dark floors. Don't run. Don't make a sound.</p>
-        <ul class="hush-who" aria-label="The creatures">
-          <li><i style="--c:#b07cff"></i>The Listener <small>hears you run</small></li>
-          <li><i style="--c:#ff9a3a"></i>The Stalker <small>sees straight ahead</small></li>
-          <li><i style="--c:#efe9dc"></i>The Watcher <small>moves in the dark</small></li>
-        </ul>
-        <div class="hush-cta">
-          <a class="hush-play" href="https://play.google.com/store/apps/details?id=com.hushnightshift.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
-          <a class="hush-more" href="hush/">Step inside <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </article>
     <article class="card sd" aria-labelledby="sd-title">
       <svg class="sd-bg" viewBox="0 0 300 230" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="30"><path d="M28 82 L150 18 L272 82"/><path d="M28 146 L150 82 L272 146"/><path d="M28 210 L150 146 L272 210"/></g></svg>
       <div class="sd-top">
@@ -202,6 +176,25 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
         <span class="sd-read"><span class="ok">42 cm</span><span class="bad">18 cm</span></span>
       </div>
       <div class="links"><a class="play sd-play" href="https://play.google.com/store/apps/details?id=com.screendistance.android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small sd-more" href="screen-distance/">Try the demo →</a></div>
+    </article>
+    <article class="hush" aria-labelledby="hush-title">
+      <a class="hush-cam" href="hush/" tabindex="-1" aria-hidden="true">
+        <img src="assets/hush/cam.webp" alt="" width="420" height="667" loading="lazy">
+        <span class="hush-osd"><span>CAM 07</span><span class="rec">REC</span></span>
+        <span class="hush-time">03:14 AM</span>
+        <span class="hush-torch"></span>
+        <img class="hush-icon" src="assets/hush.png" alt="" width="64" height="64">
+      </a>
+      <div class="hush-body">
+        <p class="hush-kicker">New · Stealth horror</p>
+        <h3 id="hush-title"><a href="hush/">Hush<span>Night Shift Escape</span></a></h3>
+        <p>Something else is working the night shift. Find the key and get out across 18 dark floors. Don't make a sound.</p>
+        <ul class="hush-who" aria-label="The creatures"><li style="--c:#b07cff">Listener</li><li style="--c:#ff9a3a">Stalker</li><li style="--c:#efe9dc">Watcher</li></ul>
+        <div class="hush-cta">
+          <a class="hush-play" href="https://play.google.com/store/apps/details?id=com.hushnightshift.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
+          <a class="hush-more" href="hush/">Step inside <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </article>
     <article class="card">
       <div class="icon"><img src="assets/teeter-smash.png" alt="Teeter Smash icon" width="84" height="84"></div>
