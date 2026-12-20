@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Distance for Android · A gentle reminder to hold your phone further away</title>
+<meta name="description" content="Screen Distance for Android checks how close your phone is to your eyes and gently reminds you to hold it further away. Private, on-device, no internet access. Free on Google Play.">
+<link rel="canonical" href="https://rajbb429.github.io/screen-distance/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/screen-distance.png">
+<meta name="theme-color" content="#0a7aff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MB Apps Co.">
+<meta property="og:title" content="Screen Distance for Android">
+<meta property="og:description" content="A gentle reminder to keep your screen at a healthy distance. Private and on-device. Free on Google Play.">
+<meta property="og:url" content="https://rajbb429.github.io/screen-distance/">
+<meta property="og:image" content="https://rajbb429.github.io/assets/screen-distance/feature.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Screen Distance for Android","operatingSystem":"Android","applicationCategory":"HealthApplication","contentRating":"Everyone","image":"https://rajbb429.github.io/assets/screen-distance.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.screendistance.android","publisher":{"@type":"Organization","name":"MB Apps Co.","url":"https://rajbb429.github.io/"}}
+</script>
+<style>
+:root{--bg:#f4f7fc;--surface:#fff;--ink:#0f1a2e;--muted:#56627a;--line:#dde5f2;--blue:#0a7aff;--blue2:#6ea4f7;--green:#28a745;--shadow:0 10px 30px rgba(15,26,46,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--surface:#141d30;--ink:#eef3fc;--muted:#a3b0c8;--line:#24304a;--blue:#3b93ff;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}.nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:64px 20px 40px}
+.hero img.icon{width:180px;height:180px;border-radius:40px;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(10,122,255,.18)}
+.eyebrow{font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;color:var(--blue);text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+h1 span{color:var(--muted);font-weight:600}
+.hero p.lead{color:var(--muted);font-size:clamp(17px,2.2vw,20px);margin:0 0 26px;max-width:560px}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:12px;padding:12px 20px;font-weight:800;font-size:16px}
+.play svg{width:20px;height:20px}
+.small{color:var(--muted);font-size:14px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:20px 0 30px}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;aspect-ratio:400/889;border-radius:18px;border:1px solid var(--line);display:block;background:var(--surface);box-shadow:var(--shadow)}
+.shots figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+section{padding:40px 0}
+h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 18px;letter-spacing:-.01em}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.box b{display:block;font-size:18px;margin-bottom:4px}
+.box span{color:var(--muted);font-size:15px}
+ul.feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px}
+ul.feat li{padding-left:22px;position:relative;color:var(--muted)}
+ul.feat li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+ul.feat b{color:var(--ink);font-weight:700}
+.pro{display:inline-block;font-size:11px;font-weight:800;color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent);padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:2px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--muted);margin:10px 0 0}
+.cta{text-align:center;border:1px solid var(--line);border-radius:24px;padding:40px 24px;background:radial-gradient(ellipse at top,rgba(10,122,255,.12),transparent 70%)}
+.cta p{color:var(--muted);margin:0 0 20px}
+.note{color:var(--muted);font-size:13px;text-align:center;margin:26px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px;margin-top:30px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+@media (max-width:760px){.hero{grid-template-columns:1fr;text-align:left;padding-top:40px}.hero img.icon{width:120px;height:120px;border-radius:28px;order:-1}
+ .shots{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:1fr}ul.feat{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a href="../">← MB Apps Co.</a><a href="privacy-policy.html">Privacy policy</a></div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">Healthy screen habits</p>
+    <h1>Screen Distance <span>for Android</span></h1>
+    <p class="lead">Holding a screen close for long stretches tires your eyes. Screen Distance notices when your phone is too close and gently reminds you to hold it further away, in any app.</p>
+    <div class="row">
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.screendistance.android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+      <span class="small">Free · Android · Optional one-time Pro</span>
+    </div>
+  </div>
+  <img class="icon" src="../assets/screen-distance.png" alt="Screen Distance icon: three blue chevrons pointing up" width="180" height="180">
+</div>
+
+<div class="wrap shots">
+  <figure><img src="../assets/screen-distance/screen-1.webp" alt="The 'Phone May Be Too Close' reminder covering the screen" width="400" height="889" loading="lazy"><figcaption>A gentle nudge</figcaption></figure>
+  <figure><img src="../assets/screen-distance/screen-2.webp" alt="Home screen showing the current distance and today's summary" width="400" height="889" loading="lazy"><figcaption>See your distance live</figcaption></figure>
+  <figure><img src="../assets/screen-distance/screen-3.webp" alt="Setup screen with the 'Private by design' card" width="400" height="889" loading="lazy"><figcaption>Private by design</figcaption></figure>
+  <figure><img src="../assets/screen-distance/screen-4.webp" alt="Settings for calibration and the parent lock" width="400" height="889" loading="lazy"><figcaption>Made for families</figcaption></figure>
+</div>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <div class="three">
+    <div class="box"><b>1. It checks</b><span>Every so often, the front camera takes a quick look (about a second) to estimate how far your eyes are from the screen. Nothing is recorded.</span></div>
+    <div class="box"><b>2. It reminds</b><span>Hold your phone closer than about 30 cm (12 in) for a while, and a calm full-screen reminder appears over whatever you're using.</span></div>
+    <div class="box"><b>3. You move back</b><span>Once the phone is at a comfortable distance, the Continue button unlocks and you carry on.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What's inside</h2>
+  <ul class="feat">
+    <li><b>Works in every app.</b> Videos, games, social feeds or the browser. It never interrupts phone or video calls.</li>
+    <li><b>Private by design.</b> Everything happens on your phone. No photos or videos are saved, and the app has no internet access at all.</li>
+    <li><b>Easy on the battery.</b> Short, low-resolution checks that space out while you're at a healthy distance and pause while the phone is still.</li>
+    <li><b>Today at a glance.</b> See how often you were at a healthy distance and how many reminders you got.</li>
+    <li><b>Bedtime mode</b><span class="pro">PRO</span> Stricter during the hours you choose, when close viewing in bed is most likely.</li>
+    <li><b>Per-app settings</b><span class="pro">PRO</span> A different distance and delay for each app, or check only in the apps you pick.</li>
+    <li><b>Weekly summary</b><span class="pro">PRO</span> Your last 7 days, compared with the week before, plus a short report on Sunday evenings.</li>
+    <li><b>Parent lock</b><span class="pro">PRO</span> A PIN to stop it being switched off or changed on a child's phone. Calibration included too.</li>
+  </ul>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Does it record me or save pictures?</summary><p>No. Each camera image is analysed on your phone to estimate one number, the distance to your eyes, and then discarded immediately. Nothing is saved, and the app has no internet permission, so it can't send anything anywhere.</p></details>
+  <details><summary>Why do I see the green camera dot?</summary><p>Android shows it whenever any app uses the camera. You'll see it briefly during each quick check. That's expected and means it's working.</p></details>
+  <details><summary>Will it drain my battery?</summary><p>Checks are short (about a second), use a small 640×480 image at a low frame rate, space out while you're at a healthy distance, and pause while the phone is resting or held still. You can also choose how often it checks, and Pro can limit it to the apps you pick.</p></details>
+  <details><summary>It stops finding my face after I unlock my phone.</summary><p>Some phones don't tell apps when you unlock with face unlock. Version 1.0.2 and later handle this. If it still happens, set Screen Distance's battery usage to <i>Unrestricted</i> in Android settings, and email us a screenshot of the home screen: the line under "Looking for your face" says why.</p></details>
+  <details><summary>Is it a medical device?</summary><p>No. Screen Distance is a wellness tool that encourages healthy viewing habits. For any concerns about your or your child's eyesight, see an eye care professional.</p></details>
+  <details><summary>What does Pro cost?</summary><p>Pro is a single one-time purchase through Google Play. No subscription and no ads. The price is shown in the app in your local currency.</p></details>
+</div></section>
+
+<div class="wrap"><div class="cta">
+  <h2>Give your eyes a little more room</h2>
+  <p>Free on Google Play for Android phones and tablets.</p>
+  <a class="play" href="https://play.google.com/store/apps/details?id=com.screendistance.android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+</div>
+<p class="note">Screen Distance for Android is made by MB Apps Co. and is not affiliated with Apple Inc.</p>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 MB Apps Co.</span>
+  <span><a href="privacy-policy.html">Privacy policy</a> · <a href="mailto:mbapps.co@gmail.com">mbapps.co@gmail.com</a> · <a href="../">More apps</a></span>
+</div></footer>
+</body>
+</html>
