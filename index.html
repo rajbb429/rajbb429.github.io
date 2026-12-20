@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://rajbb429.github.io/#org","name":"MB Apps Co.","url":"https://rajbb429.github.io/","logo":"https://rajbb429.github.io/assets/logo.svg","email":"mbapps.co@gmail.com"},
  {"@type":"MobileApplication","name":"Teeter Smash: Food Pile Blast","url":"https://rajbb429.github.io/teeter-smash/","image":"https://rajbb429.github.io/assets/teeter-smash.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.teetersmash.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
- {"@type":"MobileApplication","name":"Fart, Race, Laugh Together","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.fartogether.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
+ {"@type":"MobileApplication","name":"Fart, Race, Laugh Together","url":"https://rajbb429.github.io/fart-together/","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.fartogether.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Box Count","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Reel Tracker: Healthy Scrolling","url":"https://rajbb429.github.io/reel-tracker/","image":"https://rajbb429.github.io/assets/reel-tracker.png","operatingSystem":"Android","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.healthyscrolling.reeltracker","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Screen Distance for Android","url":"https://rajbb429.github.io/screen-distance/","image":"https://rajbb429.github.io/assets/screen-distance.png","operatingSystem":"Android","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.screendistance.android","publisher":{"@id":"https://rajbb429.github.io/#org"}},
@@ -109,6 +109,33 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
 .hush-more:hover{text-decoration:underline}
 .hush a:focus-visible{outline-color:#e8d77c}
 @media (prefers-reduced-motion:reduce){.hush-osd .rec::before{animation:none}.hush-play{transition:none}}
+
+/* Fart, Race, Laugh Together: a river card, chunky and bubbly like the game, the same in both themes */
+@font-face{font-family:FRLFredoka;font-weight:700;font-display:swap;src:url(fart-together/fonts/fredoka_700.ttf) format("truetype")}
+.frl{display:flex;flex-direction:column;background:#fff8e7;color:#2b1d4a;border:3px solid #2b1d4a;border-radius:22px;overflow:hidden;box-shadow:0 7px 0 #2b1d4a;transition:transform .15s}
+.frl:hover{transform:translateY(-3px) rotate(-.4deg)}
+.frl-river{position:relative;display:block;height:138px;overflow:hidden;background:#1c8fd6}
+.frl-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.frl-b{position:absolute;bottom:-20px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#f4ffe6 0 12%,#8fdc4f 45%,#5fae2a);opacity:.85;animation:frlRise 3.2s linear infinite}
+@keyframes frlRise{to{transform:translateY(-170px) scale(1.4);opacity:0}}
+.frl-wave{position:absolute;left:0;bottom:-1px;width:100%;height:18px}
+.frl-icon{position:absolute;left:18px;bottom:-2px;width:64px;height:64px;border-radius:16px;border:3px solid #2b1d4a;transform:rotate(-6deg);background:#fff;z-index:2;animation:frlBob 3s ease-in-out infinite}
+@keyframes frlBob{50%{transform:rotate(-2deg) translateY(-4px)}}
+.frl-body{padding:14px 22px 22px;display:flex;flex-direction:column;flex:1}
+.frl-kicker{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5fae2a}
+.frl h3{margin:0 0 8px;font:700 30px/1 FRLFredoka,ui-rounded,system-ui,sans-serif}
+.frl h3 a{text-decoration:none;color:#ffd23f;text-shadow:0 2px 0 #2b1d4a,2px 0 0 #2b1d4a,-2px 0 0 #2b1d4a,0 -2px 0 #2b1d4a,2px 2px 0 #2b1d4a,-2px 2px 0 #2b1d4a,2px -2px 0 #2b1d4a,-2px -2px 0 #2b1d4a,0 4px 0 #2b1d4a}
+.frl h3 span:nth-child(2){color:#8fdc4f}.frl h3 span:nth-child(3){color:#ff86b8}
+.frl h3 small{display:block;font-size:.5em;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-top:6px}
+.frl-body>p:not(.frl-kicker){color:#4a3a72;margin:0 0 16px;font-size:15px;flex:1}
+.frl-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.frl-play{display:inline-flex;align-items:center;gap:8px;background:#8fdc4f;color:#2b1d4a;text-decoration:none;border:2px solid #2b1d4a;border-radius:12px;padding:7px 13px;font-weight:800;font-size:14px;box-shadow:0 4px 0 #2b1d4a}
+.frl-play svg{width:18px;height:18px}
+.frl-play:active{transform:translateY(3px);box-shadow:0 1px 0 #2b1d4a}
+.frl-more{color:#0f6fb4;font-weight:800;font-size:13px;text-decoration:none}
+.frl-more:hover{text-decoration:underline}
+.frl a:focus-visible{outline:3px solid #2b1d4a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.frl,.frl-b,.frl-icon{animation:none;transition:none}.frl-b{display:none}}
 
 /* Screen Distance: its own little corner */
 .sd{position:relative;overflow:hidden;border:0;color:#0c1630;background:radial-gradient(130% 90% at 100% 0%,#cfe0ff 0,transparent 60%),linear-gradient(165deg,#eef5ff,#dbe8fd);box-shadow:0 18px 44px -18px rgba(47,123,245,.45)}
@@ -294,12 +321,22 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
         </div>
       </div>
     </article>
-    <article class="card">
-      <div class="icon"><img src="assets/fart-race-laugh-together.png" alt="Fart, Race, Laugh Together icon" width="84" height="84"></div>
-      <div class="tags"><span class="tag">Party</span><span class="tag">Online</span></div>
-      <h3>Fart, Race, Laugh Together</h3>
-      <p>Fart your raft down wild rivers across six worlds, race friends online, then battle it out in party games on a giant lily pad.</p>
-      <div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=com.fartogether.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small" href="fart-together/privacy-policy.html">Privacy policy</a></div>
+    <article class="frl" aria-labelledby="frl-title">
+      <a class="frl-river" href="fart-together/" tabindex="-1" aria-hidden="true">
+        <img class="frl-shot" src="fart-together/img/wild.webp" alt="" width="960" height="540" loading="lazy">
+        <span class="frl-b" style="left:18%;animation-delay:0s"></span><span class="frl-b" style="left:30%;animation-delay:-1.2s;width:14px;height:14px"></span><span class="frl-b" style="left:72%;animation-delay:-2.1s"></span><span class="frl-b" style="left:84%;animation-delay:-.6s;width:10px;height:10px"></span>
+        <svg class="frl-wave" viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 12 Q25 0 50 12 T100 12 T150 12 T200 12 T250 12 T300 12 T350 12 T400 12 V24 H0Z" fill="#fff8e7"/></svg>
+        <img class="frl-icon" src="assets/fart-race-laugh-together.png" alt="" width="64" height="64">
+      </a>
+      <div class="frl-body">
+        <p class="frl-kicker">Party racer · Online</p>
+        <h3 id="frl-title"><a href="fart-together/" aria-label="Fart, Race, Laugh Together"><span>Fart.</span> <span>Race.</span> <span>Laugh.</span><small>Together</small></a></h3>
+        <p>Fart your raft down wild rivers across six worlds, race friends online, then battle it out in party games on a giant lily pad.</p>
+        <div class="frl-cta">
+          <a class="frl-play" href="https://play.google.com/store/apps/details?id=com.fartogether.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
+          <a class="frl-more" href="fart-together/">Hop on the raft <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </article>
     <article class="card">
       <div class="icon" style="background:linear-gradient(135deg,#ffd35a,#ff9a3a)" aria-hidden="true">📦</div>

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fart, Race, Laugh Together · MB Apps Co.</title>
+<meta name="description" content="Three hippos, one rubber ring, and the only way to steer is to fart. Race friends down 30 rivers across six worlds, outrun giant crocs and snowballs, then battle in party games on a giant lily pad. Free on Android.">
+<link rel="canonical" href="https://rajbb429.github.io/fart-together/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fart, Race, Laugh Together">
+<meta property="og:description" content="Steer your raft by farting. Race friends online down 30 rivers, then battle it out in party games. Free on Android.">
+<meta property="og:url" content="https://rajbb429.github.io/fart-together/">
+<meta property="og:image" content="https://rajbb429.github.io/fart-together/img/feature.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c8fd6">
+<link rel="icon" href="../assets/fart-race-laugh-together.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Fart, Race, Laugh Together","url":"https://rajbb429.github.io/fart-together/","image":"https://rajbb429.github.io/fart-together/img/feature.jpg","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.fartogether.game","publisher":{"@type":"Organization","name":"MB Apps Co.","url":"https://rajbb429.github.io/"}}
+</script>
+<style>
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka_600.ttf) format("truetype")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka_700.ttf) format("truetype")}
+:root{
+  --ink:#2b1d4a;--ink2:#4a3a72;--sky:#bfe9ff;--water:#1c8fd6;--water2:#0f6fb4;--deep:#0b4f86;
+  --foam:#e8f8ff;--yellow:#ffd23f;--yellow2:#f0a91c;--toot:#8fdc4f;--toot2:#5fae2a;--pink:#ff86b8;
+  --pad:#4cae4f;--pad2:#2f8a3c;--paper:#fffaf0;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:600 17px/1.5 Fredoka,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+
+/* chunky outlined letters, like the in-game captions */
+.loud{font-weight:700;color:var(--yellow);letter-spacing:.01em;
+  text-shadow:0 3px 0 var(--ink),3px 0 0 var(--ink),-3px 0 0 var(--ink),0 -3px 0 var(--ink),2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0 7px 0 var(--ink)}
+.loud.white{color:#fff}.loud.green{color:var(--toot)}.loud.pink{color:var(--pink)}
+
+/* buttons that look pressable */
+.btn{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--ink);border-radius:18px;padding:12px 22px;font:700 19px/1 Fredoka,system-ui,sans-serif;text-decoration:none;color:var(--ink);background:var(--yellow);box-shadow:0 6px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.btn svg{width:22px;height:22px}
+.btn.green{background:var(--toot)}
+.btn.white{background:#fff}
+
+/* top bar */
+.bar{position:relative;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.home{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--ink);font-size:15px;background:rgba(255,255,255,.7);border:2px solid var(--ink);border-radius:99px;padding:6px 14px 6px 8px}
+.home img{width:26px;height:26px;border-radius:8px}
+.bar .btn{font-size:15px;padding:8px 14px;border-radius:14px;box-shadow:0 4px 0 var(--ink)}
+.bar .btn svg{width:17px;height:17px}
+
+/* hero: sky, clouds, and the river below */
+.hero{position:relative;padding:18px 0 150px;overflow:hidden;background:linear-gradient(#8fd6ff 0,var(--sky) 60%,#d8f3ff 100%)}
+.cloud{position:absolute;background:#fff;border-radius:99px;opacity:.9;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:160%;left:14%;bottom:20%}.cloud::after{width:38%;height:120%;right:12%;bottom:25%}
+.c1{width:150px;height:40px;top:90px;left:-160px;animation-duration:60s}
+.c2{width:110px;height:30px;top:210px;left:-160px;animation-duration:85s;animation-delay:-40s}
+.c3{width:190px;height:48px;top:40px;left:-200px;animation-duration:110s;animation-delay:-70s}
+@keyframes drift{to{transform:translateX(calc(100vw + 400px))}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;z-index:2}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700;box-shadow:0 4px 0 var(--ink);transform:rotate(-2deg)}
+.badge b{color:var(--toot2)}
+h1{margin:18px 0 10px;font-size:clamp(56px,9vw,104px);line-height:.9}
+h1 span{display:block}
+h1 span:nth-child(2){margin-left:.5em;color:var(--toot)}
+h1 span:nth-child(3){margin-left:1em;color:var(--pink)}
+.sub{font-size:clamp(18px,2.1vw,21px);max-width:30em;margin:18px 0 26px;color:var(--ink2)}
+.sub strong{color:var(--ink)}
+.cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.hint{font-size:14px;color:var(--ink2);margin-top:14px}
+
+/* the screen in the hero, bobbing like a raft */
+.screen{position:relative;border:5px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 12px 0 var(--ink),0 30px 50px -20px rgba(11,79,134,.6);transform:rotate(2deg);animation:bob 4s ease-in-out infinite;background:var(--ink)}
+.screen img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.screen .tag{position:absolute;right:16px;bottom:12px;font-size:clamp(20px,3vw,28px)}
+@keyframes bob{50%{transform:rotate(-1deg) translateY(-8px)}}
+.icon-float{position:absolute;left:-26px;top:-38px;width:112px;height:112px;border-radius:28px;border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);transform:rotate(-9deg);z-index:3;background:#fff}
+
+/* the river along the bottom of the hero */
+.river{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:1}
+.river svg{position:absolute;bottom:0;width:200%;height:150px;animation:flow 14s linear infinite}
+.river svg.back{animation-duration:22s;opacity:.55;bottom:14px}
+@keyframes flow{to{transform:translateX(-50%)}}
+
+/* fart bubbles (also made by the Toot button) */
+.bubbles{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.bub{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#f4ffe6 0 12%,var(--toot) 40%,var(--toot2) 100%);opacity:.8;animation:rise linear forwards}
+@keyframes rise{to{transform:translate(var(--dx,0),calc(-1 * var(--h,500px))) scale(1.35);opacity:0}}
+
+/* water sections */
+.water{background:var(--water);color:#fff;position:relative}
+.water .lead{color:var(--foam)}
+section{padding:64px 0}
+h2{margin:0 0 10px;font-size:clamp(36px,5.5vw,58px);line-height:1}
+.lead{font-size:19px;margin:12px 0 34px;max-width:36em;color:var(--ink2)}
+
+/* how to play */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:24px;padding:22px 22px 20px;box-shadow:0 8px 0 var(--ink);position:relative}
+.step:nth-child(2){transform:rotate(1deg)}.step:nth-child(3){transform:rotate(-1deg)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-20px;left:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:3px solid var(--ink);font:700 22px/1 Fredoka,sans-serif}
+.step .emo{font-size:40px;line-height:1;margin:10px 0 8px}
+.step h3{margin:0 0 6px;font-size:23px;line-height:1.15}
+.step p{margin:0;color:var(--ink2);font-size:16px}
+
+/* worlds */
+.worlds{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.world{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 8px 0 var(--deep);display:flex;flex-direction:column;transition:transform .2s}
+.world:hover{transform:translateY(-4px) rotate(-.6deg)}
+.world .pic{position:relative;border-bottom:4px solid var(--ink)}
+.world .pic img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.world .num{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;border-radius:12px;padding:3px 10px;font-size:14px}
+.world .new{position:absolute;top:10px;right:10px;background:var(--pink);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:2px 10px;font-size:13px;transform:rotate(4deg)}
+.world div.txt{padding:14px 18px 18px}
+.world h3{margin:0 0 4px;font-size:24px}
+.world p{margin:0;color:var(--ink2);font-size:15.5px}
+
+/* boss */
+.boss{background:linear-gradient(var(--water2),var(--deep));color:#fff}
+.boss-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.chase{position:relative;border:4px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 8px 0 #062f52}
+.chase img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.chase .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(20,10,40,.8))}
+.chase .cap b{display:block;font-size:26px}
+.chase .cap span{font-size:15px;color:#ffe9a8}
+.warn{display:inline-block;margin-top:24px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 16px;font-size:18px;box-shadow:0 5px 0 var(--ink);animation:shake 2.6s ease-in-out infinite}
+@keyframes shake{0%,80%,100%{transform:rotate(-2deg)}84%{transform:rotate(3deg)}88%{transform:rotate(-4deg)}92%{transform:rotate(2deg)}}
+
+/* party on the lily pad */
+.party{background:radial-gradient(120% 70% at 50% 0,#7fd36b 0,var(--pad) 50%,var(--pad2) 100%);color:#fff;position:relative;overflow:hidden}
+.party::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;left:50%;top:-120px;transform:translateX(-50%);background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.06) 0 10deg,transparent 10deg 20deg);pointer-events:none}
+.party .wrap{position:relative}
+.party .lead{color:#eaffdf}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mode{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 8px 0 #1d5a26;display:flex;flex-direction:column}
+.mode:nth-child(1){transform:rotate(-1.5deg)}.mode:nth-child(3){transform:rotate(1.5deg)}
+.mode img{aspect-ratio:640/293;width:100%;object-fit:cover;border-bottom:4px solid var(--ink)}
+.mode .txt{padding:14px 18px 18px;position:relative}
+.mode .emo{position:absolute;right:14px;top:-34px;width:56px;height:56px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;font-size:28px}
+.mode h3{margin:0 0 4px;font-size:25px;line-height:1.1}
+.mode .pill{display:inline-block;font-size:13px;background:var(--toot);border:2px solid var(--ink);border-radius:99px;padding:1px 10px;margin-bottom:8px}
+.mode p{margin:0;color:var(--ink2);font-size:15.5px}
+
+/* ways to play */
+.ways{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.way{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 16px;box-shadow:0 5px 0 var(--ink);font-size:17px}
+.way i{font-style:normal;font-size:26px}
+.way small{display:block;font-size:13.5px;color:var(--ink2);font-weight:600;line-height:1.2}
+
+/* wardrobe */
+.closet{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.closet .crew{border:4px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 8px 0 var(--ink)}
+.closet .crew img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.hats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.hats button{padding:0;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 4px 0 var(--ink);cursor:pointer;transition:transform .12s}
+.hats button:hover{transform:translateY(-3px) rotate(-3deg)}
+.hats button[aria-pressed=true]{outline:4px solid var(--yellow);outline-offset:-1px;transform:translateY(-3px)}
+.hats img{aspect-ratio:1;width:100%}
+.closet h3{font-size:34px;margin:0 0 8px;line-height:1.05}
+.closet p{margin:0;color:var(--ink2)}
+.hatpeek{position:relative;width:min(240px,60vw);margin:0 auto 4px;border:4px solid var(--ink);border-radius:50%;overflow:hidden;box-shadow:0 6px 0 var(--ink);aspect-ratio:1}
+.hatpeek img{width:100%;height:100%}
+
+/* faq */
+.faq{background:var(--foam)}
+.qs{display:grid;gap:12px;max-width:820px}
+details{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink)}
+summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-size:19px;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 18px 16px;color:var(--ink2)}
+details a{color:var(--water2)}
+
+/* the end */
+.finish{background:var(--yellow);text-align:center;border-top:4px solid var(--ink);position:relative;overflow:hidden}
+.finish::before{content:"";position:absolute;inset:0 0 auto;height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 22px,#fff 22px 44px);opacity:.9}
+.finish h2{margin-top:20px}
+.finish p{font-size:19px;margin:12px auto 26px;max-width:30em}
+.finish img.ic{width:120px;height:120px;border-radius:30px;border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);margin:0 auto 10px;transform:rotate(-6deg)}
+footer{background:var(--ink);color:#d7cff0;padding:26px 0 34px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero-grid,.closet,.boss-grid{grid-template-columns:1fr}
+  .hero{padding-bottom:130px}
+  .screen{max-width:560px;margin:10px auto 0}
+  .icon-float{width:84px;height:84px;left:-6px;top:-26px;border-radius:22px}
+  .steps,.modes{grid-template-columns:1fr}
+  .worlds{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(n),.mode:nth-child(n){transform:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .worlds{grid-template-columns:1fr}
+  .home span{display:none}.home{padding:6px}
+  h1{margin-top:14px}
+  section{padding:50px 0}
+  .loud{text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink),2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0 5px 0 var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+  <div class="bar"><div class="wrap">
+    <a class="home" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span>MB Apps Co.</span></a>
+    <a class="btn green" href="https://play.google.com/store/apps/details?id=com.fartogether.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it free</a>
+  </div></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">🦛🦛🦛 <span>Three hippos · one rubber ring · <b>zero brakes</b></span></span>
+      <h1 class="loud" aria-label="Fart. Race. Laugh."><span>Fart.</span><span>Race.</span><span>Laugh.</span></h1>
+      <p class="sub"><strong>Fart, Race, Laugh Together</strong> is a river race where the only way to steer is to toot. Blast your raft past crocs, spinners and whirlpools, race your friends online, then settle it in party games on a giant lily pad.</p>
+      <div class="cta">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.fartogether.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Free on Google Play</a>
+        <button class="btn white" id="toot" type="button">💨 Toot!</button>
+      </div>
+      <p class="hint" id="hint" aria-live="polite">Go on, press Toot. Nobody's watching.</p>
+    </div>
+    <div style="position:relative">
+      <img class="icon-float" src="img/icon.webp" alt="Fart, Race, Laugh Together icon" width="112" height="112">
+      <div class="screen"><img src="img/wild.webp" alt="Three hippos on a rubber ring racing down a jungle river, with a crocodile on the bank" width="960" height="540"><span class="tag loud">Steer by farting!</span></div>
+    </div>
+  </div>
+  <div class="river" aria-hidden="true">
+    <svg class="back" viewBox="0 0 2400 150" preserveAspectRatio="none"><path fill="#4fb8ef" d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60 V150 H0Z"/></svg>
+    <svg viewBox="0 0 2400 150" preserveAspectRatio="none"><path fill="#1c8fd6" d="M0 80 Q150 40 300 80 T600 80 T900 80 T1200 80 T1500 80 T1800 80 T2100 80 T2400 80 V150 H0Z"/><path fill="none" stroke="#e8f8ff" stroke-width="5" stroke-linecap="round" d="M0 80 Q150 40 300 80 T600 80 T900 80 T1200 80 T1500 80 T1800 80 T2100 80 T2400 80"/></svg>
+  </div>
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<section class="water" aria-labelledby="how">
+  <div class="wrap">
+    <h2 id="how" class="loud">How to steer a raft with your bum</h2>
+    <p class="lead">There's no paddle. There's no wheel. There's just a lot of beans.</p>
+    <div class="steps">
+      <div class="step"><div class="emo">💨</div><h3>Hold FART to steer</h3><p>Your gas pushes the raft the other way. Swim your hippo round the ring to aim, and rest to refill your tank.</p></div>
+      <div class="step"><div class="emo">🐊</div><h3>Don't get eaten</h3><p>Crocs, swinging logs, spiky doors, rolling boulders, whirlpools and sea mines all want a piece of you.</p></div>
+      <div class="step"><div class="emo">🏁</div><h3>Beat the clock</h3><p>Grab power-ups, find the shortcuts and chase the medal time on every river. Then do it faster.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="water" style="background:var(--water2)" aria-labelledby="worlds">
+  <div class="wrap">
+    <h2 id="worlds" class="loud">Six worlds. Thirty rivers.</h2>
+    <p class="lead">Four rivers in every world, and a boss river to finish it off.</p>
+    <div class="worlds">
+      <article class="world"><div class="pic"><img src="img/coop.webp" alt="Rafting past spiky logs on a sunny canyon river" width="960" height="540" loading="lazy"><span class="num">World 1</span></div><div class="txt"><h3>Wild Lands</h3><p>Jungle rapids, hungry crocs and logs that swing when you least expect it.</p></div></article>
+      <article class="world"><div class="pic"><img src="img/frozen.webp" alt="The raft sliding across a frozen river of ice" width="960" height="540" loading="lazy"><span class="num">World 2</span><span class="new">Frozen over!</span></div><div class="txt"><h3>Frozen Peaks</h3><p>The river froze solid. Slide across the ice, where every toot sends you skating.</p></div></article>
+      <article class="world"><div class="pic"><img src="img/fire.webp" alt="A dark river with flaming chains and a fireball" width="960" height="540" loading="lazy"><span class="num">World 3</span></div><div class="txt"><h3>Fire &amp; Doom</h3><p>Flaming chains, sludge and fireballs. Hot bums, cold sweat.</p></div></article>
+      <article class="world"><div class="pic"><img src="img/party.webp" alt="A pink party river with balloons and ramps" width="960" height="540" loading="lazy"><span class="num">World 4</span></div><div class="txt"><h3>Party Town</h3><p>Pink water, confetti and jumps. The river's having a party and you're invited.</p></div></article>
+      <article class="world"><div class="pic"><img src="img/seas.webp" alt="A green sea river with cannons and floating logs" width="960" height="540" loading="lazy"><span class="num">World 5</span></div><div class="txt"><h3>High Seas</h3><p>Cannons, sea mines and giant waves. Arr, it smells like pirates.</p></div></article>
+      <article class="world"><div class="pic"><img src="img/volcano.webp" alt="The raft floating through a glowing orange lava river" width="960" height="540" loading="lazy"><span class="num">World 6</span><span class="new">New</span></div><div class="txt"><h3>Volcano</h3><p>A river of lava, a fork with a choice: SAFE or FAST? Pick wisely.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="boss" aria-labelledby="bossh">
+  <div class="wrap">
+    <h2 id="bossh" class="loud">Every world ends in a chase</h2>
+    <p class="lead" style="color:var(--foam)">Boss rivers are a flat-out race for the finish with something huge right behind you. The camera pulls back so you can see exactly how close it is.</p>
+    <div class="boss-grid">
+      <figure class="chase" style="margin:0"><img src="img/croc.webp" alt="A giant crocodile chasing the raft down a jungle river" width="960" height="540" loading="lazy"><figcaption class="cap"><b class="loud green">GIANT CROC!</b><span>It stalks. It lunges. Fart for your life.</span></figcaption></figure>
+      <figure class="chase" style="margin:0"><img src="img/snowball.webp" alt="A giant snowball rolling after the raft on Frozen Peaks" width="960" height="540" loading="lazy"><figcaption class="cap"><b class="loud white">GIANT SNOWBALL!</b><span>Frozen Peaks' boss. It only gets bigger.</span></figcaption></figure>
+    </div>
+    <span class="warn">⚠️ Do not look back. (Okay, look back.)</span>
+  </div>
+</section>
+
+<section class="party" aria-labelledby="partyh">
+  <div class="wrap">
+    <h2 id="partyh" class="loud pink">Party Mode!</h2>
+    <p class="lead">Out of the river, onto a giant lily pad. Three games to play with bots or with friends online, and one rule: the last hippo standing gets bragging rights.</p>
+    <div class="modes">
+      <article class="mode"><img src="img/sumo.webp" alt="Hippos on rafts pushing each other on a lily pad" width="640" height="293" loading="lazy"><div class="txt"><span class="emo" aria-hidden="true">🤼</span><span class="pill">Last raft standing</span><h3>Toot Sumo</h3><p>Fart into the others and shove them off the lily pad. It shrinks! Last raft on wins.</p></div></article>
+      <article class="mode"><img src="img/tag.webp" alt="Hippos chasing each other around a lily pad" width="640" height="293" loading="lazy"><div class="txt"><span class="emo" aria-hidden="true">💨</span><span class="pill">Hot potato, but stinky</span><h3>Stink Tag</h3><p>Whoever has the stink passes it on with a bump. When the timer runs out, the stinker is out!</p></div></article>
+      <article class="mode"><img src="img/king.webp" alt="A hippo holding the glowing centre of the lily pad" width="640" height="293" loading="lazy"><div class="txt"><span class="emo" aria-hidden="true">👑</span><span class="pill">Hold the circle</span><h3>King of the Pad</h3><p>Sit in the glowing circle with nobody else in it to score. Everyone else will try to toot you out.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="waysh" style="background:#d8f3ff">
+  <div class="wrap">
+    <h2 id="waysh" class="loud">Play it your way</h2>
+    <p class="lead">Alone on the bus or with the whole family on the sofa.</p>
+    <div class="ways">
+      <div class="way"><i>🦛</i><div>Solo<small>30 rivers and medal times</small></div></div>
+      <div class="way"><i>🤝</i><div>Co-op<small>one raft, everyone tooting</small></div></div>
+      <div class="way"><i>🏎️</i><div>Race<small>one raft each, first to the finish</small></div></div>
+      <div class="way"><i>🌍</i><div>Online<small>share a 4-letter room code</small></div></div>
+      <div class="way"><i>📅</i><div>Daily &amp; weekly<small>challenges with leaderboards</small></div></div>
+      <div class="way"><i>👻</i><div>Ghosts<small>race your own best run</small></div></div>
+    </div>
+    <div class="closet">
+      <div class="crew"><img src="img/crew.webp" alt="Four hippos in hats and colourful outfits on the raft, ready to start" width="960" height="540" loading="lazy"></div>
+      <div>
+        <h3 class="loud pink">Dress to impress</h3>
+        <p>Party hats, chef hats, Viking helmets, propeller caps… and fart colours to match. Try one on:</p>
+        <div class="hatpeek"><img id="peek" src="img/hat0.webp" alt="A hippo wearing a party hat" width="200" height="200"></div>
+        <div class="hats" id="hats">
+          <button type="button" aria-pressed="true" data-n="0" aria-label="Party hat"><img src="img/hat0.webp" alt="" width="200" height="200" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-n="1" aria-label="Beret"><img src="img/hat1.webp" alt="" width="200" height="200" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-n="2" aria-label="Viking helmet"><img src="img/hat2.webp" alt="" width="200" height="200" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-n="3" aria-label="Mouse ears"><img src="img/hat3.webp" alt="" width="200" height="200" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-n="4" aria-label="Pirate hat"><img src="img/hat4.webp" alt="" width="200" height="200" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-n="5" aria-label="Chef hat"><img src="img/hat5.webp" alt="" width="200" height="200" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-n="6" aria-label="Halo"><img src="img/hat6.webp" alt="" width="200" height="200" loading="lazy"></button>
+          <button type="button" aria-pressed="false" data-n="7" aria-label="Propeller cap"><img src="img/hat7.webp" alt="" width="200" height="200" loading="lazy"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faqh">
+  <div class="wrap">
+    <h2 id="faqh" class="loud">Questions, answered</h2>
+    <p class="lead">The serious bit. Short, we promise.</p>
+    <div class="qs">
+      <details><summary>Is it free?</summary><p>Yes. Every river and every world is free to play, with ads between races. Plus takes the ads away, and the Party Pass and Starter Pack are optional extras.</p></details>
+      <details><summary>How do I play with friends?</summary><p>On the same phone, take a hippo each. Online, one of you makes a room and shares its 4-letter code, or a join link, and the others hop on. Then race, team up on one raft, or head to Party Mode.</p></details>
+      <details><summary>Can I play without friends?</summary><p>Of course. Play the rivers solo, chase the medal times, race your own ghost, take on the daily and weekly challenges, or play Party Mode against bots.</p></details>
+      <details><summary>What do you collect about me?</summary><p>Very little. Leaderboards keep the name you choose, your time and your look. The full details are in the <a href="privacy-policy.html">privacy policy</a>.</p></details>
+      <details><summary>Which devices does it run on?</summary><p>Android phones and tablets, from Google Play.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="finish" aria-labelledby="endh">
+  <div class="wrap">
+    <img class="ic" src="img/icon.webp" alt="" width="120" height="120" loading="lazy">
+    <h2 id="endh" class="loud white">Hop on the raft!</h2>
+    <p>Grab two friends, load up on beans and see who makes it to the finish.</p>
+    <a class="btn green" href="https://play.google.com/store/apps/details?id=com.fartogether.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Free on Google Play</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <a href="../">MB Apps Co.</a></span>
+    <ul><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="../#games">More games</a></li></ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var box=document.getElementById('bubbles');
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function bubble(x,big){
+    var b=document.createElement('span');b.className='bub';
+    var s=(big?26:12)+Math.random()*(big?34:22);
+    b.style.width=b.style.height=s+'px';
+    b.style.left=(x+(Math.random()-.5)*120)+'px';
+    b.style.setProperty('--dx',((Math.random()-.5)*160)+'px');
+    b.style.setProperty('--h',(260+Math.random()*420)+'px');
+    b.style.animationDuration=(2.4+Math.random()*2.6)+'s';
+    box.appendChild(b);setTimeout(function(){b.remove()},5200);
+  }
+  if(!calm){setInterval(function(){if(document.hidden)return;bubble(Math.random()*box.clientWidth,false)},900)}
+
+  // A toot, synthesised on the spot: a low buzzy wobble with a little noise.
+  var ctx;
+  function toot(){
+    try{
+      ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+      var t=ctx.currentTime,len=.35+Math.random()*.45,f=70+Math.random()*60;
+      var o=ctx.createOscillator();o.type='sawtooth';
+      o.frequency.setValueAtTime(f*1.3,t);o.frequency.exponentialRampToValueAtTime(f*.7,t+len);
+      var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=22+Math.random()*16;lg.gain.value=f*.35;lfo.connect(lg).connect(o.frequency);
+      var flt=ctx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=900;flt.Q.value=6;
+      var g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.03);g.gain.setValueAtTime(.45,t+len*.7);g.gain.exponentialRampToValueAtTime(.001,t+len);
+      o.connect(flt).connect(g).connect(ctx.destination);
+      o.start(t);lfo.start(t);o.stop(t+len+.05);lfo.stop(t+len+.05);
+    }catch(e){}
+  }
+  var lines=['Excuse you!','Steering accomplished.','That one was a boost.','The crocs heard that.','Again? Bold.','Nice aim!','Beans: 1, dignity: 0.'];
+  var n=0,btn=document.getElementById('toot'),hint=document.getElementById('hint');
+  btn.addEventListener('click',function(){
+    toot();
+    var r=btn.getBoundingClientRect(),hr=box.getBoundingClientRect();
+    if(!calm){for(var i=0;i<9;i++)bubble(r.left-hr.left+r.width/2,true)}
+    hint.textContent=lines[n++%lines.length];
+  });
+
+  // Try-on hats
+  var peek=document.getElementById('peek'),hats=document.getElementById('hats');
+  hats.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    hats.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    peek.src='img/hat'+b.dataset.n+'.webp';peek.alt='A hippo wearing a '+b.getAttribute('aria-label').toLowerCase();
+  });
+})();
+</script>
+</body>
+</html>
