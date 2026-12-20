@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Tracker · Healthy scrolling, one week at a time</title>
+<meta name="description" content="Reel Tracker counts every reel and short video you watch, live, and helps you watch a few less each week. A raccoon goes from Fresh to Cooked as the reels pile up. No account, no ads, nothing leaves your phone.">
+<link rel="canonical" href="https://rajbb429.github.io/reel-tracker/">
+<link rel="icon" href="../assets/reel-tracker.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/reel-tracker.png">
+<meta name="theme-color" content="#e6f5ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1712" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MB Apps Co.">
+<meta property="og:title" content="Reel Tracker · Healthy scrolling, one week at a time">
+<meta property="og:description" content="Count every reel, live. Watch a few less each week. Pay once, no subscription.">
+<meta property="og:url" content="https://rajbb429.github.io/reel-tracker/">
+<meta property="og:image" content="https://rajbb429.github.io/assets/reel-tracker/feature.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Reel Tracker: Healthy Scrolling","operatingSystem":"Android","applicationCategory":"LifestyleApplication","image":"https://rajbb429.github.io/assets/reel-tracker.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.healthyscrolling.reeltracker","publisher":{"@type":"Organization","name":"MB Apps Co.","url":"https://rajbb429.github.io/"}}
+</script>
+<style>
+:root{
+  --bg:#f3faf5;--bg2:#e6f5ea;--paper:#fff;--ink:#16201a;--soft:#4f5c54;--faint:#8a968e;--line:#dbe9df;
+  --green:#1e9e4f;--green2:#45c46f;--mint:#d7f2df;--shadow:0 22px 50px -24px rgba(20,80,40,.35);
+  --l0:#2fd159;--l1:#8ccb2c;--l2:#d9c21f;--l3:#f0941c;--l4:#e8492c;--l5:#b3261e;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1712;--bg2:#13201a;--paper:#18241d;--ink:#eef5f0;--soft:#a7b5ac;--faint:#6f7d74;--line:#26362c;
+  --green:#45e07a;--green2:#2fbf61;--mint:#183324;--shadow:0 22px 50px -24px rgba(0,0,0,.75);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+img{max-width:100%}
+/* top */
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.top a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
+.top a:hover{color:var(--ink)}
+.mark{display:flex;align-items:center;gap:10px;color:var(--ink)!important;font-weight:800!important}
+.mark img{width:30px;height:30px;border-radius:8px}
+/* hero */
+.hero{background:radial-gradient(900px 520px at 78% 35%,color-mix(in srgb,var(--green2) 28%,transparent),transparent 62%),linear-gradient(180deg,var(--bg2),var(--bg));padding:30px 0 80px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);padding:5px 12px 5px 5px;border-radius:99px;margin-bottom:22px}
+.kicker img{width:26px;height:26px;border-radius:7px}
+h1{font-size:clamp(42px,7vw,80px);line-height:.98;letter-spacing:-.035em;margin:0 0 22px;font-weight:850}
+h1 em{font-style:normal;color:var(--green);position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.12em;border-radius:99px;background:currentColor;opacity:.25}
+.lead{font-size:clamp(18px,2.1vw,21px);color:var(--soft);max-width:540px;margin:0 0 30px}
+.cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:14px;padding:14px 22px;font-weight:800;font-size:16px;box-shadow:var(--shadow);transition:transform .15s}
+.play:hover{transform:translateY(-2px)}
+.play svg{width:20px;height:20px}
+.meta{color:var(--soft);font-size:14px}
+/* demo phone */
+.demo{display:flex;flex-direction:column;align-items:center;gap:18px}
+.phone{width:min(292px,76vw);aspect-ratio:9/19;background:#0c100e;border-radius:44px;padding:11px;box-shadow:var(--shadow),inset 0 0 0 2px rgba(255,255,255,.06);position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.phone:active{cursor:grabbing}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#000}
+.punch{position:absolute;top:12px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#0c100e;z-index:6}
+.reels{position:absolute;inset:0;transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+.reel{position:absolute;left:0;right:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 54px 26px 16px;color:#fff;overflow:hidden}
+.reel .big{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:84px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
+.reel b{font-size:13px}
+.reel span{font-size:12px;opacity:.85;line-height:1.35}
+.rail{position:absolute;right:10px;bottom:30px;display:flex;flex-direction:column;gap:16px;align-items:center;font-size:18px;color:#fff;z-index:2;opacity:.9}
+.rail i{font-style:normal;font-size:10px;margin-top:-12px}
+.pill{position:absolute;top:34px;right:10px;z-index:5;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;background:var(--lv,#2fd159);color:#13201a;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;box-shadow:0 6px 16px rgba(0,0,0,.25);transition:background .35s}
+.pill img{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.55)}
+.pill small{font-weight:700;opacity:.65}
+.pill.dark{color:#fff}
+.pill.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.14)}}
+.nudge,.stop{position:absolute;left:12px;right:12px;z-index:7;background:#fff;color:#16201a;border-radius:18px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.35);font-size:13px;line-height:1.4;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility .3s}
+.nudge{top:76px}
+.stop{top:50%;transform:translateY(-40%);text-align:center;padding:20px 16px}
+.nudge.on,.stop.on{opacity:1;visibility:visible;transform:translateY(0)}
+.stop.on{transform:translateY(-50%)}
+.nudge b,.stop b{display:block;font-size:15px;margin-bottom:2px}
+.stop img{width:84px;height:84px}
+.card-btn{margin-top:10px;border:0;border-radius:99px;background:#1e9e4f;color:#fff;font:700 13px system-ui,sans-serif;padding:8px 18px;cursor:pointer}
+.hintbar{position:absolute;left:0;right:0;bottom:8px;text-align:center;z-index:3;font-size:11px;color:rgba(255,255,255,.75);animation:hint 2.4s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(-5px)}}
+.panel{width:min(392px,90vw);display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:12px 14px;box-shadow:var(--shadow)}
+.panel img{width:64px;height:64px;flex:none}
+.panel .txt{flex:1;min-width:0}
+.panel .lvl{font:800 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lc,#1e9e4f)}
+.panel .say{font-weight:700;font-size:15px;margin-top:4px;line-height:1.3}
+.panel .bar{height:6px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.panel .bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--lc,#1e9e4f);transition:width .35s,background .35s}
+.btns{display:flex;flex-direction:column;gap:6px}
+.btns button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;font:700 13px system-ui,sans-serif;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.btns button.main{background:var(--green);border-color:var(--green);color:#fff}
+@media (prefers-color-scheme:dark){.btns button.main{color:#0f1712}}
+/* sections */
+section{padding:96px 0}
+.eyebrow{font:800 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin:0 0 16px}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;font-weight:820}
+.sub{color:var(--soft);font-size:19px;max-width:640px;margin:0}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:46px}
+.lv{position:relative;text-align:center;padding:18px 10px 16px;border-radius:22px;background:var(--paper);border:1px solid var(--line);transition:transform .3s,box-shadow .3s,border-color .3s}
+.lv img{width:100%;max-width:130px;aspect-ratio:1;display:block;margin:0 auto 8px;transition:transform .3s}
+.lv:hover img{transform:translateY(-4px) rotate(-3deg)}
+.lv b{display:block;font-size:16px}
+.lv .n{font:800 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--c)}
+.lv span{display:block;color:var(--soft);font-size:13.5px;line-height:1.35;margin-top:4px}
+.lv.now{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),var(--shadow);transform:translateY(-6px)}
+.lv.now::after{content:"you, in the demo";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--c);color:#fff;font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;white-space:nowrap}
+/* planner */
+.planner{margin-top:46px;padding:28px;display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:stretch}
+.ctl{display:flex;flex-direction:column;gap:20px}
+.ctl label{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:4px}
+.ctl output{font-weight:850;font-variant-numeric:tabular-nums;color:var(--green)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:var(--mint)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--mint)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper);border:3px solid var(--green);margin-top:-8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper);border:3px solid var(--green)}
+.result{background:var(--mint);border-radius:16px;padding:14px 16px;font-size:15px}
+.result b{display:block;font-size:22px;letter-spacing:-.01em}
+.chart{display:flex;flex-direction:column;min-width:0}
+.bars{flex:1;display:flex;align-items:flex-end;gap:6px;min-height:230px;border-bottom:2px solid var(--line);padding-top:24px}
+.bars div{flex:1;min-width:0;position:relative;border-radius:8px 8px 3px 3px;background:color-mix(in srgb,var(--green) 30%,transparent);transition:height .35s}
+.bars div:first-child{background:var(--green)}
+.bars div.goal{background:var(--green2)}
+.bars div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--soft);padding-bottom:3px;font-variant-numeric:tabular-nums}
+.weeks{display:flex;gap:6px;margin-top:6px}
+.weeks span{flex:1;text-align:center;font-size:11px;color:var(--faint)}
+/* hours */
+.hours{margin-top:46px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.sign{position:relative;padding:28px 26px 24px;text-align:center;overflow:hidden;transition:background .4s}
+.sign .board{display:inline-block;border:3px solid var(--ink);border-radius:14px;padding:12px 18px;margin-bottom:16px;font:800 13px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}
+.sign .board big{display:block;white-space:nowrap;font:850 clamp(21px,6.4vw,30px)/1.05 system-ui,sans-serif;letter-spacing:-.01em;text-transform:none;margin:4px 0}
+.sign .state{font-weight:800;font-size:20px;min-height:30px}
+.sign .state.last{color:#e07800}.sign .state.closed{color:#c2372a}.sign .state.open{color:var(--green)}
+.sign .note{color:var(--soft);font-size:14px;min-height:22px}
+.dim{position:absolute;inset:0;background:#000;pointer-events:none;opacity:0;transition:opacity .4s}
+.clock{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-top:2px}
+.time{font:850 44px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:6px 0 14px}
+.pts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.pts li{display:flex;gap:12px;color:var(--soft);font-size:15.5px}
+.pts li b{color:var(--ink)}
+.pts .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--mint);font-size:17px}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.tile{padding:24px}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--mint);font-size:24px;margin-bottom:14px}
+.tile h3{margin:0 0 6px;font-size:19px}
+.tile p{margin:0;color:var(--soft);font-size:15px}
+/* shots */
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px 20px 26px;margin:0 -20px;scrollbar-width:thin}
+.shots img{flex:none;width:min(230px,62vw);aspect-ratio:9/16;border-radius:22px;scroll-snap-align:center;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--paper)}
+/* privacy */
+.dark{background:#0f1712;color:#eef5f0}
+.dark .sub{color:#a7b5ac}
+.dark .eyebrow{color:#45e07a}
+.keep{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.keep>div{border:1px solid #26362c;border-radius:22px;padding:24px;background:#141f18}
+.keep h3{margin:0 0 12px;font-size:18px}
+.keep ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.keep li{display:flex;gap:10px;color:#c5d1c9;font-size:15px}
+.keep li::before{content:"✓";color:#45e07a;font-weight:900}
+.keep .no li::before{content:"✕";color:#ff7a6b}
+.why{margin-top:22px;border:1px dashed #36503f;border-radius:22px;padding:22px 24px;color:#c5d1c9;font-size:15.5px}
+.why b{color:#fff}
+/* plus */
+.plus{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:46px;align-items:stretch}
+.plus-list{padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.plus-list h3{margin:0 0 4px;font-size:17px}
+.plus-list p{margin:0;color:var(--soft);font-size:14.5px}
+.once{padding:26px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(160deg,var(--mint),var(--paper))}
+.once .tag{align-self:center;font:800 11px/1 system-ui,sans-serif;letter-spacing:.1em;color:#fff;background:var(--green);padding:6px 10px;border-radius:8px}
+@media (prefers-color-scheme:dark){.once .tag{color:#0f1712}}
+.once b{display:block;font-size:30px;letter-spacing:-.02em;margin:14px 0 6px}
+.once p{margin:0;color:var(--soft);font-size:15px}
+.free-line{margin-top:22px;color:var(--soft);font-size:15px}
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:750;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--green);font-size:24px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--soft);margin:12px 0 0}
+/* end */
+.end{text-align:center;padding:100px 0 80px;background:radial-gradient(700px 360px at 50% 0%,color-mix(in srgb,var(--green2) 26%,transparent),transparent 70%)}
+.end img{width:150px;height:150px}
+.end .sub{margin:0 auto 30px}
+.fine{margin-top:34px;color:var(--faint);font-size:13px;max-width:640px;margin-left:auto;margin-right:auto}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--soft)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:960px){
+  .hero .grid{grid-template-columns:1fr}
+  .levels{grid-template-columns:repeat(3,1fr)}
+  .planner{grid-template-columns:1fr}
+  .hours,.keep,.plus{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  section{padding:72px 0}
+  .levels{grid-template-columns:repeat(2,1fr)}
+  .plus-list{grid-template-columns:1fr}
+  .planner{padding:20px}
+  .bars div span{font-size:9px}
+  .panel{flex-wrap:wrap}.btns{flex-direction:row;width:100%}.btns button{flex:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.reels,.pill,.nudge,.stop,.bars div,.lv,.lv img,.play{transition:none}.hintbar,.pill.bump{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="./"><img src="../assets/reel-tracker.png" alt="" width="30" height="30">Reel Tracker</a>
+  <a href="../">MB Apps Co. →</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap grid">
+  <div>
+    <span class="kicker"><img src="../assets/reel-tracker.png" alt="" width="26" height="26">Reel Tracker · Healthy scrolling</span>
+    <h1>Count every reel. Then a few <em>less.</em></h1>
+    <p class="lead">A live counter sits on top of the reels you scroll and counts each new one as you swipe. A raccoon keeps you company, Fresh when you start and Cooked by the end. Each week, your target drops a little.</p>
+    <div class="cta">
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.healthyscrolling.reeltracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+      <span class="meta">Free · Plus is a one-time purchase, no subscription</span>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="phone" id="phone" tabindex="0" role="application" aria-roledescription="reel demo" aria-label="Demo: swipe up, scroll or press the down arrow to watch the next reel" aria-describedby="say">
+      <div class="screen">
+        <span class="punch"></span>
+        <div class="reels" id="reels" aria-hidden="true"></div>
+        <div class="pill" id="pill" aria-hidden="true"><img id="pillFace" src="../assets/reel-tracker/face-0.webp" alt="" width="26" height="26"><span id="pillN">0</span><small>/ 20</small></div>
+        <div class="nudge" id="nudge" role="status"><b>That's 20 reels, your target.</b>How about a short walk instead?</div>
+        <div class="stop" id="stop" role="status"><img src="../assets/reel-tracker/raccoon-5.webp" alt="" width="84" height="84"><b>Reels are closed for today.</b>That was a lot. More tomorrow.<br><button class="card-btn" id="again" type="button">Start a new day</button></div>
+        <div class="hintbar" id="hint" aria-hidden="true">swipe up ↑</div>
+      </div>
+    </div>
+    <div class="panel">
+      <img id="face" src="../assets/reel-tracker/raccoon-0.webp" alt="" width="64" height="64">
+      <div class="txt">
+        <div class="lvl" id="lvl">Level 1 · Fresh</div>
+        <div class="say" id="say" aria-live="polite">Fresh and bright. Keep it that way!</div>
+        <div class="bar"><i id="bar"></i></div>
+      </div>
+      <div class="btns"><button class="main" id="next" type="button">Next reel ↑</button><button id="reset" type="button">Reset</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:40px"><div class="wrap">
+  <p class="eyebrow rv">Fresh to Cooked</p>
+  <h2 class="rv">Your raccoon feels every reel.</h2>
+  <p class="sub rv">Six levels, measured against your own target. The counter, the widget and the raccoon all change colour as the reels pile up, so you know where you are without opening anything.</p>
+  <div class="levels" id="levels">
+    <div class="lv rv" style="--c:var(--l0)"><img src="../assets/reel-tracker/raccoon-0.webp" alt="" loading="lazy"><span class="n">LEVEL 1</span><b>Fresh</b><span>Fresh and bright. Keep it that way!</span></div>
+    <div class="lv rv" style="--c:var(--l1)"><img src="../assets/reel-tracker/raccoon-1.webp" alt="" loading="lazy"><span class="n">LEVEL 2</span><b>Chill</b><span>Chill. Still plenty left.</span></div>
+    <div class="lv rv" style="--c:var(--l2)"><img src="../assets/reel-tracker/raccoon-2.webp" alt="" loading="lazy"><span class="n">LEVEL 3</span><b>Zoned</b><span>Zoning out a bit…</span></div>
+    <div class="lv rv" style="--c:var(--l3)"><img src="../assets/reel-tracker/raccoon-3.webp" alt="" loading="lazy"><span class="n">LEVEL 4</span><b>Dull</b><span>That's the target. I'm feeling dull.</span></div>
+    <div class="lv rv" style="--c:var(--l4)"><img src="../assets/reel-tracker/raccoon-4.webp" alt="" loading="lazy"><span class="n">LEVEL 5</span><b>Toasted</b><span>Toasted. My eyes are burning.</span></div>
+    <div class="lv rv" style="--c:var(--l5)"><img src="../assets/reel-tracker/raccoon-5.webp" alt="" loading="lazy"><span class="n">LEVEL 6</span><b>Cooked</b><span>Cooked. Put the phone down.</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="eyebrow rv">A target that tapers</p>
+  <h2 class="rv">A little less each week.</h2>
+  <p class="sub rv">No cold turkey. Start where you are, pick a goal and a weekly cut, and the daily target steps down until you get there. Try your own numbers.</p>
+  <div class="planner box rv">
+    <div class="ctl">
+      <div><label for="pStart">Reels a day now <output id="oStart">100</output></label><input id="pStart" type="range" min="30" max="300" step="10" value="100"></div>
+      <div><label for="pGoal">Your goal <output id="oGoal">40</output></label><input id="pGoal" type="range" min="5" max="80" step="5" value="40"></div>
+      <div><label for="pCut">Cut each week <output id="oCut">10%</output></label><input id="pCut" type="range" min="5" max="25" step="5" value="10"></div>
+      <div class="result" aria-live="polite"><b id="rWeeks">Week 10</b><span id="rText">you're at 40 a day.</span></div>
+    </div>
+    <div class="chart" aria-hidden="true"><div class="bars" id="bars"></div><div class="weeks" id="weeks"></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="eyebrow rv">Open hours</p>
+  <h2 class="rv">Reels close at night, like a library.</h2>
+  <p class="sub rv">Set a closing time. A countdown warns you before it, the screen dims gently in the last half hour, and after it, reels stay closed until the morning. Slide the clock to see.</p>
+  <div class="hours">
+    <div class="sign box rv" id="sign">
+      <div class="dim" id="dim"></div>
+      <div class="board">Reels<big>7:00 AM – 10:30 PM</big>open daily</div>
+      <div class="time" id="time">9:30 PM</div>
+      <div class="state open" id="state" aria-live="polite">Open</div>
+      <div class="note" id="note">Closes in 60 min.</div>
+      <input id="clock" type="range" min="1260" max="1395" step="5" value="1290" aria-label="Time of night">
+      <div class="clock"><span>9:00 PM</span><span>11:15 PM</span></div>
+    </div>
+    <ul class="pts">
+      <li class="rv"><span class="ic">⏳</span><span><b>Last call.</b> The counter shows "closes in 15 min", then "last few reels". Closing never comes out of nowhere.</span></li>
+      <li class="rv"><span class="ic">🌗</span><span><b>Gentle dimming.</b> Optional. The screen darkens over the last half hour, deepest at closing.</span></li>
+      <li class="rv"><span class="ic">🔔</span><span><b>A soft chime</b> at closing, once a night, then home.</span></li>
+      <li class="rv"><span class="ic">📅</span><span><b>Earlier each week,</b> if you like, until closing reaches the time you want.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="eyebrow rv">The small things</p>
+  <h2 class="rv">Made for real life.</h2>
+  <div class="tiles">
+    <div class="tile box rv"><div class="ic">💬</div><h3>Shared reels, just that one</h3><p>A friend sends you a reel? Watch it. Swiping on to the next one takes you back to the chat.</p></div>
+    <div class="tile box rv"><div class="ic">✋</div><h3>Tap the counter</h3><p>Pause reels for 15 minutes, leave now, close early for tonight, or hide the counter until you leave.</p></div>
+    <div class="tile box rv"><div class="ic">🏁</div><h3>Race your friends</h3><p>Swap a short code in your group chat. Fewest reels this week wins. No account, no server.</p></div>
+    <div class="tile box rv"><div class="ic">🎩</div><h3>Outfits for streaks</h3><p>Stay under target and your raccoon earns a cap, glasses, a scarf, then a crown.</p></div>
+    <div class="tile box rv"><div class="ic">📊</div><h3>See your pattern</h3><p>Today per app, your week at a glance, a five-week calendar, and a weekly report card graded A to D.</p></div>
+    <div class="tile box rv"><div class="ic">⏸️</div><h3>An off switch</h3><p>Pause it from the bottom of Today. Off means off: nothing counts or runs in the background.</p></div>
+  </div>
+  <div class="shots" aria-label="Screenshots">
+    <img src="../assets/reel-tracker/screen-1.webp" alt="Today: the raccoon, today's count and the week" loading="lazy" width="450" height="800">
+    <img src="../assets/reel-tracker/screen-2.webp" alt="The counter's card: pause, leave, close early or hide" loading="lazy" width="450" height="800">
+    <img src="../assets/reel-tracker/screen-3.webp" alt="The six levels, Fresh to Cooked" loading="lazy" width="450" height="800">
+    <img src="../assets/reel-tracker/screen-4.webp" alt="Your plan: a target that drops each week, and open hours" loading="lazy" width="450" height="800">
+    <img src="../assets/reel-tracker/screen-5.webp" alt="Friends: fewest reels wins" loading="lazy" width="450" height="800">
+    <img src="../assets/reel-tracker/screen-6.webp" alt="Plus: pay once" loading="lazy" width="450" height="800">
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <p class="eyebrow rv">Private by design</p>
+  <h2 class="rv">The count stays on your phone.</h2>
+  <p class="sub rv">No account, no server, no ads, no analytics. There's nowhere for your data to go.</p>
+  <div class="keep rv">
+    <div><h3>What it keeps, on your phone</h3><ul>
+      <li>How many reels, per day, per app and per hour</li>
+      <li>Your plan, open hours and settings</li>
+      <li>Your raccoon's outfits and streaks</li>
+    </ul></div>
+    <div class="no"><h3>What it never does</h3><ul>
+      <li>Read or keep your messages or what you type</li>
+      <li>Upload anything, anywhere</li>
+      <li>Show ads or track you</li>
+    </ul></div>
+  </div>
+  <p class="why rv"><b>Why it asks for Accessibility.</b> Android only lets an app see that a new reel is on screen through an Accessibility service. Reel Tracker uses it to tell one reel from the next in Instagram, YouTube, TikTok and Facebook, to show the counter, and to nudge or stop you at your target and closing time. You switch it on yourself, after the app explains it, and you can switch it off any time.</p>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow rv">Plus</p>
+  <h2 class="rv">For when you mean it.</h2>
+  <div class="plus">
+    <div class="plus-list box rv">
+      <div><h3>🔒 Strict mode</h3><p>A hard stop that holds. Settings can only get stricter until tomorrow.</p></div>
+      <div><h3>📈 Full Insights</h3><p>30 and 90 days, the hours you scroll most, and which app the reels come from.</p></div>
+      <div><h3>🌙 Quiet times</h3><p>No reels at set times, like weekday mornings or dinner, plus a cooldown after a long run.</p></div>
+      <div><h3>🔖 Counter styles</h3><p>An edge tab, a bookmark ribbon, a tag, or just the raccoon peeking in.</p></div>
+    </div>
+    <div class="once box rv"><span class="tag">ONE-TIME</span><b>Pay once.</b><p>Plus is yours for good. No subscription, nothing to cancel.</p></div>
+  </div>
+  <p class="free-line rv">Free for everyone: the live counter, the raccoon, your tapering target, open hours, shared reels, friends, rewards and the widget.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="faq">
+  <p class="eyebrow rv">Questions</p>
+  <h2 class="rv">Good to know.</h2>
+  <details><summary>Which apps does it count?</summary><p>Instagram Reels, YouTube Shorts, TikTok and Facebook Reels. You choose which ones to track. The counter only shows while reels are on screen, not on the rest of the app.</p></details>
+  <details><summary>Does it read my messages?</summary><p>No. It looks at the reel viewer's layout and text, in the moment, only to tell one reel from the next, then throws it away. It never reads or stores your messages or what you type, and nothing leaves your phone.</p></details>
+  <details><summary>Will it drain my battery?</summary><p>It only reacts when the screen changes and does almost nothing outside reel apps. Switch it off from the bottom of Today and it asks Android for no events at all.</p></details>
+  <details><summary>Can I block reels completely?</summary><p>Set your goal to a small number with a hard stop, close reels early in the evening, or add quiet times with Plus. Strict mode makes it stick for the rest of the day.</p></details>
+  <details><summary>Does it work on iPhone?</summary><p>No, Reel Tracker is Android only. iOS doesn't allow an app to see what's on screen in other apps.</p></details>
+</div></div></section>
+
+<section class="end"><div class="wrap">
+  <img class="rv" src="../assets/reel-tracker/raccoon-1.webp" alt="" width="150" height="150" loading="lazy">
+  <h2 class="rv">Stay a little fresher.</h2>
+  <p class="sub rv">Free on Google Play for Android.</p>
+  <a class="play rv" href="https://play.google.com/store/apps/details?id=com.healthyscrolling.reeltracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+  <p class="fine">Made by MB Apps Co. Reel Tracker is not affiliated with or endorsed by Instagram, YouTube, TikTok or Facebook. All trademarks belong to their owners.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 MB Apps Co.</span>
+  <span><a href="privacy-policy.html">Privacy policy</a> · <a href="mailto:mbapps.co@gmail.com">mbapps.co@gmail.com</a> · <a href="../">More from MB Apps Co.</a></span>
+</div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  /* ---------- Swipe demo ---------- */
+  const TARGET = 20, SHARES = [0.5, 0.8, 1, 1.3, 2], STOP_AT = 40;
+  const COLORS = ['#2fd159', '#8ccb2c', '#d9c21f', '#f0941c', '#e8492c', '#b3261e'];
+  const NAMES = ['Fresh', 'Chill', 'Zoned', 'Dull', 'Toasted', 'Cooked'];
+  const LINES = ['Fresh and bright. Keep it that way!', 'Chill. Still plenty left.', 'Zoning out a bit…',
+    "That's the target. I'm feeling dull.", 'Toasted. My eyes are burning.', 'Cooked. Put the phone down.'];
+  const REELS = [
+    ['🐈', 'A cat discovers the printer', '#ffb86b', '#ff6b8b'], ['🍜', 'Noodles in 60 seconds', '#ffd36b', '#ff8a4c'],
+    ['🏄', 'That wave though', '#5ed3ff', '#2f6bff'], ['🎸', 'Learn this riff', '#c38bff', '#5a3dff'],
+    ['🐕', 'He heard the word walk', '#a3e36b', '#2fae63'], ['🧁', 'Too pretty to eat', '#ffb3d9', '#ff6fb1'],
+    ['🚗', 'Parking: expert level', '#9ab3c9', '#4a6585'], ['🌋', 'Lava meets ocean', '#ff9d5c', '#c4302b'],
+    ['🦜', 'This parrot can rap', '#7df0b3', '#16a39a'], ['🏀', 'From half court', '#ffc46b', '#e8692c'],
+    ['🎨', 'Painting with coffee', '#d9b38c', '#7a4f2c'], ['🐧', 'Penguin trips, recovers', '#9fd8ff', '#5a8cff'],
+  ];
+  const reels = $('reels'), pill = $('pill'), phone = $('phone');
+  let n = 0, shown = 0, done = false, nudged = false;
+  const stage = c => SHARES.filter(s => c >= s * TARGET).length;
+
+  function reelEl(i) {
+    const r = REELS[i % REELS.length], d = document.createElement('div');
+    d.className = 'reel';
+    d.style.top = (i * 100) + '%';
+    d.style.background = 'linear-gradient(160deg,' + r[2] + ',' + r[3] + ')';
+    d.innerHTML = '<div class="big">' + r[0] + '</div><b>@creator_' + (i + 1) + '</b><span>' + r[1] + '</span>';
+    return d;
+  }
+  function ensure(k) { while (reels.children.length <= k + 1) reels.appendChild(reelEl(reels.children.length)); }
+  const rail = document.createElement('div');
+  rail.className = 'rail'; rail.innerHTML = '♡<i>8K</i>💬<i>210</i>➤';
+  reels.parentElement.appendChild(rail);
+
+  const levelCards = document.querySelectorAll('#levels .lv');
+  function render() {
+    const s = stage(n);
+    pill.style.setProperty('--lv', COLORS[s]);
+    pill.classList.toggle('dark', s >= 4);
+    $('pillN').textContent = n;
+    $('pillFace').src = '../assets/reel-tracker/face-' + s + '.webp';
+    $('face').src = '../assets/reel-tracker/raccoon-' + s + '.webp';
+    $('lvl').textContent = 'Level ' + (s + 1) + ' · ' + NAMES[s];
+    $('lvl').parentElement.parentElement.style.setProperty('--lc', COLORS[s]);
+    $('say').textContent = LINES[s] + (n < TARGET ? ' ' + (TARGET - n) + ' to go.' : '');
+    $('bar').style.width = Math.min(100, n / STOP_AT * 100) + '%';
+    levelCards.forEach((c, i) => c.classList.toggle('now', i === s && n > 0));
+  }
+  function next() {
+    if (done) return;
+    shown++; ensure(shown);
+    reels.style.transform = 'translateY(' + (-shown * 100) + '%)';
+    $('hint').style.display = 'none';
+    // Counted once the swipe settles, as the app does.
+    setTimeout(() => {
+      n++; render();
+      if (!reduce) { pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }
+      if (n === TARGET && !nudged) { nudged = true; $('nudge').classList.add('on'); setTimeout(() => $('nudge').classList.remove('on'), 3200); }
+      if (n >= STOP_AT) { done = true; $('stop').classList.add('on'); }
+    }, reduce ? 0 : 360);
+  }
+  function reset() {
+    n = 0; shown = 0; done = false; nudged = false;
+    reels.style.transition = 'none'; reels.style.transform = 'translateY(0)';
+    void reels.offsetWidth; reels.style.transition = '';
+    $('stop').classList.remove('on'); $('nudge').classList.remove('on');
+    render();
+  }
+  ensure(1); render();
+  $('next').addEventListener('click', next);
+  $('reset').addEventListener('click', reset);
+  $('again').addEventListener('click', reset);
+  let y0 = null, lastWheel = 0;
+  phone.addEventListener('pointerdown', e => { y0 = e.clientY; });
+  phone.addEventListener('pointerup', e => { if (y0 !== null && y0 - e.clientY > 30) next(); y0 = null; });
+  phone.addEventListener('wheel', e => {
+    e.preventDefault();
+    const t = performance.now();
+    if (e.deltaY > 8 && t - lastWheel > 450) { lastWheel = t; next(); }
+  }, { passive: false });
+  phone.addEventListener('keydown', e => {
+    if (['ArrowDown', 'ArrowUp', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); if (e.key !== 'ArrowUp') next(); }
+  });
+
+  /* ---------- Taper planner ---------- */
+  const pS = $('pStart'), pG = $('pGoal'), pC = $('pCut');
+  function plan() {
+    const start = +pS.value, goal = Math.min(+pG.value, start), cut = +pC.value / 100;
+    $('oStart').textContent = start; $('oGoal').textContent = +pG.value; $('oCut').textContent = pC.value + '%';
+    const t = [start];
+    while (t[t.length - 1] > goal && t.length < 40) t.push(Math.max(goal, Math.round(t[t.length - 1] * (1 - cut))));
+    const weeks = t.length, show = t.slice(0, 16);
+    const bars = $('bars'), wk = $('weeks'); bars.innerHTML = ''; wk.innerHTML = '';
+    show.forEach((v, i) => {
+      const b = document.createElement('div');
+      b.style.height = (v / start * 100) + '%';
+      if (v === goal && i === weeks - 1) b.className = 'goal';
+      b.innerHTML = '<span>' + v + '</span>';
+      bars.appendChild(b);
+      const w = document.createElement('span'); w.textContent = 'W' + (i + 1); wk.appendChild(w);
+    });
+    if (start <= goal) { $('rWeeks').textContent = 'Already there'; $('rText').textContent = 'Set a lower goal, or just keep counting.'; }
+    else { $('rWeeks').textContent = 'Week ' + weeks; $('rText').textContent = "you're at " + goal + ' a day' + (weeks > 16 ? ' (the chart shows the first 16 weeks).' : '.'); }
+  }
+  [pS, pG, pC].forEach(el => el.addEventListener('input', plan));
+  plan();
+
+  /* ---------- Open hours ---------- */
+  const CLOSE = 22 * 60 + 30;
+  const fmt = m => { const h = Math.floor(m / 60) % 24, mm = m % 60; return ((h + 11) % 12 + 1) + ':' + String(mm).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM'); };
+  function hours() {
+    const m = +$('clock').value, left = CLOSE - m, st = $('state');
+    $('time').textContent = fmt(m);
+    let dim = 0;
+    if (left <= 0) { st.className = 'state closed'; st.textContent = 'Closed'; $('note').textContent = 'Open again at 7:00 AM. Evenings are for a walk.'; dim = .45; }
+    else if (left <= 3) { st.className = 'state last'; st.textContent = 'Last few reels'; $('note').textContent = 'Closes in ' + left + ' min.'; }
+    else if (left <= 15) { st.className = 'state last'; st.textContent = 'Last call'; $('note').textContent = 'Closes in ' + left + ' min.'; }
+    else { st.className = 'state open'; st.textContent = 'Open'; $('note').textContent = 'Closes in ' + left + ' min.'; }
+    if (left > 0 && left < 30) dim = .45 * (30 - left) / 30;
+    $('dim').style.opacity = dim;
+  }
+  $('clock').addEventListener('input', hours);
+  hours();
+
+  /* ---------- Reveal ---------- */
+  const rv = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) { rv.forEach(el => el.classList.add('in')); return; }
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: .12 });
+  rv.forEach(el => ro.observe(el));
+})();
+</script>
+</body>
+</html>
