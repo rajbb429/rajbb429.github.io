@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Count: Quick Counting Game · Free for Android and Android TV</title>
+<meta name="description" content="Crates flash for half a second. Count them all before your friend does. Head to head on one phone, a daily shift, a daily six-job eye test and endless mode. Free on Google Play, on phones and Android TV.">
+<link rel="canonical" href="https://rajbb429.github.io/box-count/">
+<link rel="icon" href="../assets/box-count.png">
+<meta name="theme-color" content="#152d33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MB Apps Co.">
+<meta property="og:title" content="Box Count: Quick Counting Game">
+<meta property="og:description" content="Crates flash for half a second. How many did you see? Free on Google Play.">
+<meta property="og:url" content="https://rajbb429.github.io/box-count/">
+<meta property="og:image" content="https://rajbb429.github.io/box-count/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Box Count: Quick Counting Game","url":"https://rajbb429.github.io/box-count/","image":"https://rajbb429.github.io/assets/box-count.png","operatingSystem":"Android","applicationCategory":"GameApplication","genre":"Puzzle","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount","publisher":{"@type":"Organization","name":"MB Apps Co.","url":"https://rajbb429.github.io/"}}
+</script>
+<style>
+:root{--hi:#2f6270;--lo:#152d33;--deep:#0d2127;--panel:rgba(8,24,28,.55);--edge:rgba(160,210,215,.18);--ink:#eef4f2;--soft:#9fbcbf;--lcd:#0b1d21;--hz:#f5a524;--hz-deep:#a86a00;--hz-ink:#2a1800;--p2:#3cc7d9;--good:#5fd08a;--bad:#ff6b6b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:500 17px/1.6 Rubik,system-ui,sans-serif;color:var(--ink);background:var(--lo)}
+a{color:var(--p2)}
+:focus-visible{outline:3px solid var(--p2);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.bung{font-family:Bungee,Rubik,sans-serif;font-weight:400;letter-spacing:.01em}
+.hazard{height:14px;background:repeating-linear-gradient(-45deg,var(--hz) 0 14px,#1b1b1b 14px 28px)}
+/* top bar */
+.bar{position:absolute;inset:0 0 auto;z-index:3}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.bar .me{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 19px Bungee,sans-serif;color:var(--ink)}
+.bar .me img{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 1px var(--edge)}
+.bar .back{color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;background:rgba(0,0,0,.25);padding:6px 12px;border-radius:99px}
+.bar .back:hover{background:rgba(0,0,0,.45)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(90% 80% at 70% 40%,var(--hi),var(--lo) 70%);padding:110px 0 56px}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(30deg,transparent 0 46px,rgba(150,205,210,.05) 46px 47px),repeating-linear-gradient(-30deg,transparent 0 46px,rgba(150,205,210,.05) 46px 47px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,74px);line-height:1;margin:0 0 18px}
+.hero h1 em{font-style:normal;color:var(--hz)}
+.sub{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:480px;margin:0 0 26px}
+.cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.gp{display:inline-flex;align-items:center;gap:10px;background:var(--hz);color:var(--hz-ink);text-decoration:none;font:400 19px Bungee,sans-serif;padding:14px 24px;border-radius:16px;box-shadow:0 6px 0 var(--hz-deep);transition:transform .12s,box-shadow .12s}
+.gp:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--hz-deep)}.gp:active{transform:translateY(4px);box-shadow:0 2px 0 var(--hz-deep)}
+.gp svg{width:22px;height:22px}
+.free{font-weight:700;color:var(--soft);font-size:15px}
+/* the playable round */
+.toy{background:var(--panel);border:1px solid var(--edge);border-radius:24px;padding:16px;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);width:min(440px,100%);justify-self:center}
+.toy-top{display:flex;justify-content:space-between;align-items:center;font:400 12px Bungee,sans-serif;color:var(--soft);letter-spacing:.04em}
+.toy-msg{text-align:center;font-weight:800;margin:6px 0 0;min-height:27px}
+.stage{position:relative;height:250px;display:grid;place-items:center}
+.stage svg{width:100%;height:100%}
+.badge{position:absolute;top:6px;right:6px;font:400 30px/1.2 Bungee,sans-serif;background:var(--hz);color:var(--hz-ink);border-radius:12px;padding:2px 14px;box-shadow:0 4px 0 var(--hz-deep)}
+.pad{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:stretch;background:var(--lcd);border:1px solid var(--edge);border-radius:16px;padding:10px}
+.pad button{font:inherit;border:0;cursor:pointer;border-radius:12px;color:var(--ink);touch-action:manipulation}
+.pad .lcd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
+.pad .lcd b{font:400 30px/1 Bungee,sans-serif;color:var(--hz);background:#071316;border-radius:8px;padding:4px 10px;min-width:64px;text-align:center}
+.plus{background:linear-gradient(#6b5320,#4f3c14);color:var(--hz)!important;font:400 26px Bungee,sans-serif!important;padding:16px 0;box-shadow:inset 0 0 0 2px rgba(245,165,36,.35)}
+.minus,.lock{background:#1b3a41;font-weight:800!important;padding:0 16px}
+.lock{background:var(--hz);color:var(--hz-ink)!important}
+.go{width:100%;font:400 18px Bungee,sans-serif;background:var(--hz);color:var(--hz-ink);border:0;border-radius:14px;padding:14px;cursor:pointer;box-shadow:0 5px 0 var(--hz-deep)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--hz-deep)}
+.pad[hidden],.go[hidden],.badge[hidden]{display:none}
+.good{color:var(--good)}.bad{color:var(--bad)}
+/* sections */
+section{padding:76px 0}
+h2{font:400 clamp(28px,4.2vw,44px)/1.08 Bungee,sans-serif;margin:0 0 10px}
+h2 em{font-style:normal;color:var(--hz)}
+.lead{color:var(--soft);font-size:18px;margin:0 0 36px;max-width:640px}
+.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;margin:0 -4px}
+.shot{flex:none;width:220px;scroll-snap-align:start;margin:0}
+.phone{background:#071316;padding:8px;border-radius:30px;border:1px solid var(--edge);box-shadow:0 18px 34px -12px rgba(0,0,0,.6);transition:transform .25s}
+.shot:hover .phone{transform:translateY(-6px)}
+.phone img{display:block;width:100%;height:auto;border-radius:22px;aspect-ratio:9/16}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:18px}
+.mode{background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:20px}
+.mode .e{font-size:34px;line-height:1;display:block;margin-bottom:10px}
+.mode h3{font:400 19px Bungee,sans-serif;margin:0 0 6px;color:var(--hz)}
+.mode p{margin:0;color:var(--soft);font-size:15px}
+/* eye test: styled as the in-game shift report */
+.report{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
+.sheet{background:var(--lcd);border:1px solid var(--edge);border-radius:22px;padding:20px 22px}
+.sheet-top{display:flex;justify-content:space-between;font:400 11px Bungee,sans-serif;color:var(--soft);letter-spacing:.06em}
+.score{display:flex;align-items:baseline;gap:12px;margin:6px 0 14px}
+.score b{font:400 58px/1 Bungee,sans-serif;color:var(--hz)}
+.score span{color:var(--hz);letter-spacing:3px;font-size:20px}
+.job{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:12px}
+.job b{font-weight:800}.job i{font-style:normal;font-weight:800;color:var(--hz)}
+.job small{grid-column:1/-1;color:var(--soft);font-size:13px}
+.job .bar2{grid-column:1/-1;height:6px;border-radius:99px;background:#1b3a41;overflow:hidden}
+.job .bar2 span{display:block;height:100%;background:var(--hz);border-radius:99px;width:var(--w)}
+/* tv */
+.tv{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.screen{background:#050b0d;padding:10px 10px 22px;border-radius:18px;box-shadow:0 24px 50px -18px rgba(0,0,0,.7);position:relative}
+.screen::after{content:"";position:absolute;left:50%;bottom:-16px;width:90px;height:10px;transform:translateX(-50%);background:#050b0d;border-radius:0 0 8px 8px}
+.screen img{display:block;width:100%;height:auto;border-radius:8px;aspect-ratio:16/9}
+.ctrl{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.ctrl li{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:10px 14px;color:var(--soft)}
+.ctrl b{color:var(--ink)}
+/* pro */
+.pro{background:linear-gradient(160deg,#2a1d3d,#160f22);border:1px solid rgba(245,165,36,.35);border-radius:30px;padding:40px clamp(22px,5vw,52px)}
+.tag{display:inline-block;font:400 14px Bungee,sans-serif;background:var(--hz);color:var(--hz-ink);border-radius:8px;padding:1px 9px;vertical-align:middle}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px 26px;list-style:none;padding:0;margin:22px 0 0}
+.perks li{padding-left:28px;position:relative;color:#d9cfe6}
+.perks li::before{content:"✓";position:absolute;left:0;color:var(--hz);font-weight:800}
+/* faq */
+details{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:0 20px;margin-bottom:12px}
+summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 22px/1 Bungee,sans-serif;color:var(--hz)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--soft)}
+.closer{text-align:center;padding:70px 20px}
+.closer h2{margin-bottom:24px}
+footer{background:var(--deep);color:var(--soft);font-size:14px;padding:26px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--ink)}
+@media (max-width:860px){.hero .wrap,.report,.tv{grid-template-columns:1fr}.hero{text-align:center}.sub{margin-left:auto;margin-right:auto}.cta{justify-content:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gp,.phone{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a class="me" href="./"><img src="../assets/box-count.png" alt="" width="38" height="38">Box Count</a>
+  <a class="back" href="../">MB Apps Co. →</a>
+</div></div>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="bung">How many crates did you <em>see?</em></h1>
+      <p class="sub">A pallet of crates flashes up for half a second. Count them before your friend does, keep the daily shift perfect and rate your eyes every day.</p>
+      <div class="cta">
+        <a class="gp" href="https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+        <span class="free">Free · Phone &amp; Android TV</span>
+      </div>
+    </div>
+    <div class="toy" aria-label="Try a round of Box Count">
+      <div class="toy-top"><span id="round">Try a round</span><span id="streak">Streak 0</span></div>
+      <p class="toy-msg" id="msg" role="status">Crates flash for half a second.</p>
+      <div class="stage"><svg id="pile" viewBox="0 0 260 230" aria-hidden="true"></svg><span class="badge" id="badge" hidden></span></div>
+      <button class="go" id="go" type="button">Flash the crates</button>
+      <div class="pad" id="pad" hidden>
+        <div class="lcd"><span>Your count</span><b id="n">00</b></div>
+        <button class="minus" id="minus" type="button" aria-label="Minus one">−1</button>
+        <button class="plus" id="plus" type="button" aria-label="Plus one">+1</button>
+        <button class="lock" id="lock" type="button">Lock in</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="hazard"></div>
+
+<section><div class="wrap">
+  <h2>Half a second. <em>Count fast.</em></h2>
+  <p class="lead">Stacked crates in steps, towers and blocks. Tap +1 for every crate you saw, lock in, then watch every crate get checked.</p>
+  <div class="shots">
+    <figure class="shot"><div class="phone"><img src="img/shot-1.webp" alt="A pile of crates flashing on the warehouse floor" width="540" height="960" loading="lazy"></div></figure>
+    <figure class="shot"><div class="phone"><img src="img/shot-2.webp" alt="Every crate lit up yellow as the load gets checked" width="540" height="960" loading="lazy"></div></figure>
+    <figure class="shot"><div class="phone"><img src="img/shot-3.webp" alt="Two players on one phone, one spot on and one off by two" width="540" height="960" loading="lazy"></div></figure>
+    <figure class="shot"><div class="phone"><img src="img/shot-4.webp" alt="The Brake job in the daily eye test: stop the forklift on the line" width="540" height="960" loading="lazy"></div></figure>
+    <figure class="shot"><div class="phone"><img src="img/shot-5.webp" alt="The daily shift report with an eye rating of 93 out of 100" width="540" height="960" loading="lazy"></div></figure>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2>Pick your <em>shift</em></h2>
+  <p class="lead">Four ways to play, all free.</p>
+  <div class="modes">
+    <div class="mode"><span class="e" aria-hidden="true">🤜</span><h3>Head to head</h3><p>Two players, one phone. Each takes a side, taps +1 and locks in. Closest count takes the round.</p></div>
+    <div class="mode"><span class="e" aria-hidden="true">🗓️</span><h3>Daily shift</h3><p>Five new loads every day, the same for everyone. Can you count all five perfectly?</p></div>
+    <div class="mode"><span class="e" aria-hidden="true">👁️</span><h3>Daily eye test</h3><p>Six quick warehouse jobs and an eye rating out of 100, with a new numbered test every day.</p></div>
+    <div class="mode"><span class="e" aria-hidden="true">♾️</span><h3>Endless</h3><p>Three lives. Exact counts score points and build your streak, and the piles keep getting bigger.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap report">
+  <div>
+    <h2>Rate your <em>eyes</em> every day</h2>
+    <p class="lead" style="margin-bottom:0">Six jobs that test your eyes and timing, in a few minutes. Get your rating, a star score and a bar for every job, then share it or try a practice round.</p>
+  </div>
+  <div class="sheet" aria-label="An example shift report">
+    <div class="sheet-top"><span>Shift report</span><span>Eye test #93</span></div>
+    <div class="score"><b>93</b><span aria-label="5 stars">★★★★★</span></div>
+    <div class="job"><b>📦 Stocktake</b><i>94</i><small>Count a delivery in two seconds</small><span class="bar2"><span style="--w:94%"></span></span></div>
+    <div class="job"><b>🛒 Catch</b><i>99</i><small>Slide a trolley under a flying parcel</small><span class="bar2"><span style="--w:99%"></span></span></div>
+    <div class="job"><b>🏗️ Crane</b><i>89</i><small>Copy an angle with the crane arm</small><span class="bar2"><span style="--w:89%"></span></span></div>
+    <div class="job"><b>🔖 Stamp</b><i>90</i><small>Keep stamping in rhythm after the lights go out</small><span class="bar2"><span style="--w:90%"></span></span></div>
+    <div class="job"><b>🪚 Saw</b><i>96</i><small>Cut a plank to the centimetre</small><span class="bar2"><span style="--w:96%"></span></span></div>
+    <div class="job" style="margin:0"><b>🚜 Brake</b><i>94</i><small>Stop a forklift on the line inside a dark tunnel</small><span class="bar2"><span style="--w:94%"></span></span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap tv">
+  <div class="screen"><img src="img/tv-flash.webp" alt="Box Count on a TV, crates flashing on the big screen with a score for each player" width="960" height="540" loading="lazy"></div>
+  <div>
+    <h2>Big screen, <em>big piles</em></h2>
+    <p class="lead" style="margin-bottom:0">On Android TV and Google TV, Box Count becomes a living-room game. Each player claims a side with their own controller.</p>
+    <ul class="ctrl">
+      <li><b>Remote + gamepad</b>, or two gamepads, for head to head</li>
+      <li><b>Just one remote?</b> Take turns: press OK twice on the join screen</li>
+      <li><b>Every mode</b>, including the daily shift and eye test</li>
+    </ul>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="pro">
+    <h2><span class="tag">PRO</span> One purchase, <em>no ads</em></h2>
+    <p class="lead" style="margin-bottom:0;color:#cbbfdc">Every mode stays free. Box Count Pro is an optional one-time purchase, with no subscription.</p>
+    <ul class="perks">
+      <li>No ads: no banner, and every eye test opens straight away</li>
+      <li>Match settings: 5, 10 or 20 rounds on Easy, Normal or Brutal</li>
+      <li>Sudden death to settle a tied match</li>
+      <li>Replay any of the last 60 daily shifts and eye tests</li>
+      <li>A fourth life in Endless</li>
+      <li>Gift wrap, Neon and Ice themes, and full stats</li>
+    </ul>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap" style="max-width:780px">
+  <h2>Questions</h2>
+  <details><summary>Is it free?</summary><p>Yes. Every mode is free to play. Box Count Pro is an optional one-time purchase that removes ads and adds extras.</p></details>
+  <details><summary>Are there ads?</summary><p>On phones, free players see a small banner at the bottom of the screen, and watch one short video to unlock the daily eye test or a past day from the archive. There are no pop-up ads during a round. Pro removes all ads, and the Android TV app has none.</p></details>
+  <details><summary>Can two people play on one phone?</summary><p>Yes, that's what head to head is for. Each player gets their own side of the screen with their own +1 and Lock in buttons.</p></details>
+  <details><summary>Does it work offline?</summary><p>Yes. The game plays without a connection. Ads and the Pro purchase need the internet.</p></details>
+  <details><summary>What data does it collect?</summary><p>We don't collect anything: no account, no name, no email. Scores and settings stay on your device. Google's ad and payment services handle their own data, as explained in the <a href="privacy-policy.html">privacy policy</a>.</p></details>
+</div></section>
+
+<div class="closer">
+  <h2>Eyes on the <em>crates!</em></h2>
+  <a class="gp" href="https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+</div>
+<div class="hazard"></div>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 MB Apps Co.</span>
+  <span><a href="privacy-policy.html">Privacy policy</a> · <a href="mailto:mbapps.co@gmail.com">mbapps.co@gmail.com</a> · <a href="../">More from MB Apps Co.</a></span>
+</div></footer>
+
+<script>
+// A round of Box Count: a pile flashes for 600 ms, you count with +1, lock in, and every crate is checked.
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const svg = $('pile'), msg = $('msg'), go = $('go'), pad = $('pad'), nEl = $('n'), badge = $('badge');
+  const TAN = { top: '#e6c08a', left: '#c99a5e', right: '#a87a3d', stroke: '#5a3b17', tape: '#f4dcae' };
+  const CHK = { top: '#ffd65a', left: '#f2b72c', right: '#d19612', stroke: '#5a3b00', tape: '#2a2a2a' };
+  const G = 3, A = 34, OX = 130, OY = 118;
+  const P = (i, j, k) => `${(OX + (i - j) * A * 0.866).toFixed(1)},${(OY + (i + j) * A / 2 - k * A).toFixed(1)}`;
+  const poly = (...c) => 'M' + c.map((q) => P(...q)).join('L') + 'Z';
+  let h = [], count = 0, guess = 0, streak = 0, rounds = 0;
+
+  function floor() {
+    let d = '';
+    for (let n = 0; n <= G; n++) d += `M${P(n, 0, 0)}L${P(n, G, 0)}M${P(0, n, 0)}L${P(G, n, 0)}`;
+    return `<path d="${d}" fill="none" stroke="rgba(150,205,210,.3)" stroke-width="1.2"/>`;
+  }
+  function crate(i, j, k, p) {
+    return `<g stroke="${p.stroke}" stroke-width="1.5" stroke-linejoin="round">` +
+      `<path fill="${p.left}" d="${poly([i, j + 1, k], [i + 1, j + 1, k], [i + 1, j + 1, k + 1], [i, j + 1, k + 1])}"/>` +
+      `<path fill="${p.right}" d="${poly([i + 1, j, k], [i + 1, j + 1, k], [i + 1, j + 1, k + 1], [i + 1, j, k + 1])}"/>` +
+      `<path fill="${p.top}" d="${poly([i, j, k + 1], [i + 1, j, k + 1], [i + 1, j + 1, k + 1], [i, j + 1, k + 1])}"/></g>` +
+      `<path fill="${p.tape}" d="${poly([i, j + .42, k + 1], [i + 1, j + .42, k + 1], [i + 1, j + .58, k + 1], [i, j + .58, k + 1])}"/>` +
+      `<path fill="${p.tape}" d="${poly([i + 1, j + .42, k + 1], [i + 1, j + .58, k + 1], [i + 1, j + .58, k + .62], [i + 1, j + .42, k + .62])}"/>`;
+  }
+  function draw(p) {
+    let out = floor();
+    if (p) {
+      const list = [];
+      for (let i = 0; i < G; i++) for (let j = 0; j < G; j++) for (let k = 0; k < h[i][j]; k++) list.push([i, j, k]);
+      list.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[2] - b[2]);
+      out += list.map(([i, j, k]) => crate(i, j, k, p)).join('');
+    }
+    svg.innerHTML = out;
+  }
+  // steps that fall away towards the front, so every stack can be read
+  function newPile() {
+    const max = Math.min(4 + streak, 12);
+    for (let tries = 0; tries < 200; tries++) {
+      h = [];
+      for (let i = 0; i < G; i++) { h.push([]); for (let j = 0; j < G; j++) {
+        const cap = Math.min(i ? h[i - 1][j] : 3, j ? h[i][j - 1] : 3);
+        h[i].push(i + j === 0 ? 1 + Math.floor(Math.random() * 3) : Math.floor(Math.random() * (cap + 1)));
+      } }
+      count = h.flat().reduce((s, x) => s + x, 0);
+      if (count >= 3 && count <= max) return;
+    }
+  }
+  const pad2 = (n) => String(n).padStart(2, '0');
+  function flash() {
+    rounds++; $('round').textContent = `Round ${rounds}`;
+    newPile(); guess = 0; nEl.textContent = '00'; badge.hidden = true;
+    go.hidden = true; pad.hidden = true; msg.className = 'toy-msg'; msg.textContent = 'Eyes on the crates!';
+    draw(null);
+    setTimeout(() => {
+      draw(TAN);
+      setTimeout(() => { draw(null); msg.textContent = 'How many crates?'; pad.hidden = false; $('plus').focus(); }, 600);
+    }, 700);
+  }
+  function lock() {
+    pad.hidden = true; draw(CHK); badge.textContent = count; badge.hidden = false;
+    const off = Math.abs(guess - count);
+    if (!off) { streak++; msg.className = 'toy-msg good'; msg.textContent = 'Spot on!'; }
+    else { streak = 0; msg.className = 'toy-msg bad'; msg.textContent = `Off by ${off}. There were ${count}.`; }
+    $('streak').textContent = `Streak ${streak}`;
+    go.textContent = 'Next load'; go.hidden = false; go.focus();
+  }
+  $('plus').onclick = () => { guess = Math.min(guess + 1, 99); nEl.textContent = pad2(guess); if (navigator.vibrate) navigator.vibrate(8); };
+  $('minus').onclick = () => { guess = Math.max(guess - 1, 0); nEl.textContent = pad2(guess); };
+  $('lock').onclick = lock;
+  go.onclick = flash;
+  // a sample pile until the first round
+  h = [[2, 1, 1], [1, 1, 0], [1, 0, 0]]; draw(TAN);
+})();
+</script>
+</body>
+</html>
