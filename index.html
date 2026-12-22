@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MB Apps Co. · Small, silly games for Android</title>
-<meta name="description" content="MB Apps Co. makes small, silly games and helpful apps for Android: Spot Dash, Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count, Hush: Night Shift Escape and Kiraya, a rent manager for landlords.">
+<meta name="description" content="MB Apps Co. makes small, silly games and helpful apps for Android: Spot Dash, Optokinetic Drum, Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count, Hush: Night Shift Escape and Kiraya, a rent manager for landlords.">
 <link rel="canonical" href="https://rajbb429.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MB Apps Co.">
 <meta property="og:title" content="MB Apps Co. · Small, silly games for Android">
-<meta property="og:description" content="Spot Dash, Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count, Hush: Night Shift Escape and Kiraya. Free on Google Play.">
+<meta property="og:description" content="Spot Dash, Optokinetic Drum, Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count, Hush: Night Shift Escape and Kiraya. Free on Google Play.">
 <meta property="og:url" content="https://rajbb429.github.io/">
 <meta property="og:image" content="https://rajbb429.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,6 +27,7 @@
  {"@type":"MobileApplication","name":"Box Count: Quick Counting Game","url":"https://rajbb429.github.io/box-count/","image":"https://rajbb429.github.io/assets/box-count.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Reel Tracker: Healthy Scrolling","url":"https://rajbb429.github.io/reel-tracker/","image":"https://rajbb429.github.io/assets/reel-tracker.png","operatingSystem":"Android","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.healthyscrolling.reeltracker","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Screen Distance for Android","url":"https://rajbb429.github.io/screen-distance/","image":"https://rajbb429.github.io/assets/screen-distance.png","operatingSystem":"Android","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.screendistance.android","publisher":{"@id":"https://rajbb429.github.io/#org"}},
+ {"@type":"MobileApplication","name":"Optokinetic Drum: Eye Trainer","url":"https://rajbb429.github.io/optokinetic-drum/","image":"https://rajbb429.github.io/assets/optokinetic-drum.png","operatingSystem":"Android","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.rajbb429.optokineticdrum","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Hush: Night Shift Escape","url":"https://rajbb429.github.io/hush/","image":"https://rajbb429.github.io/assets/hush.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.hushnightshift.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Kiraya: Rent & Tenant Manager","url":"https://rajbb429.github.io/kiraya/","image":"https://rajbb429.github.io/assets/kiraya.png","operatingSystem":"Android","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"installUrl":"https://play.google.com/store/apps/details?id=com.getkiraya.app","author":{"@id":"https://rajbb429.github.io/#org"}}
 ]}
@@ -326,6 +327,40 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
 .kr-more:hover{text-decoration:underline}
 @media (prefers-color-scheme:dark){.kr{background:#0f2623;color:#e9f5f2;box-shadow:0 18px 40px -18px rgba(0,0,0,.7),0 0 0 1px #1f3d38}.kr h3 span,.kr-more{color:#5eead4}.kr-body>p,.kr-due{color:#a0bbb5}.kr-due{border-color:#2b4f49}.kr-due b{color:#e9f5f2}}
 @media (prefers-reduced-motion:reduce){.kr-win{animation:none;fill:#ffd978}.kr-play{transition:none}}
+/* Optokinetic Drum: a moving drum seen through a window, dark in both themes like the app */
+.okd{display:flex;flex-direction:column;background:#0b0d13;color:#f3f5fb;border:1px solid #232838;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px -14px rgba(59,123,255,.4)}
+.okd-view{position:relative;display:block;height:138px;overflow:hidden;background:#000;border-bottom:1px solid #232838}
+.okd-stripes{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff 0 14px,#000 14px 28px);animation:okdDrift 1.6s linear infinite}
+.okd-view:hover .okd-stripes{animation-duration:.7s}
+@keyframes okdDrift{to{background-position:28px 0}}
+.okd-view::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.55))}
+.okd-fix{position:absolute;z-index:1;top:50%;left:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #fff;mix-blend-mode:difference}
+.okd-fix::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.okd-card{position:absolute;z-index:2;right:16px;top:16px;width:52px;height:66px;border-radius:12px;background:#fff;color:#000;display:grid;place-items:center;font:850 40px/1 system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 3px rgba(64,224,200,.6)}
+.okd-card b{position:absolute;opacity:0;animation:okdA 4.5s steps(1,end) infinite}
+.okd-card b:nth-child(2){animation-name:okdB}.okd-card b:nth-child(3){animation-name:okdC}
+@keyframes okdA{0%{opacity:1}33%,100%{opacity:0}}
+@keyframes okdB{0%{opacity:0}33%{opacity:1}66%,100%{opacity:0}}
+@keyframes okdC{0%,33%{opacity:0}66%{opacity:1}}
+.okd-icon{position:absolute;z-index:2;left:20px;bottom:-1px;width:64px;height:64px;border-radius:16px 16px 0 0;box-shadow:0 0 0 1px #232838,0 0 22px rgba(90,166,255,.35)}
+.okd-body{padding:16px 22px 22px;display:flex;flex-direction:column;flex:1}
+.okd-kicker{margin:0 0 6px;font:800 11px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:#5aa6ff}
+.okd h3{margin:0 0 8px;font-size:23px;line-height:1.15;letter-spacing:-.02em}
+.okd h3 a{color:#f3f5fb;text-decoration:none}
+.okd h3 span{display:block;font-size:.62em;font-weight:650;letter-spacing:0;color:#8fb7ff;margin-top:3px}
+.okd-body p{color:#a3abc0;margin:0 0 12px;font-size:15px;flex:1}
+.okd-modes{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.okd-modes li{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#151925;border:1px solid #232838;border-radius:99px;padding:3px 10px 3px 8px}
+.okd-modes li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.okd-modes li.n{border-color:rgba(64,224,200,.5)}
+.okd-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.okd-play{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#050608;text-decoration:none;border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px;transition:transform .15s}
+.okd-play:hover{transform:translateY(-2px)}
+.okd-play svg{width:18px;height:18px}
+.okd-more{color:#8fb7ff;font-weight:700;font-size:13px;text-decoration:none}
+.okd-more:hover{text-decoration:underline}
+.okd a:focus-visible{outline-color:#5aa6ff}
+@media (prefers-reduced-motion:reduce){.okd-stripes,.okd-card b{animation:none}.okd-card b:first-child{opacity:1}.okd-play{transition:none}}
 </style>
 </head>
 <body>
@@ -365,6 +400,24 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
         <div class="sp-cta">
           <a class="sp-play" href="https://play.google.com/store/apps/details?id=com.spotdash.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
           <a class="sp-more" href="spot-dash/">Spot one now <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="okd" aria-labelledby="okd-title">
+      <a class="okd-view" href="optokinetic-drum/" tabindex="-1" aria-hidden="true">
+        <span class="okd-stripes"></span>
+        <span class="okd-fix"></span>
+        <span class="okd-card"><b>8</b><b>3</b><b>6</b></span>
+        <img class="okd-icon" src="assets/optokinetic-drum.png" alt="" width="64" height="64">
+      </a>
+      <div class="okd-body">
+        <p class="okd-kicker">New · Vision training</p>
+        <h3 id="okd-title"><a href="optokinetic-drum/">Optokinetic Drum<span>Eye &amp; vestibular trainer</span></a></h3>
+        <p>Keep your eyes on the dot and let the world move. Six training modes, guided programs and streaks, and the new Numbers mode.</p>
+        <ul class="okd-modes" aria-label="Training modes"><li style="--c:#5aa6ff">Drum</li><li style="--c:#b39bff">Drill</li><li style="--c:#ff8a80">Saccades</li><li style="--c:#4fe0a6">Pursuits</li><li style="--c:#ffa95c">Arrows</li><li class="n" style="--c:#40e0c8">Numbers</li></ul>
+        <div class="okd-cta">
+          <a class="okd-play" href="https://play.google.com/store/apps/details?id=com.rajbb429.optokineticdrum"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
+          <a class="okd-more" href="optokinetic-drum/">Try the drum <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
@@ -508,7 +561,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
 
 <footer><div class="wrap">
   <span>© 2026 MB Apps Co. All rights reserved.</span>
-  <ul aria-label="Privacy policies"><li><a href="spot-dash/privacy-policy.html">Spot Dash privacy</a></li><li><a href="teeter-smash/privacy-policy.html">Teeter Smash privacy</a></li><li><a href="fart-together/privacy-policy.html">Fart, Race, Laugh Together privacy</a></li><li><a href="box-count/privacy-policy.html">Box Count privacy</a></li><li><a href="hush/privacy-policy.html">Hush privacy</a></li><li><a href="screen-distance/privacy-policy.html">Screen Distance privacy</a></li><li><a href="reel-tracker/privacy-policy.html">Reel Tracker privacy</a></li><li><a href="kiraya/privacy-policy.html">Kiraya privacy</a></li></ul>
+  <ul aria-label="Privacy policies"><li><a href="spot-dash/privacy-policy.html">Spot Dash privacy</a></li><li><a href="teeter-smash/privacy-policy.html">Teeter Smash privacy</a></li><li><a href="fart-together/privacy-policy.html">Fart, Race, Laugh Together privacy</a></li><li><a href="box-count/privacy-policy.html">Box Count privacy</a></li><li><a href="hush/privacy-policy.html">Hush privacy</a></li><li><a href="screen-distance/privacy-policy.html">Screen Distance privacy</a></li><li><a href="reel-tracker/privacy-policy.html">Reel Tracker privacy</a></li><li><a href="kiraya/privacy-policy.html">Kiraya privacy</a></li><li><a href="optokinetic-drum/privacy-policy.html">Optokinetic Drum privacy</a></li></ul>
 </div></footer>
 <script>
 document.querySelectorAll('.hush-cam').forEach(cam => {

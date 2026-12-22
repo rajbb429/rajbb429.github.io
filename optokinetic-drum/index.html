@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optokinetic Drum · Eye &amp; vestibular trainer for Android</title>
+<meta name="description" content="Optokinetic Drum turns your phone into a moving visual field for peripheral vision, eye-movement and vestibular training. Six modes including the new Numbers mode, guided programs and progress tracking. Free on Google Play.">
+<link rel="canonical" href="https://rajbb429.github.io/optokinetic-drum/">
+<link rel="icon" href="../assets/optokinetic-drum.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/optokinetic-drum.png">
+<meta name="theme-color" content="#050608">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MB Apps Co.">
+<meta property="og:title" content="Optokinetic Drum · Keep your eyes still. Let the world move.">
+<meta property="og:description" content="Peripheral vision, eye-movement and vestibular training in a few minutes a day. Free on Google Play.">
+<meta property="og:url" content="https://rajbb429.github.io/optokinetic-drum/">
+<meta property="og:image" content="https://rajbb429.github.io/assets/optokinetic-drum/feature.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Optokinetic Drum: Eye Trainer","operatingSystem":"Android","applicationCategory":"HealthApplication","contentRating":"Everyone","image":"https://rajbb429.github.io/assets/optokinetic-drum.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.rajbb429.optokineticdrum","publisher":{"@type":"Organization","name":"MB Apps Co.","url":"https://rajbb429.github.io/"}}
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050608;--bg2:#0b0d13;--panel:#12151d;--panel2:#181c26;--line:#232838;
+  --ink:#f3f5fb;--soft:#a3abc0;--faint:#6b7389;
+  --blue:#5aa6ff;--blue2:#3b7bff;--teal:#40e0c8;--good:#4ade80;--warn:#ffb45c;
+  --shadow:0 24px 60px -24px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+/* top bar */
+.top{position:absolute;inset:0 0 auto;z-index:3}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.top a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
+.top a:hover{color:var(--ink)}
+.mark{display:flex;align-items:center;gap:10px;color:var(--ink)!important;font-weight:800!important}
+.mark img{width:30px;height:30px;border-radius:8px}
+/* hero */
+.hero{position:relative;padding:112px 0 80px;overflow:hidden;background:radial-gradient(900px 520px at 78% 35%,rgba(59,123,255,.22),transparent 62%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 34px,transparent 34px 68px);animation:drift 6s linear infinite;mask:linear-gradient(180deg,#000,transparent 85%);-webkit-mask:linear-gradient(180deg,#000,transparent 85%)}
+@keyframes drift{to{background-position:68px 0}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--blue);background:rgba(90,166,255,.12);padding:6px 12px 6px 6px;border-radius:99px;margin-bottom:22px}
+.kicker img{width:24px;height:24px;border-radius:7px}
+h1{font-size:clamp(42px,6.6vw,78px);line-height:1;letter-spacing:-.035em;margin:0 0 22px;font-weight:850;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),#9fc8ff 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2.1vw,21px);color:var(--soft);max-width:540px;margin:0 0 30px}
+.cta-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.play{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#050608;text-decoration:none;border-radius:14px;padding:14px 22px;font-weight:800;font-size:16px;box-shadow:0 12px 34px -10px rgba(90,166,255,.55);transition:transform .15s}
+.play:hover{transform:translateY(-2px)}
+.play svg{width:20px;height:20px}
+.meta{color:var(--soft);font-size:14px}
+/* demo */
+.demo{display:flex;flex-direction:column;align-items:center;gap:20px}
+.phone{width:min(270px,70vw);aspect-ratio:9/19;background:#000;border-radius:42px;padding:10px;box-shadow:var(--shadow),inset 0 0 0 2px rgba(255,255,255,.08);position:relative}
+.screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#000}
+.screen canvas{display:block;width:100%;height:100%}
+.fix{position:absolute;top:50%;left:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:2px solid #fff;mix-blend-mode:difference;pointer-events:none}
+.fix::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+.punch{position:absolute;top:11px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#000;z-index:2;box-shadow:0 0 0 2px #111}
+.control{width:min(380px,90vw);background:rgba(18,21,29,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:14px 16px 16px;box-shadow:var(--shadow);display:grid;gap:12px}
+.seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:rgba(255,255,255,.06)}
+.seg button{flex:1;min-width:0;border:0;background:none;color:var(--soft);font:600 13.5px system-ui,sans-serif;padding:8px 4px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.16);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.crow{display:flex;align-items:center;gap:12px}
+.crow label{font-size:14px;font-weight:700;min-width:48px}
+.crow output{font-weight:800;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+.round{flex:none;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,var(--blue),var(--blue2));box-shadow:0 6px 16px rgba(59,123,255,.4)}
+.round svg{width:16px;height:16px}
+.ghost{flex:none;border:1px solid var(--line);background:none;color:var(--soft);border-radius:10px;padding:7px 10px;font:600 13px system-ui,sans-serif;cursor:pointer}
+input[type=range]{--p:20%;-webkit-appearance:none;appearance:none;flex:1;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue) 0 var(--p),rgba(255,255,255,.14) var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--blue)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
+.hint{font-size:12.5px;color:var(--faint);margin:0;text-align:center}
+/* sections */
+section{padding:96px 0}
+.eyebrow{font:800 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin:0 0 16px}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;font-weight:820;text-wrap:balance}
+.sub{color:var(--soft);font-size:19px;max-width:640px;margin:0}
+/* modes */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.mode{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.mode .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:21px;font-weight:800;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.mode h3{margin:0 0 6px;font-size:20px}
+.mode p{margin:0;color:var(--soft);font-size:15px}
+.pill{position:absolute;top:20px;right:20px;font:800 11px/1 system-ui,sans-serif;letter-spacing:.06em;padding:5px 8px;border-radius:7px;color:var(--soft);background:rgba(255,255,255,.07)}
+.pill.free{color:var(--good);background:rgba(74,222,128,.12)}
+.pill.new{color:#04241f;background:var(--teal)}
+.mode.is-new{background:linear-gradient(160deg,rgba(64,224,200,.16),var(--panel) 60%);border-color:rgba(64,224,200,.4)}
+.g-blue{background:linear-gradient(150deg,#64aeff,#1f5fd6)}.g-purple{background:linear-gradient(150deg,#b39bff,#7a3ff2)}
+.g-red{background:linear-gradient(150deg,#ff8a80,#e5342f)}.g-green{background:linear-gradient(150deg,#4fe0a6,#10a06b)}
+.g-orange{background:linear-gradient(150deg,#ffa95c,#f06212)}.g-teal{background:linear-gradient(150deg,#40e0c8,#0a84c6)}
+/* numbers */
+.numbers{background:linear-gradient(180deg,var(--bg),#06141a 40%,var(--bg))}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.flash{position:relative;aspect-ratio:4/3;border-radius:28px;background:#fff;color:#000;display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 70px -30px rgba(64,224,200,.45)}
+.flash b{font:850 clamp(120px,20vw,220px)/1 system-ui,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;transition:opacity .12s}
+.flash.blank b{opacity:0}
+.flash .ring{position:absolute;bottom:18px;left:50%;transform:translateX(-50%)}
+.flash .tagline{position:absolute;top:16px;left:18px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6f7a}
+.ncontrols{display:grid;gap:12px;margin-top:18px}
+.checklist{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.checklist li{display:flex;gap:12px;color:var(--soft)}
+.checklist li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:rgba(64,224,200,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2340e0c8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.checklist b{color:var(--ink)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+.step .n{font:800 56px/1 system-ui,sans-serif;color:rgba(90,166,255,.18);position:absolute;right:20px;top:14px}
+.step h3{margin:6px 0 8px;font-size:21px}
+.step p{margin:0;color:var(--soft);font-size:16px}
+.gestures{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.gesture{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14.5px;color:var(--soft)}
+.gesture span{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--ink)}
+.gesture b{display:block;color:var(--ink);font-size:14.5px}
+/* screenshots */
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 22px;margin:40px -20px 0;scrollbar-width:thin}
+.shot{flex:none;width:220px;scroll-snap-align:start;margin:0}
+.shot img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.shot figcaption{margin-top:10px;font-size:14px;color:var(--soft);text-align:center}
+/* programs */
+.programs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.prog{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.prog .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:18px;margin-bottom:12px}
+.prog h3{margin:0 0 4px;font-size:17px}
+.prog p{margin:0 0 12px;color:var(--soft);font-size:14.5px}
+.bar{height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),#8f7bff)}
+.prog small{display:block;margin-top:8px;color:var(--faint);font-size:12.5px}
+/* privacy */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.fact{border-top:1px solid var(--line);padding-top:14px}
+.fact b{display:block;font-size:17px}
+.fact span{color:var(--soft);font-size:14.5px}
+/* pro */
+.pro{background:radial-gradient(800px 420px at 25% 45%,rgba(90,166,255,.12),transparent 70%)}
+.pro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card .ic{font-size:24px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.free-line{margin-top:22px;color:var(--soft);font-size:15px}
+/* safety */
+.safety{display:flex;gap:16px;align-items:flex-start;background:rgba(255,180,92,.07);border:1px solid rgba(255,180,92,.3);border-radius:22px;padding:22px 24px;max-width:860px}
+.safety span{font-size:26px;line-height:1}
+.safety p{margin:0;color:#e9d6bd}
+.safety b{color:var(--warn)}
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:750;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--soft);margin:12px 0 0}
+/* end */
+.end{text-align:center;padding:110px 0 80px;background:radial-gradient(700px 400px at 50% 50%,rgba(59,123,255,.2),transparent 70%)}
+.end img{width:84px;height:84px;border-radius:22px;box-shadow:0 18px 40px -12px rgba(59,123,255,.6);margin-bottom:22px}
+.end .sub{margin:0 auto 30px}
+.note{margin-top:34px;color:var(--faint);font-size:13px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--soft)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (max-width:920px){
+  .hero .wrap,.split{grid-template-columns:1fr}.hero{padding-top:96px}
+  .modes,.steps{grid-template-columns:1fr 1fr}.programs,.pro-grid,.facts,.gestures{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.modes,.steps,.programs,.pro-grid,.facts,.gestures{grid-template-columns:1fr}section{padding:72px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hero::before{animation:none}.play{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="./"><img src="../assets/optokinetic-drum.png" alt="" width="30" height="30">Optokinetic Drum</a>
+  <a href="../">MB Apps Co. →</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="kicker"><img src="../assets/optokinetic-drum.png" alt="" width="24" height="24">Eye &amp; vestibular trainer</span>
+    <h1>Keep your eyes still. <em>Let the world move.</em></h1>
+    <p class="lead">Optokinetic Drum turns your phone into a moving visual field for peripheral vision, eye-movement and balance training. Fix your gaze on the dot and let the motion flow past, a few minutes a day.</p>
+    <div class="cta-row">
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.rajbb429.optokineticdrum"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+      <span class="meta">Free · Optional one-time Pro · Works offline</span>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="phone">
+      <div class="screen"><span class="punch"></span><canvas id="drum" aria-label="Live drum demo: moving stripes with a fixation dot in the center" role="img"></canvas><span class="fix" aria-hidden="true"></span></div>
+    </div>
+    <div class="control" aria-label="Try the drum">
+      <div class="seg" role="group" aria-label="Pattern" id="patterns">
+        <button type="button" data-p="stripes" aria-pressed="true">Stripes</button>
+        <button type="button" data-p="radial" aria-pressed="false">Radial</button>
+        <button type="button" data-p="dots" aria-pressed="false">Dots</button>
+        <button type="button" data-p="rings" aria-pressed="false">Rings</button>
+      </div>
+      <div class="crow">
+        <button type="button" class="round" id="playBtn" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" id="playIcon" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <label for="speed">Speed</label>
+        <input id="speed" type="range" min="1" max="100" value="25">
+        <output id="speedOut" for="speed">25</output>
+        <button type="button" class="ghost" id="dirBtn" aria-label="Reverse direction">⇄</button>
+      </div>
+      <p class="hint">Look at the dot, not the stripes. Feel the pull?</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow rv">Six training modes</p>
+  <h2 class="rv">One app, six ways to train.</h2>
+  <p class="sub rv">Start with the classic drum for free. Pro unlocks every mode, pattern and color with a single purchase.</p>
+  <div class="modes">
+    <div class="mode rv"><span class="pill free">FREE</span><div class="ic g-blue">⊙</div><h3>Drum</h3><p>Stripes, radial pinwheel, dots, checkerboard, rings, spiral or drifting animals, at the speed and direction you choose.</p></div>
+    <div class="mode is-new rv"><span class="pill new">NEW</span><div class="ic g-teal">8</div><h3>Numbers</h3><p>Big numbers flash at a pace you set. Read them from the corner of your eye. Card layout free; peripheral layout, 0–99 and letters with Pro.</p></div>
+    <div class="mode rv"><span class="pill">PRO</span><div class="ic g-purple">◎</div><h3>Drill</h3><p>Targets flash near the edge of your vision. Tap as soon as you notice one, with live accuracy and reaction time.</p></div>
+    <div class="mode rv"><span class="pill">PRO</span><div class="ic g-red">◉</div><h3>Saccades</h3><p>Rapid, precise eye jumps between 2, 4 or 8 targets. Head still, eyes only.</p></div>
+    <div class="mode rv"><span class="pill">PRO</span><div class="ic g-green">◌</div><h3>Smooth pursuits</h3><p>Follow a dot along horizontal, vertical, circular or figure-8 paths without jumping ahead.</p></div>
+    <div class="mode rv"><span class="pill">PRO</span><div class="ic g-orange">↗</div><h3>Arrows</h3><p>Guided vestibular sessions: turn your head toward the arrow, then move the phone, eyes on the screen throughout.</p></div>
+  </div>
+</div></section>
+
+<section class="numbers"><div class="wrap split">
+  <div>
+    <p class="eyebrow rv" style="color:var(--teal)">New · Numbers mode</p>
+    <h2 class="rv">Read it from the corner of your eye.</h2>
+    <p class="sub rv">The flash-card drill that peripheral awareness coaches use, built into your phone. Hold it out to the side, look straight ahead, and call out each number before it changes.</p>
+    <ul class="checklist rv">
+      <li><span><b>Your pace.</b> A new number every 0.5 to 5 seconds, and you choose how long each stays visible.</span></li>
+      <li><span><b>Two layouts.</b> Card fills the screen like a flash card. Peripheral flashes numbers near the edges while you hold your gaze on the center dot.</span></li>
+      <li><span><b>Score yourself.</b> Tap Check to see the last five, then compare with what you called out.</span></li>
+    </ul>
+  </div>
+  <div class="rv">
+    <div class="flash" id="flash" aria-live="off">
+      <span class="tagline">Numbers · Card</span>
+      <b id="num">8</b>
+      <svg class="ring" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="3"/><circle id="arc" cx="15" cy="15" r="12" fill="none" stroke="#0a84c6" stroke-width="3" stroke-linecap="round" stroke-dasharray="75.4" transform="rotate(-90 15 15)"/></svg>
+    </div>
+    <div class="ncontrols">
+      <div class="crow"><label for="every">Every</label><input id="every" type="range" min="5" max="50" value="15"><output id="everyOut" for="every">1.5s</output></div>
+      <div class="seg" role="group" aria-label="Show" id="sets">
+        <button type="button" data-s="09" aria-pressed="true">0–9</button>
+        <button type="button" data-s="099" aria-pressed="false">0–99</button>
+        <button type="button" data-s="az" aria-pressed="false">A–Z</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow rv">How a session works</p>
+  <h2 class="rv">Fix. Flow. Track.</h2>
+  <div class="steps">
+    <div class="step rv"><span class="n">1</span><h3>Fix your gaze</h3><p>Look at the center dot and keep looking at it. Your peripheral vision does the work.</p></div>
+    <div class="step rv"><span class="n">2</span><h3>Let it flow</h3><p>The pattern moves past at the speed you set. Start slow and short; stop if it ever feels uncomfortable.</p></div>
+    <div class="step rv"><span class="n">3</span><h3>Track it</h3><p>Minutes, streaks and an activity calendar fill in by themselves. Drill shows accuracy and reaction-time trends.</p></div>
+  </div>
+  <div class="gestures rv" aria-label="Gestures">
+    <div class="gesture"><span>↕</span><div><b>Swipe up / down</b>change pattern</div></div>
+    <div class="gesture"><span>↔</span><div><b>Swipe left / right</b>change colors</div></div>
+    <div class="gesture"><span>◁▷</span><div><b>Tap an edge</b>slower / faster</div></div>
+    <div class="gesture"><span>✦</span><div><b>Double-tap</b>start / pause</div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="eyebrow rv">Inside the app</p>
+  <h2 class="rv">Clean, calm, out of the way.</h2>
+  <div class="shots" tabindex="0" aria-label="Screenshots, scroll sideways">
+    <figure class="shot"><img src="../assets/optokinetic-drum/screen-1.webp" alt="Numbers mode, card layout: a huge number fills the screen, with the last five numbers shown at the top" width="540" height="960" loading="lazy"><figcaption>Numbers, card layout</figcaption></figure>
+    <figure class="shot"><img src="../assets/optokinetic-drum/screen-2.webp" alt="Radial pinwheel drum with the fixation dot in the center" width="540" height="960" loading="lazy"><figcaption>Radial drum</figcaption></figure>
+    <figure class="shot"><img src="../assets/optokinetic-drum/screen-3.webp" alt="Numbers mode, peripheral layout: a number near the edge while the eyes stay on the center dot" width="540" height="960" loading="lazy"><figcaption>Numbers, peripheral layout</figcaption></figure>
+    <figure class="shot"><img src="../assets/optokinetic-drum/screen-4.webp" alt="Progress screen with streak, weekly minutes, activity calendar and drill trend chart" width="540" height="960" loading="lazy"><figcaption>Streaks and trends</figcaption></figure>
+    <figure class="shot"><img src="../assets/optokinetic-drum/screen-5.webp" alt="Guided programs with day-by-day progress bars" width="540" height="960" loading="lazy"><figcaption>Guided programs</figcaption></figure>
+    <figure class="shot"><img src="../assets/optokinetic-drum/screen-6.webp" alt="Mode menu showing Drum, Drill, Saccades, Pursuits, Arrows and Numbers" width="540" height="960" loading="lazy"><figcaption>Six modes</figcaption></figure>
+    <figure class="shot"><img src="../assets/optokinetic-drum/screen-7.webp" alt="Settings sheet with big speed and density sliders" width="540" height="960" loading="lazy"><figcaption>Simple settings</figcaption></figure>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="eyebrow rv">Guided programs</p>
+  <h2 class="rv">Not sure where to start? Follow a plan.</h2>
+  <p class="sub rv">Pick a goal and each day sets up the mode, speed and timer for you. Finish the session and you're onto the next day.</p>
+  <div class="programs">
+    <div class="prog rv"><div class="ic g-blue">⊙</div><h3>Daily Drum</h3><p>Seven short sessions to build the habit.</p><div class="bar"><i style="width:57%"></i></div><small>7 days · Free</small></div>
+    <div class="prog rv"><div class="ic g-purple">◎</div><h3>Peripheral Vision</h3><p>Drum plus detection drill, getting harder each day.</p><div class="bar"><i style="width:21%"></i></div><small>14 days · Pro</small></div>
+    <div class="prog rv"><div class="ic g-red">◉</div><h3>Eye Movement Tune-up</h3><p>Saccades and smooth pursuits on alternate days.</p><div class="bar"><i style="width:40%"></i></div><small>10 days · Pro</small></div>
+    <div class="prog rv"><div class="ic g-orange">↗</div><h3>Vestibular 4-Week</h3><p>Guided head and phone movement, three times a week.</p><div class="bar"><i style="width:8%"></i></div><small>12 sessions · Pro</small></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="eyebrow rv">Private by design</p>
+  <h2 class="rv">Your training stays on your phone.</h2>
+  <div class="facts rv">
+    <div class="fact"><b>No account</b><span>Open it and start. Nothing to sign up for.</span></div>
+    <div class="fact"><b>No ads, no tracking</b><span>No analytics and no ad networks inside the app.</span></div>
+    <div class="fact"><b>Works offline</b><span>Every mode runs without an internet connection.</span></div>
+    <div class="fact"><b>Progress stays local</b><span>Streaks and history are stored only on your device.</span></div>
+  </div>
+</div></section>
+
+<section class="pro"><div class="wrap">
+  <p class="eyebrow rv">Pro · one-time purchase</p>
+  <h2 class="rv">Everything, for good.</h2>
+  <div class="pro-grid">
+    <div class="card rv"><div class="ic">🎯</div><h3>Every mode</h3><p>Drill, Saccades, Pursuits, Arrows and the full Numbers mode.</p></div>
+    <div class="card rv"><div class="ic">🌀</div><h3>Every pattern</h3><p>Radial, dots, checkerboard, rings, spiral, animals, plus all color sets.</p></div>
+    <div class="card rv"><div class="ic">📈</div><h3>Trends and programs</h3><p>Drill accuracy and reaction-time charts, and every guided program.</p></div>
+    <div class="card rv"><div class="ic">⏱</div><h3>Timer and audio</h3><p>Session timer, hit and miss sounds, and the timed vestibular sessions.</p></div>
+  </div>
+  <p class="free-line rv">Free for everyone: the drum with stripes, Numbers card layout, the Daily Drum program, streaks, reminders and haptics. No subscription, no ads.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="safety rv" role="note"><span aria-hidden="true">⚠️</span><p><b>Please read.</b> Moving patterns can cause discomfort for people with vestibular conditions, migraine or photosensitive epilepsy. Stop if you feel unwell. Optokinetic Drum is a training tool, not a medical device, and doesn't diagnose or treat any condition. Talk to your clinician before starting vestibular exercises.</p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="faq">
+  <p class="eyebrow rv">Questions</p>
+  <h2 class="rv">Good to know.</h2>
+  <details><summary>What is an optokinetic drum?</summary><p>A classic clinical tool: a drum with stripes that rotates in front of your eyes. The moving pattern triggers your eyes' automatic tracking reflex. The app recreates it on your screen, with more patterns, speeds and directions than a physical drum.</p></details>
+  <details><summary>How long should a session be?</summary><p>Start with a couple of minutes at a slow speed and build up over days. The Daily Drum program begins at 3 minutes. If you have a therapist, follow their plan; the app lets you set the exact speed, direction and timer.</p></details>
+  <details><summary>Is Pro a subscription?</summary><p>No. It's a single one-time purchase through Google Play. If you reinstall or change phones, tap Restore purchases in Settings.</p></details>
+  <details><summary>Does it need the internet?</summary><p>No. Every mode works offline. Google Play is only used if you buy or restore Pro.</p></details>
+  <details><summary>Will I lose my streak if I uninstall?</summary><p>Your progress is stored only on your phone, so uninstalling removes it. Your Pro purchase is tied to your Google account and can always be restored.</p></details>
+  <details><summary>Does it work on tablets?</summary><p>Yes, on Android phones and tablets. A bigger screen fills more of your vision, which many people prefer for the drum.</p></details>
+</div></div></section>
+
+<section class="end"><div class="wrap">
+  <img class="rv" src="../assets/optokinetic-drum.png" alt="" width="84" height="84">
+  <h2 class="rv">Train your eyes in a few minutes a day.</h2>
+  <p class="sub rv">Free on Google Play for Android phones and tablets.</p>
+  <a class="play rv" href="https://play.google.com/store/apps/details?id=com.rajbb429.optokineticdrum"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+  <p class="note">Made by MB Apps Co. Not a medical device.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 MB Apps Co.</span>
+  <span><a href="privacy-policy.html">Privacy policy</a> · <a href="mailto:mbapps.co@gmail.com">mbapps.co@gmail.com</a> · <a href="../">More from MB Apps Co.</a></span>
+</div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const paint = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+
+  /* Drum demo */
+  const cv = $('drum'), ctx = cv.getContext('2d');
+  let pattern = 'stripes', dir = 1, running = !reduce, phase = 0, last = 0, w = 0, h = 0, visible = true;
+  const speed = $('speed'), speedOut = $('speedOut');
+  const dots = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: 4 + Math.random() * 7 }));
+  function size() {
+    const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+    w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); draw();
+  }
+  function draw() {
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#fff';
+    const cx = w / 2, cy = h / 2;
+    if (pattern === 'stripes') {
+      const bw = 26, off = ((phase % (bw * 2)) + bw * 2) % (bw * 2);
+      for (let x = -bw * 2 + off; x < w; x += bw * 2) ctx.fillRect(x, 0, bw, h);
+    } else if (pattern === 'radial') {
+      const n = 16, a0 = phase / 140, R = Math.hypot(w, h);
+      for (let i = 0; i < n; i++) {
+        const a = a0 + i * Math.PI * 2 / n;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a, a + Math.PI / n); ctx.closePath(); ctx.fill();
+      }
+    } else if (pattern === 'dots') {
+      dots.forEach(d => {
+        const x = ((d.x * w + phase) % w + w) % w;
+        ctx.beginPath(); ctx.arc(x, d.y * h, d.r, 0, Math.PI * 2); ctx.fill();
+      });
+    } else {
+      const bw = 18, R = Math.hypot(w, h) / 2, off = ((phase % (bw * 2)) + bw * 2) % (bw * 2);
+      for (let r = R + bw * 2 - off; r > 0; r -= bw * 2) {
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.arc(cx, cy, Math.max(0, r - bw), 0, Math.PI * 2, true); ctx.fill();
+      }
+    }
+  }
+  function loop(t) {
+    const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+    if (running && visible) { phase += dir * (12 + speed.value * 4.2) * dt; draw(); }
+    requestAnimationFrame(loop);
+  }
+  $('patterns').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    pattern = b.dataset.p;
+    $('patterns').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    draw();
+  });
+  speed.addEventListener('input', () => { speedOut.textContent = speed.value; paint(speed); });
+  $('dirBtn').addEventListener('click', () => { dir *= -1; });
+  const setPlay = on => {
+    running = on;
+    $('playIcon').setAttribute('d', on ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z');
+    $('playBtn').setAttribute('aria-label', on ? 'Pause' : 'Play');
+  };
+  $('playBtn').addEventListener('click', () => setPlay(!running));
+  setPlay(running); paint(speed);
+  addEventListener('resize', size);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
+  size(); requestAnimationFrame(loop);
+
+  /* Numbers demo */
+  const num = $('num'), flash = $('flash'), arc = $('arc'), every = $('every'), everyOut = $('everyOut');
+  const L = 'ABCDEFGHJKLMNPRSTUVWXYZ';
+  let set = '09', t0 = performance.now(), cur = '8', flashVisible = true;
+  const pick = () => {
+    let v;
+    do v = set === '099' ? String(Math.random() * 100 | 0) : set === 'az' ? L[Math.random() * L.length | 0] : String(Math.random() * 10 | 0);
+    while (v === cur);
+    return v;
+  };
+  const next = () => { cur = pick(); num.textContent = cur; t0 = performance.now(); };
+  function tick(t) {
+    const ms = every.value * 100;
+    if (!reduce && flashVisible) {
+      if (t - t0 >= ms) next();
+      arc.setAttribute('stroke-dashoffset', String(75.4 * Math.min(1, (t - t0) / ms)));
+    }
+    requestAnimationFrame(tick);
+  }
+  every.addEventListener('input', () => { everyOut.textContent = (every.value / 10).toFixed(1) + 's'; paint(every); });
+  $('sets').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    set = b.dataset.s;
+    $('sets').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    next();
+  });
+  if (reduce) flash.addEventListener('click', next);
+  new IntersectionObserver(es => { flashVisible = es[0].isIntersecting; }).observe(flash);
+  paint(every); requestAnimationFrame(tick);
+
+  /* Reveal on scroll */
+  const rv = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) { rv.forEach(el => el.classList.add('in')); return; }
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: .15 });
+  rv.forEach(el => ro.observe(el));
+})();
+</script>
+</body>
+</html>
