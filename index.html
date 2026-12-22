@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MB Apps Co. · Small, silly games for Android</title>
-<meta name="description" content="MB Apps Co. makes small, silly games and helpful apps for Android: Spot Dash, Optokinetic Drum, Reel Tracker, Screen Distance for Android, Ribwork, Teeter Smash, Fart, Race, Laugh Together, Box Count, Hush: Night Shift Escape and Kiraya, a rent manager for landlords.">
+<title>MB Apps Co. · Games and everyday apps for Android</title>
+<meta name="description" content="MB Apps Co. is an independent Android developer. Games: Spot Dash, Hush, Teeter Smash, Box Count and Fart, Race, Laugh Together. Everyday apps for eyes, breathing, screen time and rent. Free to install.">
 <link rel="canonical" href="https://rajbb429.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=VT323&display=swap" rel="stylesheet">
-<link rel="apple-touch-icon" href="assets/teeter-smash.png">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@500;700;800&family=VT323&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#1b1530">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MB Apps Co.">
-<meta property="og:title" content="MB Apps Co. · Small, silly games for Android">
-<meta property="og:description" content="Spot Dash, Optokinetic Drum, Reel Tracker, Screen Distance for Android, Ribwork, Teeter Smash, Fart, Race, Laugh Together, Box Count, Hush: Night Shift Escape and Kiraya. Free on Google Play.">
+<meta property="og:title" content="MB Apps Co. · Games and everyday apps for Android">
+<meta property="og:description" content="Five games to play and five apps that help, from a cartoon shelf hunt to calmer breathing. Free to install on Google Play.">
 <meta property="og:url" content="https://rajbb429.github.io/">
 <meta property="og:image" content="https://rajbb429.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,27 +37,30 @@
 :root{--bg:#fbf9ff;--surface:#fff;--ink:#1b1530;--muted:#5d5873;--line:#e8e4f2;--accent:#7b4dff;--accent2:#ff7a59;--shadow:0 10px 30px rgba(27,21,48,.08)}
 @media (prefers-color-scheme:dark){:root{--bg:#120e20;--surface:#1c1730;--ink:#f1eefb;--muted:#aba5c4;--line:#2d2645;--shadow:0 10px 30px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 14px;border-radius:8px;z-index:10}.skip:focus{left:8px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 max(20px,4vw)}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
 .brand img{width:34px;height:34px}
 nav a{color:var(--muted);text-decoration:none;font-weight:600;margin-left:22px;font-size:15px}nav a:hover{color:var(--ink)}
-.hero{padding:84px 20px 64px;text-align:center}
-.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
-.hero h1 span{background:linear-gradient(90deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:600px;margin:0 auto 30px}
+.hero{background:#1b1530;color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center;min-height:520px}
+.hero-copy{padding:56px 0}
+h1,h2{font-family:Figtree,system-ui,sans-serif;font-weight:800;text-wrap:balance}
+.hero h1{font-size:clamp(40px,5.4vw,72px);line-height:1.02;margin:0 0 20px;letter-spacing:-.035em}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:#c9c2e0;max-width:34em;margin:0 0 30px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px;font-size:15px;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{background:#ff7a59;color:#1b1530}.hero .btn.ghost{background:none;color:#fff;border-color:#5a4f80}
 section{padding:56px 0}
-h2{font-size:clamp(26px,3.5vw,34px);margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.1;margin:0 0 8px;letter-spacing:-.025em}
 .lead{color:var(--muted);margin:0 0 32px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
@@ -72,17 +75,18 @@ h2{font-size:clamp(26px,3.5vw,34px);margin:0 0 8px;letter-spacing:-.01em}
 .card .links a.small{font-size:13px;color:var(--muted)}
 .play{display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;text-decoration:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px}
 .play svg{width:18px;height:18px}
-.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.about div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
-.about b{display:block;font-size:17px;margin-bottom:4px}.about span{color:var(--muted);font-size:15px}
-.contact{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border-radius:26px;padding:40px 28px;text-align:center}
-.contact h2{color:#fff}.contact p{opacity:.92;margin:0 0 22px}
-.contact .btn{background:#fff;color:#1b1530}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 36px;margin:0}
+.about div{border-top:2px solid var(--ink);padding-top:16px}
+.about dt{font:800 20px/1.3 Figtree,system-ui,sans-serif;margin-bottom:6px}.about dd{margin:0;color:var(--muted);font-size:16px;max-width:34em}
+.contact{background:#ff7a59;color:#1b1530;border-radius:26px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
+.contact p{margin:0;max-width:34em}
+.contact .btn{background:#1b1530;color:#fff;font-size:17px;padding:15px 24px}
 footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 60px}
 footer a{color:var(--muted)}
-footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wrap}
-@media (max-width:560px){nav a{margin-left:14px}nav a.hide{display:none}.hero{padding:56px 20px 40px}}
+footer ul{list-style:none;margin:6px 0 0;padding:0;display:flex;gap:4px 18px;flex-wrap:wrap}
+footer ul a{display:inline-block;padding:4px 0}
+@media (max-width:560px){nav a{margin-left:14px}nav a.hide{display:none}header .brand{font-size:16px;white-space:nowrap;gap:8px}nav{white-space:nowrap}.contact,footer .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 /* Hush keeps the card size but has its own look: a night-time security monitor, dark in both themes */
 .hush{display:flex;flex-direction:column;background:#0b0a0e;color:#efe9dc;border:1px solid #2a2531;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(10,6,20,.3),0 0 0 1px rgba(255,90,74,.05);position:relative}
@@ -394,26 +398,65 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
 .rw-more:hover{text-decoration:underline}
 .rw a:focus-visible{outline-color:#f0d9b5}
 @media (prefers-reduced-motion:reduce){.rw-ribs g,.rw-glow,.rw-say b{animation:none}.rw-say b:first-child{opacity:1}.rw-play{transition:none}}
+/* the hero wall: every app's own icon, three staggered columns that run off the band */
+.wall{list-style:none;margin:-20px 0;padding:0;display:grid;grid-template-rows:repeat(24,24px);grid-auto-columns:132px;gap:0 20px}
+@media (min-width:860px){
+.wall li:nth-child(-n+3){grid-column:1}.wall li:nth-child(n+4):nth-child(-n+7){grid-column:2}.wall li:nth-child(n+8){grid-column:3}
+.wall li:nth-child(1){grid-row:4/span 6}.wall li:nth-child(2){grid-row:10/span 6}.wall li:nth-child(3){grid-row:16/span 6}
+.wall li:nth-child(4){grid-row:1/span 6}.wall li:nth-child(5){grid-row:7/span 6}.wall li:nth-child(6){grid-row:13/span 6}.wall li:nth-child(7){grid-row:19/span 6}
+.wall li:nth-child(8){grid-row:4/span 6}.wall li:nth-child(9){grid-row:10/span 6}.wall li:nth-child(10){grid-row:16/span 6}
+}
+.wall a{display:block;border-radius:30px;transition:transform .18s}
+.wall a:hover{transform:scale(1.06)}
+.wall img{display:block;width:132px;height:132px;border-radius:30px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+/* five cards: one row on wide screens, otherwise the last row is centred so there is no hole */
+@media (min-width:1360px){.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:860px) and (max-width:1359px){.five{grid-template-columns:repeat(6,minmax(0,1fr))}.five>*{grid-column:span 2}.five>:nth-child(4){grid-column:2/span 2}}
+@media (min-width:600px) and (max-width:859px){.five{grid-template-columns:repeat(4,minmax(0,1fr))}.five>*{grid-column:span 2}.five>:nth-child(5){grid-column:2/span 2}}
+@media (max-width:599px){.five{grid-template-columns:minmax(0,1fr)}}
+/* card labels were being stretched and greyed out by the paragraph rule below them */
+.hush-body p.hush-kicker,.ts-body p.ts-kicker,.okd-body p.okd-kicker,.sp-body p.sp-kicker{flex:none;margin:0 0 6px;font-size:11px;letter-spacing:.12em}
+.hush-body p.hush-kicker{color:#ff5a4a}.ts-body p.ts-kicker{color:#c92f37}.okd-body p.okd-kicker{color:#40e0c8}.sp-body p.sp-kicker{color:#d2431f}
+@media (max-width:859px){
+  .hero .wrap{grid-template-columns:1fr;gap:0;min-height:0}.hero-copy{padding:44px 0 32px}
+  .wall{grid-template:none/repeat(5,minmax(0,1fr));grid-auto-columns:auto;gap:12px;margin:0;padding:0 0 40px}
+  .wall img{width:100%;height:auto;border-radius:23%}.wall a{border-radius:23%}
+}
+@media (prefers-reduced-motion:reduce){.wall a{transition:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap nav">
   <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="34" height="34">MB Apps Co.</a>
-  <nav aria-label="Main"><a href="#games">Apps</a><a class="hide" href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#games">Games</a><a href="#apps">Apps</a><a class="hide" href="#about">About</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="main">
-<div class="wrap hero">
-  <h1>Small, silly games <span>for Android</span></h1>
-  <p>We make quick, funny games you can pick up in a minute and play for an hour. Free on Google Play.</p>
-  <div class="row"><a class="btn" href="#games">See our games</a><a class="btn ghost" href="#contact">Get in touch</a></div>
-</div>
+<div class="hero"><div class="wrap">
+  <div class="hero-copy">
+    <h1>Games to play. Apps that help.</h1>
+    <p>Find the juice box, topple the picnic, get out of a dark building. Or rest your eyes, slow your breathing and collect the rent. All for Android, all free to install.</p>
+    <div class="row"><a class="btn" href="#games">See the games</a><a class="btn ghost" href="#apps">See the apps</a></div>
+  </div>
+  <ul class="wall" aria-label="All our games and apps">
+      <li><a href="spot-dash/" title="Spot Dash"><img src="assets/spot-dash.png" alt="Spot Dash" width="132" height="132"></a></li>
+      <li><a href="ribwork/" title="Ribwork"><img src="assets/ribwork.png" alt="Ribwork" width="132" height="132"></a></li>
+      <li><a href="box-count/" title="Box Count"><img src="assets/box-count.png" alt="Box Count" width="132" height="132"></a></li>
+      <li><a href="reel-tracker/" title="Reel Tracker"><img src="assets/reel-tracker.png" alt="Reel Tracker" width="132" height="132"></a></li>
+      <li><a href="hush/" title="Hush: Night Shift Escape"><img src="assets/hush.png" alt="Hush: Night Shift Escape" width="132" height="132"></a></li>
+      <li><a href="screen-distance/" title="Screen Distance"><img src="assets/screen-distance.png" alt="Screen Distance" width="132" height="132"></a></li>
+      <li><a href="teeter-smash/" title="Teeter Smash"><img src="assets/teeter-smash.png" alt="Teeter Smash" width="132" height="132"></a></li>
+      <li><a href="kiraya/" title="Kiraya"><img src="assets/kiraya.png" alt="Kiraya" width="132" height="132"></a></li>
+      <li><a href="fart-together/" title="Fart, Race, Laugh Together"><img src="assets/fart-race-laugh-together.png" alt="Fart, Race, Laugh Together" width="132" height="132"></a></li>
+      <li><a href="optokinetic-drum/" title="Optokinetic Drum"><img src="assets/optokinetic-drum.png" alt="Optokinetic Drum" width="132" height="132"></a></li>
+  </ul>
+</div></div>
 
 <section id="games"><div class="wrap">
-  <h2>Our games and apps</h2>
-  <p class="lead">Free on Android phones and tablets.</p>
-  <div class="grid">
+  <h2>Games</h2>
+  <p class="lead">A shelf to search, a tower to topple, a river to race and a night shift to survive.</p>
+  <div class="grid five">
     <article class="sp" aria-labelledby="sp-title">
       <a class="sp-store" href="spot-dash/" tabindex="-1" aria-hidden="true">
         <span class="sp-flags"></span>
@@ -433,70 +476,6 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
         <div class="sp-cta">
           <a class="sp-play" href="https://play.google.com/store/apps/details?id=com.spotdash.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
           <a class="sp-more" href="spot-dash/">Spot one now <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </article>
-    <article class="okd" aria-labelledby="okd-title">
-      <a class="okd-view" href="optokinetic-drum/" tabindex="-1" aria-hidden="true">
-        <span class="okd-stripes"></span>
-        <span class="okd-fix"></span>
-        <span class="okd-card"><b>8</b><b>3</b><b>6</b></span>
-        <img class="okd-icon" src="assets/optokinetic-drum.png" alt="" width="64" height="64">
-      </a>
-      <div class="okd-body">
-        <p class="okd-kicker">New · Vision training</p>
-        <h3 id="okd-title"><a href="optokinetic-drum/">Optokinetic Drum<span>Eye &amp; vestibular trainer</span></a></h3>
-        <p>Keep your eyes on the dot and let the world move. Six training modes, guided programs and streaks, and the new Numbers mode.</p>
-        <ul class="okd-modes" aria-label="Training modes"><li style="--c:#5aa6ff">Drum</li><li style="--c:#b39bff">Drill</li><li style="--c:#ff8a80">Saccades</li><li style="--c:#4fe0a6">Pursuits</li><li style="--c:#ffa95c">Arrows</li><li class="n" style="--c:#40e0c8">Numbers</li></ul>
-        <div class="okd-cta">
-          <a class="okd-play" href="https://play.google.com/store/apps/details?id=com.rajbb429.optokineticdrum"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
-          <a class="okd-more" href="optokinetic-drum/">Try the drum <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </article>
-    <article class="card rt" aria-labelledby="rt-title">
-      <div class="rt-top">
-        <a class="rt-icon" href="reel-tracker/"><img src="assets/reel-tracker.png" alt="Reel Tracker icon" width="64" height="64"></a>
-        <span class="rt-new">New · Wellbeing</span>
-      </div>
-      <h3 id="rt-title"><a href="reel-tracker/">Reel Tracker <span>Healthy scrolling</span></a></h3>
-      <p>Counts every reel you watch, live, and helps you watch a few less each week. Your raccoon goes from Fresh to Cooked.</p>
-      <div class="rt-counter" aria-hidden="true">
-        <span class="rt-pill"><span class="rt-dot"></span><span class="rt-n"><b>12</b><b>20</b><b>31</b></span><small>/ 20</small></span>
-        <span class="rt-lv"><b>Fresh</b><b>Dull</b><b>Toasted</b></span>
-      </div>
-      <img class="rt-racc" src="assets/reel-tracker/raccoon-1.webp" alt="" width="120" height="120" loading="lazy">
-      <div class="links"><a class="play rt-play" href="https://play.google.com/store/apps/details?id=com.healthyscrolling.reeltracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small rt-more" href="reel-tracker/">Swipe the demo →</a></div>
-    </article>
-    <article class="card sd" aria-labelledby="sd-title">
-      <svg class="sd-bg" viewBox="0 0 300 230" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="30"><path d="M28 82 L150 18 L272 82"/><path d="M28 146 L150 82 L272 146"/><path d="M28 210 L150 146 L272 210"/></g></svg>
-      <div class="sd-top">
-        <a class="sd-icon" href="screen-distance/"><img src="assets/screen-distance.png" alt="Screen Distance for Android icon" width="64" height="64"></a>
-        <span class="sd-new">New · Eye health</span>
-      </div>
-      <h3 id="sd-title"><a href="screen-distance/">Screen Distance <span>for Android</span></a></h3>
-      <p>Phone too close to your eyes for too long? It gently asks you to hold it further away, in any app. Private and on-device.</p>
-      <div class="sd-meter" aria-hidden="true">
-        <span class="sd-eye">👁</span>
-        <span class="sd-track"><span class="sd-zone"></span><span class="sd-phone">📱</span></span>
-        <span class="sd-read"><span class="ok">42 cm</span><span class="bad">18 cm</span></span>
-      </div>
-      <div class="links"><a class="play sd-play" href="https://play.google.com/store/apps/details?id=com.screendistance.android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small sd-more" href="screen-distance/">Try the demo →</a></div>
-    </article>
-    <article class="rw" aria-labelledby="rw-title">
-      <a class="rw-sky" href="ribwork/" tabindex="-1" aria-hidden="true">
-        <svg class="rw-ribs" viewBox="-10 0 320 260"><defs><radialGradient id="rwg"><stop offset="0" stop-color="#cdd6ea" stop-opacity=".24"/><stop offset="1" stop-color="#cdd6ea" stop-opacity="0"/></radialGradient></defs><ellipse class="rw-glow" cx="150" cy="126" rx="170" ry="140" fill="url(#rwg)"/><g fill="none" stroke="#d3dae8" stroke-opacity=".8" stroke-width="5.5" stroke-linecap="round"><path d="M150 34 C190 20 224 36 219 61M150 34 C110 20 76 36 81 61M150 66 C204 52 248 68 243 93M150 66 C96 52 52 68 57 93M150 97 C211 83 262 99 255 124M150 97 C89 83 38 99 45 124M150 129 C214 115 266 131 259 156M150 129 C86 115 34 131 41 156M150 161 C210 147 260 163 253 188M150 161 C90 147 40 163 47 188M150 193 C200 179 242 195 236 220M150 193 C100 179 58 195 64 220"/></g></svg>
-        <span class="rw-say"><b>breathe in</b><b>hold</b><b>breathe out</b></span>
-        <img class="rw-icon" src="assets/ribwork.png" alt="" width="64" height="64">
-      </a>
-      <div class="rw-body">
-        <p class="rw-kicker">New · Breathing</p>
-        <h3 id="rw-title"><a href="ribwork/">Ribwork<small>Breathe slower · hold longer</small></a></h3>
-        <p>Follow a quiet drawing of your ribs through 4-7-8 and box breathing, then grow a longer, calmer breath hold. No ads.</p>
-        <ul class="rw-breaths" aria-label="Free breaths"><li>4-7-8</li><li>Box</li><li>Breath holds</li><li>Make your own</li></ul>
-        <div class="rw-cta">
-          <a class="rw-play" href="https://play.google.com/store/apps/details?id=io.github.rajbb429.ribwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
-          <a class="rw-more" href="ribwork/">Breathe one round <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
@@ -572,6 +551,77 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
         </div>
       </div>
     </article>
+  </div>
+</div></section>
+
+<section id="apps"><div class="wrap">
+  <h2>Everyday apps</h2>
+  <p class="lead">For your eyes, your breathing, your scrolling and your rent book.</p>
+  <div class="grid five">
+    <article class="okd" aria-labelledby="okd-title">
+      <a class="okd-view" href="optokinetic-drum/" tabindex="-1" aria-hidden="true">
+        <span class="okd-stripes"></span>
+        <span class="okd-fix"></span>
+        <span class="okd-card"><b>8</b><b>3</b><b>6</b></span>
+        <img class="okd-icon" src="assets/optokinetic-drum.png" alt="" width="64" height="64">
+      </a>
+      <div class="okd-body">
+        <p class="okd-kicker">New · Vision training</p>
+        <h3 id="okd-title"><a href="optokinetic-drum/">Optokinetic Drum<span>Eye &amp; vestibular trainer</span></a></h3>
+        <p>Keep your eyes on the dot and let the world move. Six training modes, guided programs and streaks, and the new Numbers mode.</p>
+        <ul class="okd-modes" aria-label="Training modes"><li style="--c:#5aa6ff">Drum</li><li style="--c:#b39bff">Drill</li><li style="--c:#ff8a80">Saccades</li><li style="--c:#4fe0a6">Pursuits</li><li style="--c:#ffa95c">Arrows</li><li class="n" style="--c:#40e0c8">Numbers</li></ul>
+        <div class="okd-cta">
+          <a class="okd-play" href="https://play.google.com/store/apps/details?id=com.rajbb429.optokineticdrum"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
+          <a class="okd-more" href="optokinetic-drum/">Try the drum <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="card rt" aria-labelledby="rt-title">
+      <div class="rt-top">
+        <a class="rt-icon" href="reel-tracker/"><img src="assets/reel-tracker.png" alt="Reel Tracker icon" width="64" height="64"></a>
+        <span class="rt-new">New · Wellbeing</span>
+      </div>
+      <h3 id="rt-title"><a href="reel-tracker/">Reel Tracker <span>Healthy scrolling</span></a></h3>
+      <p>Counts every reel you watch, live, and helps you watch a few less each week. Your raccoon goes from Fresh to Cooked.</p>
+      <div class="rt-counter" aria-hidden="true">
+        <span class="rt-pill"><span class="rt-dot"></span><span class="rt-n"><b>12</b><b>20</b><b>31</b></span><small>/ 20</small></span>
+        <span class="rt-lv"><b>Fresh</b><b>Dull</b><b>Toasted</b></span>
+      </div>
+      <img class="rt-racc" src="assets/reel-tracker/raccoon-1.webp" alt="" width="120" height="120" loading="lazy">
+      <div class="links"><a class="play rt-play" href="https://play.google.com/store/apps/details?id=com.healthyscrolling.reeltracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small rt-more" href="reel-tracker/">Swipe the demo →</a></div>
+    </article>
+    <article class="card sd" aria-labelledby="sd-title">
+      <svg class="sd-bg" viewBox="0 0 300 230" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="30"><path d="M28 82 L150 18 L272 82"/><path d="M28 146 L150 82 L272 146"/><path d="M28 210 L150 146 L272 210"/></g></svg>
+      <div class="sd-top">
+        <a class="sd-icon" href="screen-distance/"><img src="assets/screen-distance.png" alt="Screen Distance for Android icon" width="64" height="64"></a>
+        <span class="sd-new">New · Eye health</span>
+      </div>
+      <h3 id="sd-title"><a href="screen-distance/">Screen Distance <span>for Android</span></a></h3>
+      <p>Phone too close to your eyes for too long? It gently asks you to hold it further away, in any app. Private and on-device.</p>
+      <div class="sd-meter" aria-hidden="true">
+        <span class="sd-eye">👁</span>
+        <span class="sd-track"><span class="sd-zone"></span><span class="sd-phone">📱</span></span>
+        <span class="sd-read"><span class="ok">42 cm</span><span class="bad">18 cm</span></span>
+      </div>
+      <div class="links"><a class="play sd-play" href="https://play.google.com/store/apps/details?id=com.screendistance.android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="small sd-more" href="screen-distance/">Try the demo →</a></div>
+    </article>
+    <article class="rw" aria-labelledby="rw-title">
+      <a class="rw-sky" href="ribwork/" tabindex="-1" aria-hidden="true">
+        <svg class="rw-ribs" viewBox="-10 0 320 260"><defs><radialGradient id="rwg"><stop offset="0" stop-color="#cdd6ea" stop-opacity=".24"/><stop offset="1" stop-color="#cdd6ea" stop-opacity="0"/></radialGradient></defs><ellipse class="rw-glow" cx="150" cy="126" rx="170" ry="140" fill="url(#rwg)"/><g fill="none" stroke="#d3dae8" stroke-opacity=".8" stroke-width="5.5" stroke-linecap="round"><path d="M150 34 C190 20 224 36 219 61M150 34 C110 20 76 36 81 61M150 66 C204 52 248 68 243 93M150 66 C96 52 52 68 57 93M150 97 C211 83 262 99 255 124M150 97 C89 83 38 99 45 124M150 129 C214 115 266 131 259 156M150 129 C86 115 34 131 41 156M150 161 C210 147 260 163 253 188M150 161 C90 147 40 163 47 188M150 193 C200 179 242 195 236 220M150 193 C100 179 58 195 64 220"/></g></svg>
+        <span class="rw-say"><b>breathe in</b><b>hold</b><b>breathe out</b></span>
+        <img class="rw-icon" src="assets/ribwork.png" alt="" width="64" height="64">
+      </a>
+      <div class="rw-body">
+        <p class="rw-kicker">New · Breathing</p>
+        <h3 id="rw-title"><a href="ribwork/">Ribwork<small>Breathe slower · hold longer</small></a></h3>
+        <p>Follow a quiet drawing of your ribs through 4-7-8 and box breathing, then grow a longer, calmer breath hold. No ads.</p>
+        <ul class="rw-breaths" aria-label="Free breaths"><li>4-7-8</li><li>Box</li><li>Breath holds</li><li>Make your own</li></ul>
+        <div class="rw-cta">
+          <a class="rw-play" href="https://play.google.com/store/apps/details?id=io.github.rajbb429.ribwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
+          <a class="rw-more" href="ribwork/">Breathe one round <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
     <article class="kr" aria-labelledby="kr-title">
       <a class="kr-street" href="kiraya/" tabindex="-1" aria-hidden="true">
         <svg viewBox="0 0 240 138" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="34" cy="26" r="9" fill="#f6f4ee" opacity=".9"/><path d="M108 138V46l28 -16l28 16V138z" fill="#f6f4ee"/><rect class="kr-win" style="--d:0" x="116" y="56" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:5" x="138" y="56" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:1" x="116" y="80" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:6" x="138" y="80" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:2" x="116" y="104" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:7" x="138" y="104" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:3" x="116" y="128" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:8" x="138" y="128" width="13" height="15" rx="2"/><path d="M170 138V30l39 -16l39 16V138z" fill="#f6f4ee"/><rect class="kr-win" style="--d:4" x="178" y="40" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:0" x="200" y="40" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:5" x="222" y="40" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:1" x="178" y="64" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:6" x="200" y="64" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:2" x="222" y="64" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:7" x="178" y="88" width="13" height="15" rx="2"/><rect class="kr-late" x="200" y="88" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:3" x="222" y="88" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:8" x="178" y="112" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:4" x="200" y="112" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:0" x="222" y="112" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:5" x="178" y="136" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:1" x="200" y="136" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:6" x="222" y="136" width="13" height="15" rx="2"/></svg>
@@ -591,19 +641,19 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
 </div></section>
 
 <section id="about"><div class="wrap">
-  <h2>About us</h2>
-  <p class="lead">MB Apps Co. is a small independent studio making light-hearted games for Android.</p>
-  <div class="about">
-    <div><b>Quick to play</b><span>Every game is built to be fun within the first minute.</span></div>
-    <div><b>Fair and free</b><span>Free to download. Ads never get in the way of play, and purchases are never needed to win.</span></div>
-    <div><b>Privacy first</b><span>Our games need no account and collect no personal data. Kiraya has an account, to keep your rent records safe. Every app has its own clear privacy policy.</span></div>
-  </div>
+  <h2>How we make things</h2>
+  <p class="lead">MB Apps Co. is an independent Android developer. Each app gets its own look, its own page and a straight answer about what it costs.</p>
+  <dl class="about">
+    <div><dt>Free to start</dt><dd>All ten are free to install. Paid extras are optional, and each app’s page says what you get.</dd></div>
+    <div><dt>Honest about ads</dt><dd>Spot Dash, Optokinetic Drum, Reel Tracker, Screen Distance and Ribwork have none. Where a game shows ads, its page tells you.</dd></div>
+    <div><dt>Your data stays yours</dt><dd>Only Kiraya needs an account, so your rent records survive a lost phone. Every app has its own privacy policy.</dd></div>
+  </dl>
 </div></section>
 
 <section id="contact"><div class="wrap">
   <div class="contact">
-    <h2>Get in touch</h2>
-    <p>Questions, bug reports, ideas or business enquiries. We usually reply within two working days.</p>
+    <div><h2>Get in touch</h2>
+    <p>Found a bug, stuck on a floor, or have an idea? Email us. We usually reply within two working days.</p></div>
     <a class="btn" href="mailto:mbapps.co@gmail.com">mbapps.co@gmail.com</a>
   </div>
 </div></section>
@@ -611,7 +661,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
 
 <footer><div class="wrap">
   <span>© 2026 MB Apps Co. All rights reserved.</span>
-  <ul aria-label="Privacy policies"><li><a href="spot-dash/privacy-policy.html">Spot Dash privacy</a></li><li><a href="teeter-smash/privacy-policy.html">Teeter Smash privacy</a></li><li><a href="fart-together/privacy-policy.html">Fart, Race, Laugh Together privacy</a></li><li><a href="box-count/privacy-policy.html">Box Count privacy</a></li><li><a href="hush/privacy-policy.html">Hush privacy</a></li><li><a href="screen-distance/privacy-policy.html">Screen Distance privacy</a></li><li><a href="reel-tracker/privacy-policy.html">Reel Tracker privacy</a></li><li><a href="ribwork/privacy-policy.html">Ribwork privacy</a></li><li><a href="kiraya/privacy-policy.html">Kiraya privacy</a></li><li><a href="optokinetic-drum/privacy-policy.html">Optokinetic Drum privacy</a></li></ul>
+  <div><b>Privacy policies</b><ul aria-label="Privacy policies"><li><a href="spot-dash/privacy-policy.html">Spot Dash</a></li><li><a href="teeter-smash/privacy-policy.html">Teeter Smash</a></li><li><a href="fart-together/privacy-policy.html">Fart, Race, Laugh Together</a></li><li><a href="box-count/privacy-policy.html">Box Count</a></li><li><a href="hush/privacy-policy.html">Hush</a></li><li><a href="screen-distance/privacy-policy.html">Screen Distance</a></li><li><a href="reel-tracker/privacy-policy.html">Reel Tracker</a></li><li><a href="ribwork/privacy-policy.html">Ribwork</a></li><li><a href="kiraya/privacy-policy.html">Kiraya</a></li><li><a href="optokinetic-drum/privacy-policy.html">Optokinetic Drum</a></li></ul></div>
 </div></footer>
 <script>
 document.querySelectorAll('.hush-cam').forEach(cam => {
