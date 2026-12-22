@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MB Apps Co. · Small, silly games for Android</title>
-<meta name="description" content="MB Apps Co. makes small, silly games and helpful apps for Android: Spot Dash, Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count and Hush: Night Shift Escape.">
+<meta name="description" content="MB Apps Co. makes small, silly games and helpful apps for Android: Spot Dash, Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count, Hush: Night Shift Escape and Kiraya, a rent manager for landlords.">
 <link rel="canonical" href="https://rajbb429.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MB Apps Co.">
 <meta property="og:title" content="MB Apps Co. · Small, silly games for Android">
-<meta property="og:description" content="Spot Dash, Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count and Hush: Night Shift Escape. Free on Google Play.">
+<meta property="og:description" content="Spot Dash, Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count, Hush: Night Shift Escape and Kiraya. Free on Google Play.">
 <meta property="og:url" content="https://rajbb429.github.io/">
 <meta property="og:image" content="https://rajbb429.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,8 @@
  {"@type":"MobileApplication","name":"Box Count: Quick Counting Game","url":"https://rajbb429.github.io/box-count/","image":"https://rajbb429.github.io/assets/box-count.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Reel Tracker: Healthy Scrolling","url":"https://rajbb429.github.io/reel-tracker/","image":"https://rajbb429.github.io/assets/reel-tracker.png","operatingSystem":"Android","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.healthyscrolling.reeltracker","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Screen Distance for Android","url":"https://rajbb429.github.io/screen-distance/","image":"https://rajbb429.github.io/assets/screen-distance.png","operatingSystem":"Android","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.screendistance.android","publisher":{"@id":"https://rajbb429.github.io/#org"}},
- {"@type":"MobileApplication","name":"Hush: Night Shift Escape","url":"https://rajbb429.github.io/hush/","image":"https://rajbb429.github.io/assets/hush.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.hushnightshift.game","publisher":{"@id":"https://rajbb429.github.io/#org"}}
+ {"@type":"MobileApplication","name":"Hush: Night Shift Escape","url":"https://rajbb429.github.io/hush/","image":"https://rajbb429.github.io/assets/hush.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.hushnightshift.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
+ {"@type":"MobileApplication","name":"Kiraya: Rent & Tenant Manager","url":"https://rajbb429.github.io/kiraya/","image":"https://rajbb429.github.io/assets/kiraya.png","operatingSystem":"Android","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"installUrl":"https://play.google.com/store/apps/details?id=com.getkiraya.app","author":{"@id":"https://rajbb429.github.io/#org"}}
 ]}
 </script>
 <style>
@@ -300,6 +301,31 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
 .sp-more:hover{text-decoration:underline}
 @media (prefers-color-scheme:dark){.sp{border-color:#2a2440;box-shadow:0 6px 0 rgba(0,0,0,.35),0 18px 36px -14px rgba(0,0,0,.5)}}
 @media (prefers-reduced-motion:reduce){.sp-lens{animation:none;left:75%;border-color:#ffb400}.sp-play{transition:none}}
+/* Kiraya: a street of flats at dusk. Windows light up as the rent comes in */
+@font-face{font-family:KrJakarta;font-weight:200 800;font-display:swap;src:url(kiraya/fonts/plus-jakarta-sans.woff2) format("woff2")}
+@font-face{font-family:KrJakarta;font-weight:200 800;font-display:swap;src:url(kiraya/fonts/plus-jakarta-sans-ext.woff2) format("woff2");unicode-range:U+20A0-20C0}
+.kr{display:flex;flex-direction:column;background:#fff;color:#0b2523;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(6,60,54,.5),0 0 0 1px rgba(11,60,54,.1);font-family:KrJakarta,system-ui,sans-serif}
+.kr-street{position:relative;display:block;height:138px;overflow:hidden;background:linear-gradient(#062522,#0d6b61)}
+.kr-street svg{position:absolute;inset:0;width:100%;height:100%}
+.kr-win{fill:#2f5a55;animation:krLit 9s infinite both;animation-delay:calc(var(--d)*.55s)}
+@keyframes krLit{0%,5%{fill:#2f5a55}8%,88%{fill:#ffd978}94%,100%{fill:#2f5a55}}
+.kr-late{fill:#2f5a55}
+.kr-icon{position:absolute;left:20px;bottom:12px;width:64px;height:64px;border-radius:16px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.kr-body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
+.kr h3{margin:0 0 8px;font-size:30px;line-height:1.05;font-weight:750;letter-spacing:-.035em}
+.kr h3 a{color:inherit;text-decoration:none}
+.kr h3 span{display:block;font-size:16px;font-weight:650;letter-spacing:-.01em;color:#0b7a70;margin-top:5px}
+.kr-body>p{margin:0 0 14px;color:#48625e;font-size:15px;flex:1}
+.kr-due{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px dashed #b9d2cc;border-bottom:1px dashed #b9d2cc;padding:8px 0;margin:0 0 16px;font-size:13.5px;font-weight:600;color:#48625e}
+.kr-due b{color:#0b2523;font-size:16px;font-weight:750;font-variant-numeric:tabular-nums}
+.kr-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kr-play{display:inline-flex;align-items:center;gap:8px;background:#0b7a70;color:#fff;text-decoration:none;border-radius:99px 99px 99px 12px;padding:9px 16px;font-weight:750;font-size:14px;transition:transform .15s}
+.kr-play:hover{transform:translateY(-2px)}
+.kr-play svg{width:18px;height:18px}
+.kr-more{color:#0b7a70;font-weight:700;font-size:13px;text-decoration:none}
+.kr-more:hover{text-decoration:underline}
+@media (prefers-color-scheme:dark){.kr{background:#0f2623;color:#e9f5f2;box-shadow:0 18px 40px -18px rgba(0,0,0,.7),0 0 0 1px #1f3d38}.kr h3 span,.kr-more{color:#5eead4}.kr-body>p,.kr-due{color:#a0bbb5}.kr-due{border-color:#2b4f49}.kr-due b{color:#e9f5f2}}
+@media (prefers-reduced-motion:reduce){.kr-win{animation:none;fill:#ffd978}.kr-play{transition:none}}
 </style>
 </head>
 <body>
@@ -443,6 +469,21 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
         </div>
       </div>
     </article>
+    <article class="kr" aria-labelledby="kr-title">
+      <a class="kr-street" href="kiraya/" tabindex="-1" aria-hidden="true">
+        <svg viewBox="0 0 240 138" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="34" cy="26" r="9" fill="#f6f4ee" opacity=".9"/><path d="M108 138V46l28 -16l28 16V138z" fill="#f6f4ee"/><rect class="kr-win" style="--d:0" x="116" y="56" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:5" x="138" y="56" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:1" x="116" y="80" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:6" x="138" y="80" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:2" x="116" y="104" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:7" x="138" y="104" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:3" x="116" y="128" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:8" x="138" y="128" width="13" height="15" rx="2"/><path d="M170 138V30l39 -16l39 16V138z" fill="#f6f4ee"/><rect class="kr-win" style="--d:4" x="178" y="40" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:0" x="200" y="40" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:5" x="222" y="40" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:1" x="178" y="64" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:6" x="200" y="64" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:2" x="222" y="64" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:7" x="178" y="88" width="13" height="15" rx="2"/><rect class="kr-late" x="200" y="88" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:3" x="222" y="88" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:8" x="178" y="112" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:4" x="200" y="112" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:0" x="222" y="112" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:5" x="178" y="136" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:1" x="200" y="136" width="13" height="15" rx="2"/><rect class="kr-win" style="--d:6" x="222" y="136" width="13" height="15" rx="2"/></svg>
+        <img class="kr-icon" src="assets/kiraya.png" alt="" width="64" height="64" loading="lazy">
+      </a>
+      <div class="kr-body">
+        <h3 id="kr-title"><a href="kiraya/">Kiraya<span>Rent manager for landlords</span></a></h3>
+        <p>See who has paid and remind who hasn't on WhatsApp. Receipts and electricity bills done too.</p>
+        <div class="kr-due" aria-hidden="true"><span>Flat 302, due today</span><b>₹17,500</b></div>
+        <div class="kr-cta">
+          <a class="kr-play" href="https://play.google.com/store/apps/details?id=com.getkiraya.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
+          <a class="kr-more" href="kiraya/">Collect some rent <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
   </div>
 </div></section>
 
@@ -452,7 +493,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
   <div class="about">
     <div><b>Quick to play</b><span>Every game is built to be fun within the first minute.</span></div>
     <div><b>Fair and free</b><span>Free to download. Ads never get in the way of play, and purchases are never needed to win.</span></div>
-    <div><b>Privacy first</b><span>No accounts and no personal data collected by us. Each game has its own clear privacy policy.</span></div>
+    <div><b>Privacy first</b><span>Our games need no account and collect no personal data. Kiraya has an account, to keep your rent records safe. Every app has its own clear privacy policy.</span></div>
   </div>
 </div></section>
 
@@ -467,7 +508,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
 
 <footer><div class="wrap">
   <span>© 2026 MB Apps Co. All rights reserved.</span>
-  <ul aria-label="Privacy policies"><li><a href="spot-dash/privacy-policy.html">Spot Dash privacy</a></li><li><a href="teeter-smash/privacy-policy.html">Teeter Smash privacy</a></li><li><a href="fart-together/privacy-policy.html">Fart, Race, Laugh Together privacy</a></li><li><a href="box-count/privacy-policy.html">Box Count privacy</a></li><li><a href="hush/privacy-policy.html">Hush privacy</a></li><li><a href="screen-distance/privacy-policy.html">Screen Distance privacy</a></li><li><a href="reel-tracker/privacy-policy.html">Reel Tracker privacy</a></li></ul>
+  <ul aria-label="Privacy policies"><li><a href="spot-dash/privacy-policy.html">Spot Dash privacy</a></li><li><a href="teeter-smash/privacy-policy.html">Teeter Smash privacy</a></li><li><a href="fart-together/privacy-policy.html">Fart, Race, Laugh Together privacy</a></li><li><a href="box-count/privacy-policy.html">Box Count privacy</a></li><li><a href="hush/privacy-policy.html">Hush privacy</a></li><li><a href="screen-distance/privacy-policy.html">Screen Distance privacy</a></li><li><a href="reel-tracker/privacy-policy.html">Reel Tracker privacy</a></li><li><a href="kiraya/privacy-policy.html">Kiraya privacy</a></li></ul>
 </div></footer>
 <script>
 document.querySelectorAll('.hush-cam').forEach(cam => {
