@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Can you beat this shot? · Teeter Smash</title>
+<title>Can you beat this shot? · Food Tower Smash</title>
 <meta name="description" content="Someone cleared this pile and dares you to do it with fewer balls. Same pile, same cannon.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3f9cff">
@@ -37,7 +37,7 @@ a:focus-visible{outline:4px solid #ffc83a;outline-offset:3px}
 <main class="card">
   <div id="c" hidden><div class="who" id="who"></div><div>cleared this pile in</div><div class="n" id="n"></div><div class="u" id="u"></div><p class="s" id="s"></p></div>
   <p id="bad" hidden>This challenge link is incomplete, but there are plenty of piles waiting for you.</p>
-  <a class="go" id="go" href="https://play.google.com/store/apps/details?id=com.teetersmash.game">Get Teeter Smash</a>
+  <a class="go" id="go" href="https://play.google.com/store/apps/details?id=com.teetersmash.game">Get Food Tower Smash</a>
   <div id="have" hidden><a class="get" href="https://play.google.com/store/apps/details?id=com.teetersmash.game">Don't have the game? Get it free</a><p class="tip">Then come back and tap the button to start this challenge.</p></div>
 </main>
 <script>
@@ -47,7 +47,7 @@ var A=['Crispy', 'Wobbly', 'Mighty', 'Sneaky', 'Golden', 'Turbo', 'Spicy', 'Joll
   var code=(new URLSearchParams(location.search).get('c')||'').toLowerCase(),p=code.split('.'),$=function(i){return document.getElementById(i)};
   var ok=p.length===9&&p[0]==='1'&&/^[ld]$/.test(p[1])&&p.slice(2).every(function(x){return /^[0-9a-z]{1,6}$/.test(x)});
   var shots=ok?parseInt(p[3],36):0,score=ok?parseInt(p[4],36):0,name=ok?parseInt(p[5],36):0;
-  if(!ok||shots<1||shots>99||score>400000||name>=102400){$('bad').hidden=false;$('h').textContent='Teeter Smash';return}
+  if(!ok||shots<1||shots>99||score>400000||name>=102400){$('bad').hidden=false;$('h').textContent='Food Tower Smash';return}
   $('c').hidden=false;$('who').textContent=A[Math.floor(name/3200)]+' '+B[Math.floor(name/100)%32]+' '+name%100;
   $('n').textContent=shots;$('u').textContent=shots===1?'ball':'balls';$('s').textContent='Score '+score.toLocaleString()+' · same pile, same cannon';
   if(/android/i.test(navigator.userAgent)){var g=$('go');g.textContent='Take the challenge';$('have').hidden=false;
