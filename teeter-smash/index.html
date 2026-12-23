@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Food Tower Smash: Block Blast · Free cannon game for Android</title>
-<meta name="description" content="Fire a cannon at towering food piles and knock every last piece off the table. 30 levels, endless mode, a weekly challenge and Grandma's china to avoid. Free on Google Play.">
+<meta name="description" content="Fire a cannon at towering food piles and knock every last piece off the table. 60 levels, 12 crazy food bosses, six places and endless mode. Free on Google Play.">
 <link rel="canonical" href="https://rajbb429.github.io/teeter-smash/">
 <link rel="icon" href="../assets/teeter-smash.png">
 <meta name="theme-color" content="#3f9cff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MB Apps Co.">
 <meta property="og:title" content="Food Tower Smash: Block Blast">
-<meta property="og:description" content="One cannon. One table piled sky-high. Knock it all off. Free on Google Play.">
+<meta property="og:description" content="60 levels, 12 crazy food bosses and one very big mess. Free on Google Play.">
 <meta property="og:url" content="https://rajbb429.github.io/teeter-smash/">
 <meta property="og:image" content="https://rajbb429.github.io/teeter-smash/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -88,7 +88,18 @@ h2{font-size:clamp(32px,4.5vw,48px);line-height:1.05;margin:0 0 10px}
 .shot:hover .phone{transform:rotate(0) translateY(-6px)}
 .phone img{display:block;width:100%;height:auto;border-radius:22px;aspect-ratio:9/16;object-fit:cover}
 .shot p{margin:14px 0 0;font-family:"Lilita One";font-size:20px}
-/* table of hazards */
+/* boss line-up */
+.gang{background:linear-gradient(#ff8ac4,#8f3fe0)}
+.gang .lead{color:#fff}
+.bosses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px}
+.bosses li{text-align:center;color:#fff}
+.bosses img{display:block;width:100%;max-width:170px;height:auto;margin:0 auto 10px;filter:drop-shadow(0 10px 10px rgba(43,29,58,.35));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.bosses li:hover img{transform:translateY(-8px) rotate(-4deg)}
+.bosses b{display:block;font:400 20px/1.15 "Lilita One",Nunito,sans-serif}
+.bosses span{font-size:14px;font-weight:800}
+@media (max-width:420px){.bosses{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.bosses img{transition:none}}
+/* new things to do */
 .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
 .item{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:20px;box-shadow:0 6px 0 var(--ink);position:relative}
 .item .e{font-size:42px;line-height:1;display:block;margin-bottom:10px}
@@ -135,10 +146,10 @@ footer a{color:#fff}
   <div class="wrap">
     <div>
       <h1 class="toon">Knock the <em>whole pile</em> off the table.</h1>
-      <p class="sub">One cannon. One picnic table stacked sky-high with pizza boxes, iced drinks, ramen bowls and cakes. Aim, fire and send every last piece flying.</p>
+      <p class="sub">One ice-cream-cone cannon. One table stacked sky-high with treats. Aim, fire, send every last piece flying, then take on King Burger and his gang.</p>
       <div class="cta">
         <a class="gp" href="https://play.google.com/store/apps/details?id=com.teetersmash.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
-        <span class="free">Free · 30 levels + endless</span>
+        <span class="free">Free · 60 levels + endless</span>
       </div>
     </div>
     <div class="toy" aria-label="A little food pile you can knock over">
@@ -154,32 +165,53 @@ footer a{color:#fff}
 
 <section><div class="wrap">
   <h2 class="toon">Pure, crunchy chaos</h2>
-  <p class="lead">Every shot is real physics. Topple a tower, start a chain, pop a fizz bottle and watch the whole table go.</p>
+  <p class="lead">Every shot is real physics. Topple a tower, set off the popcorn, shake up a soda geyser and watch the whole table go.</p>
   <div class="shots">
-    <figure class="shot" style="--r:-3deg;margin:0"><div class="phone"><img src="img/shot-1.jpg" alt="A fizz bottle bursting in the middle of a food pile" width="540" height="960" loading="lazy"></div><p>Pop the fizz</p></figure>
-    <figure class="shot" style="--r:2deg;margin:0"><div class="phone"><img src="img/shot-2.jpg" alt="A giant boss pile on the picnic table at sunset" width="540" height="960" loading="lazy"></div><p>Beat the boss piles</p></figure>
-    <figure class="shot" style="--r:-2deg;margin:0"><div class="phone"><img src="img/shot-3.jpg" alt="A night-time level with garden hedges guarding the pile" width="540" height="960" loading="lazy"></div><p>Find a way through</p></figure>
-    <figure class="shot" style="--r:3deg;margin:0"><div class="phone"><img src="img/shot-4.jpg" alt="A towering stack of iced drinks bursting apart" width="540" height="960" loading="lazy"></div><p>Bring it all down</p></figure>
+    <figure class="shot" style="--r:-3deg;margin:0"><div class="phone"><img src="img/shot-1.jpg" alt="Popcorn exploding through a tower of waffles and tins in the snow" width="540" height="960" loading="lazy"></div><p>Total chaos</p></figure>
+    <figure class="shot" style="--r:2deg;margin:0"><div class="phone"><img src="img/shot-2.jpg" alt="King Burger under fire on a cheese moon" width="540" height="960" loading="lazy"></div><p>Beat the bosses</p></figure>
+    <figure class="shot" style="--r:-2deg;margin:0"><div class="phone"><img src="img/shot-3.jpg" alt="A gummy bear in a golden cage on top of a tower" width="540" height="960" loading="lazy"></div><p>Rescue the bear</p></figure>
+    <figure class="shot" style="--r:3deg;margin:0"><div class="phone"><img src="img/shot-4.jpg" alt="A soda geyser blasting a carnival table apart" width="540" height="960" loading="lazy"></div><p>Boom! Fizz! Splat!</p></figure>
+    <figure class="shot" style="--r:-2deg;margin:0"><div class="phone"><img src="img/shot-5.jpg" alt="The Gingerbread Knight holding up a peppermint shield" width="540" height="960" loading="lazy"></div><p>Dodge the shield</p></figure>
+    <figure class="shot" style="--r:2deg;margin:0"><div class="phone"><img src="img/shot-6.jpg" alt="A tall tower of sweets under a purple candy sky" width="540" height="960" loading="lazy"></div><p>Topple the tower</p></figure>
   </div>
 </div></section>
 
-<section style="padding-top:20px"><div class="wrap">
-  <h2 class="toon">What's on the table</h2>
-  <p class="lead">Six chapters, each bringing something new to deal with. Then endless mode, with a brand-new pile every level.</p>
+<section class="gang"><div class="wrap">
+  <h2 class="toon">Meet the food gang</h2>
+  <p class="lead">Twelve bosses, one every fifth level, and each has its own trick. Knock one below half health and it gets angry.</p>
+  <ul class="bosses">
+    <li><img src="img/boss-gummy.webp" alt="" width="300" height="300" loading="lazy"><b>Gummy King</b><span>Level 5</span></li>
+    <li><img src="img/boss-cake.webp" alt="" width="300" height="300" loading="lazy"><b>Cake Monster</b><span>Level 10</span></li>
+    <li><img src="img/boss-gumball.webp" alt="" width="300" height="300" loading="lazy"><b>Gumball Gary</b><span>Level 15</span></li>
+    <li><img src="img/boss-sundae.webp" alt="" width="300" height="300" loading="lazy"><b>Sundae Giant</b><span>Level 20</span></li>
+    <li><img src="img/boss-donut.webp" alt="" width="300" height="300" loading="lazy"><b>Donut Racer</b><span>Level 25</span></li>
+    <li><img src="img/boss-jelly.webp" alt="" width="300" height="300" loading="lazy"><b>Jelly Queen</b><span>Level 30</span></li>
+    <li><img src="img/boss-snow.webp" alt="" width="300" height="300" loading="lazy"><b>Chef Snowball</b><span>Level 35</span></li>
+    <li><img src="img/boss-ginger.webp" alt="" width="300" height="300" loading="lazy"><b>Gingerbread Knight</b><span>Level 40</span></li>
+    <li><img src="img/boss-jack.webp" alt="" width="300" height="300" loading="lazy"><b>Jack Popcorn</b><span>Level 45</span></li>
+    <li><img src="img/boss-cloud.webp" alt="" width="300" height="300" loading="lazy"><b>Candy Floss Cloud</b><span>Level 50</span></li>
+    <li><img src="img/boss-cheese.webp" alt="" width="300" height="300" loading="lazy"><b>The Big Cheese</b><span>Level 55</span></li>
+    <li><img src="img/boss-burger.webp" alt="" width="300" height="300" loading="lazy"><b>King Burger</b><span>Level 60</span></li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="toon">Something new all the way</h2>
+  <p class="lead">Sixty levels with new goals, new towers and new places, then endless mode with tougher bosses.</p>
   <div class="menu">
-    <div class="item"><span class="lvl">Ch. 2</span><span class="e" aria-hidden="true">🥤</span><h3>Fizz bottles</h3><p>Shaken up and ready to blow. Hit one and it blasts everything around it.</p></div>
-    <div class="item"><span class="lvl">Ch. 3</span><span class="e" aria-hidden="true">🫖</span><h3>Grandma's china</h3><p>The one thing you must <b>not</b> break. Smash around it, or lose your third star.</p></div>
-    <div class="item"><span class="lvl">Ch. 3</span><span class="e" aria-hidden="true">🎠</span><h3>Spinning tables</h3><p>The whole pile turns. Aim where the target is going to be.</p></div>
-    <div class="item"><span class="lvl">Ch. 4</span><span class="e" aria-hidden="true">🍳</span><h3>Cast iron</h3><p>Heavy, stubborn pans that take two good hits to crack.</p></div>
-    <div class="item"><span class="lvl">Ch. 4–5</span><span class="e" aria-hidden="true">🌳</span><h3>Hedges &amp; umbrellas</h3><p>They block your shots, but every hit wears them down until they're gone.</p></div>
-    <div class="item"><span class="lvl">Ch. 5</span><span class="e" aria-hidden="true">🛞</span><h3>Rolling carts &amp; windmills</h3><p>Moving targets and spinning blades. Smash the wheels and the cart stops for good.</p></div>
+    <div class="item"><span class="e" aria-hidden="true">🧸</span><h3>Rescue the bear</h3><p>A gummy bear is stuck in a cage at the top. Bring it down gently.</p></div>
+    <div class="item"><span class="e" aria-hidden="true">⏱️</span><h3>Beat the clock</h3><p>Endless balls, very little time. Hold your finger down and keep firing.</p></div>
+    <div class="item"><span class="e" aria-hidden="true">☄️</span><h3>One giant ball</h3><p>A single huge shot to clear the whole table. Make it count.</p></div>
+    <div class="item"><span class="e" aria-hidden="true">⭐</span><h3>Golden tins</h3><p>Find the golden tins in the pile and knock them off with only a few balls.</p></div>
+    <div class="item"><span class="e" aria-hidden="true">🍿</span><h3>Popcorn, geysers &amp; magnets</h3><p>Hit one and it sets off everything around it. Line up a chain.</p></div>
+    <div class="item"><span class="e" aria-hidden="true">🎪</span><h3>Six places</h3><p>Follow the map from the backyard to the beach, candy land, a snowy bakery, a carnival and a cheese moon.</p></div>
   </div>
   <div class="pups" aria-label="Power-ups">
     <span class="pup"><i style="background:#ffc83a">🔱</i>Split shot</span>
     <span class="pup"><i style="background:#ff7a2f">🔥</i>Mega ball</span>
     <span class="pup"><i style="background:#ff4d8d">⚡</i>Laser</span>
     <span class="pup"><i style="background:#3a3f5c">💣</i>Bomb</span>
-    <span class="pup"><i style="background:#4cc52a">🎯</i>7 cannons &amp; 12 ball skins</span>
+    <span class="pup"><i style="background:#4cc52a">🎯</i>7 cannons &amp; 18 ball skins</span>
   </div>
 </div></section>
 
@@ -200,7 +232,7 @@ footer a{color:#fff}
   <details><summary>Is it free?</summary><p>Yes. Food Tower Smash is free to download and play. You can buy coin packs, a one-time Starter Pack or Skip Ads if you want, but you never need to pay to finish a level.</p></details>
   <details><summary>Are there ads?</summary><p>Only ones you choose to watch, for a reward like extra balls or bonus coins. There are no ads that pop up in the middle of play. Skip Ads gives you every reward without the video.</p></details>
   <details><summary>Does it work offline?</summary><p>Yes, the game plays without a connection. Reward videos and purchases need the internet.</p></details>
-  <details><summary>What data does it collect?</summary><p>We don't collect anything: no account, no name, no email. Your progress stays on your phone. Google's ad and payment services handle their own data, as explained in the <a href="privacy-policy.html">privacy policy</a>.</p></details>
+  <details><summary>What data does it collect?</summary><p>No account, no name, no email. Your progress stays on your phone. The app sends daily pile scores under a made-up name for the world ranking, plus anonymous game stats that you can turn off. Google's ad and payment services handle their own data, as explained in the <a href="privacy-policy.html">privacy policy</a>.</p></details>
   <details><summary>Which phones does it run on?</summary><p>Most Android phones and tablets. On slower phones it turns down a few visual effects automatically, so the smashing stays smooth.</p></details>
 </div></section>
 
