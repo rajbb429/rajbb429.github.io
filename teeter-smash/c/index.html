@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Can you beat this shot? · Food Tower Smash</title>
+<meta name="description" content="Someone cleared this pile and dares you to do it with fewer balls. Same pile, same cannon.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3f9cff">
+<meta property="og:title" content="Can you beat my shot? 💥">
+<meta property="og:description" content="Same pile, same cannon. Clear the table with fewer balls than me.">
+<meta property="og:image" content="https://rajbb429.github.io/teeter-smash/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/teeter-smash.png">
+<style>
+@font-face{font-family:"Lilita One";src:url(../fonts/lilita-one-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(../fonts/nunito-900.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--ink:#2b1d3a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 18px 120px;font:700 17px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);text-align:center;background:linear-gradient(#3f9cff,#bfe6ff 75%);position:relative;overflow-x:hidden}
+body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;border-top:4px solid var(--ink);background-color:#fff;background-image:linear-gradient(90deg,rgba(232,69,76,.6) 50%,transparent 50%),linear-gradient(rgba(232,69,76,.6) 50%,transparent 50%);background-size:32px 32px}
+h1{margin:0;font:400 clamp(38px,11vw,64px)/1 "Lilita One",system-ui,sans-serif;color:#fff;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;text-wrap:balance}
+.card{width:min(420px,100%);background:#fff7ea;border:4px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:24px 20px}
+.who{font:400 26px/1.1 "Lilita One",sans-serif;color:#c42f3a}
+.n{font:400 104px/1 "Lilita One",sans-serif;margin:6px 0 0}
+.u{font-size:18px}.s{color:#6a5a7a;font-size:15px;margin:6px 0 18px}
+.go{display:block;padding:15px 18px;border-radius:18px;border:3px solid #2f7a12;background:linear-gradient(#5fbf2a,#2f8a14);box-shadow:0 6px 0 #1d5a0c;color:#fff;font:400 26px/1.1 "Lilita One",sans-serif;text-decoration:none}
+.go:active{transform:translateY(5px);box-shadow:0 1px 0 #1d5a0c}
+.get{display:inline-block;margin-top:18px;padding:8px;color:var(--ink)}
+.tip{font-size:14px;color:#6a5a7a;margin:6px 0 0}
+a:focus-visible{outline:4px solid #ffc83a;outline-offset:3px}
+</style>
+</head>
+<body>
+<h1 id="h">Beat this shot</h1>
+<main class="card">
+  <div id="c" hidden><div class="who" id="who"></div><div>cleared this pile in</div><div class="n" id="n"></div><div class="u" id="u"></div><p class="s" id="s"></p></div>
+  <p id="bad" hidden>This challenge link is incomplete, but there are plenty of piles waiting for you.</p>
+  <a class="go" id="go" href="https://play.google.com/store/apps/details?id=com.teetersmash.game">Get Food Tower Smash</a>
+  <div id="have" hidden><a class="get" href="https://play.google.com/store/apps/details?id=com.teetersmash.game">Don't have the game? Get it free</a><p class="tip">Then come back and tap the button to start this challenge.</p></div>
+</main>
+<script>
+// the code holds only numbers; the same word lists as in the game turn one of them into a name
+var A=['Crispy', 'Wobbly', 'Mighty', 'Sneaky', 'Golden', 'Turbo', 'Spicy', 'Jolly', 'Cosmic', 'Fuzzy', 'Rapid', 'Royal', 'Salty', 'Lucky', 'Epic', 'Sleepy', 'Zesty', 'Bouncy', 'Frosty', 'Smoky', 'Crunchy', 'Dizzy', 'Swift', 'Cheesy', 'Brave', 'Giddy', 'Toasty', 'Funky', 'Glossy', 'Hungry', 'Quiet', 'Wild'],B=['Taco', 'Noodle', 'Donut', 'Pickle', 'Waffle', 'Burger', 'Muffin', 'Pretzel', 'Dumpling', 'Mango', 'Cookie', 'Pancake', 'Nacho', 'Bagel', 'Cupcake', 'Ramen', 'Pizza', 'Samosa', 'Churro', 'Biscuit', 'Popcorn', 'Truffle', 'Crumpet', 'Gelato', 'Radish', 'Sushi', 'Toffee', 'Kebab', 'Lemon', 'Pudding', 'Coconut', 'Walnut'];
+(function(){
+  var code=(new URLSearchParams(location.search).get('c')||'').toLowerCase(),p=code.split('.'),$=function(i){return document.getElementById(i)};
+  var ok=p.length===9&&p[0]==='1'&&/^[ld]$/.test(p[1])&&p.slice(2).every(function(x){return /^[0-9a-z]{1,6}$/.test(x)});
+  var shots=ok?parseInt(p[3],36):0,score=ok?parseInt(p[4],36):0,name=ok?parseInt(p[5],36):0;
+  if(!ok||shots<1||shots>99||score>400000||name>=102400){$('bad').hidden=false;$('h').textContent='Food Tower Smash';return}
+  $('c').hidden=false;$('who').textContent=A[Math.floor(name/3200)]+' '+B[Math.floor(name/100)%32]+' '+name%100;
+  $('n').textContent=shots;$('u').textContent=shots===1?'ball':'balls';$('s').textContent='Score '+score.toLocaleString()+' · same pile, same cannon';
+  if(/android/i.test(navigator.userAgent)){var g=$('go');g.textContent='Take the challenge';$('have').hidden=false;
+    g.href='intent://c/'+code+'#Intent;scheme=teetersmash;package=com.teetersmash.game;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.teetersmash.game')+';end'}
+})();
+</script>
+</body>
+</html>
