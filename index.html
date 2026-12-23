@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MB Apps Co. · Small, silly games for Android</title>
-<meta name="description" content="MB Apps Co. makes small, silly games and helpful apps for Android: Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count and Hush: Night Shift Escape.">
+<meta name="description" content="MB Apps Co. makes small, silly games and helpful apps for Android: Stillpoint, Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count and Hush: Night Shift Escape.">
 <link rel="canonical" href="https://rajbb429.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MB Apps Co.">
 <meta property="og:title" content="MB Apps Co. · Small, silly games for Android">
-<meta property="og:description" content="Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count and Hush: Night Shift Escape. Free on Google Play.">
+<meta property="og:description" content="Stillpoint, Reel Tracker, Screen Distance for Android, Teeter Smash, Fart, Race, Laugh Together, Box Count and Hush: Night Shift Escape. Free on Google Play.">
 <meta property="og:url" content="https://rajbb429.github.io/">
 <meta property="og:image" content="https://rajbb429.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,6 +24,7 @@
  {"@type":"MobileApplication","name":"Teeter Smash: Food Pile Blast","url":"https://rajbb429.github.io/teeter-smash/","image":"https://rajbb429.github.io/assets/teeter-smash.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.teetersmash.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Fart, Race, Laugh Together","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.fartogether.game","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Box Count","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount","publisher":{"@id":"https://rajbb429.github.io/#org"}},
+ {"@type":"MobileApplication","name":"Stillpoint: Focus App Blocker","url":"https://rajbb429.github.io/stillpoint/","image":"https://rajbb429.github.io/assets/stillpoint.png","operatingSystem":"Android","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Reel Tracker: Healthy Scrolling","url":"https://rajbb429.github.io/reel-tracker/","image":"https://rajbb429.github.io/assets/reel-tracker.png","operatingSystem":"Android","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.healthyscrolling.reeltracker","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Screen Distance for Android","url":"https://rajbb429.github.io/screen-distance/","image":"https://rajbb429.github.io/assets/screen-distance.png","operatingSystem":"Android","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.screendistance.android","publisher":{"@id":"https://rajbb429.github.io/#org"}},
  {"@type":"MobileApplication","name":"Hush: Night Shift Escape","url":"https://rajbb429.github.io/hush/","image":"https://rajbb429.github.io/assets/hush.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.hushnightshift.game","publisher":{"@id":"https://rajbb429.github.io/#org"}}
@@ -208,6 +209,46 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
 .ts-more:hover{text-decoration:underline}
 @media (prefers-color-scheme:dark){.ts{border-color:#000;box-shadow:0 6px 0 #000}}
 @media (prefers-reduced-motion:reduce){.ts:hover .ts-ball{animation:none}.ts-pile i{transition:none}.ts-play{transition:none}}
+/* Stillpoint: Swiss mono, black on white, one red square. The map loops through the idea: walk, stop, a box closes in */
+.sp{display:flex;flex-direction:column;background:#fff;color:#000;border:2px solid #000;border-radius:0;overflow:hidden;box-shadow:8px 8px 0 #000}
+.sp-map{position:relative;display:block;height:138px;overflow:hidden;background:#fff;border-bottom:2px solid #000}
+.sp-map svg{position:absolute;inset:0;width:100%;height:100%}
+.sp-floor{animation:spFloor 8s linear infinite}
+.sp-grid line{stroke:#dadada;stroke-width:1}
+.sp-old{fill:none;stroke:#000;stroke-width:2.5}
+.sp-new{fill:none;stroke:#000;stroke-width:2.5;stroke-dasharray:240;stroke-dashoffset:240;animation:spDraw 8s linear infinite}
+.sp-you{fill:#ff3b00;transform-box:fill-box;transform-origin:center;animation:spStep 8s steps(1,end) infinite}
+.sp-word{position:absolute;z-index:2;top:10px;left:12px;height:22px;overflow:hidden;font:900 20px/22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.04em}
+.sp-word b{position:absolute;left:0;top:0;white-space:nowrap;animation:spMoving 8s steps(1,end) infinite}
+.sp-word b+b{animation-name:spStill}
+.sp-icon{position:absolute;z-index:2;left:20px;bottom:-2px;width:64px;height:64px;border:2px solid #000;border-bottom:0}
+.sp-body{padding:16px 22px 22px;display:flex;flex-direction:column;flex:1}
+.sp-kicker{margin:0 0 6px;font:800 11px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:#ff3b00}
+.sp h3{margin:0 0 8px;font:900 38px/.9 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.05em;text-transform:uppercase}
+.sp h3 a{color:inherit;text-decoration:none}
+.sp h3 span{display:block;margin-top:8px;padding-top:8px;border-top:2px solid currentColor;font-size:.4em;letter-spacing:.02em;font-weight:700}
+.sp-body p{color:#4a4a4a;margin:0 0 16px;font-size:15px;flex:1}
+.sp-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sp-play{display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;text-decoration:none;padding:8px 14px;font-weight:800;font-size:14px;transition:transform .15s}
+.sp-play:hover{transform:translateY(-2px)}
+.sp-play svg{width:18px;height:18px}
+.sp-play.soon{background:transparent;color:#000;border:2px solid #000;padding:6px 12px}
+.sp-more{color:#000;font-weight:800;font-size:13px;text-decoration:none;border-bottom:2px solid #ff3b00}
+.sp-more:hover{background:#ff3b00;color:#fff}
+.sp a:focus-visible{outline-color:#ff3b00}
+@keyframes spFloor{0%,8%{transform:translateX(0)}45%,100%{transform:translateX(-60px)}}
+@keyframes spDraw{0%,45%{stroke-dashoffset:240;opacity:1}85%,99.9%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes spStep{0%{transform:scale(1)}10%{transform:scale(1.35)}14%{transform:scale(1)}19%{transform:scale(1.35)}23%{transform:scale(1)}28%{transform:scale(1.35)}32%{transform:scale(1)}37%{transform:scale(1.35)}41%{transform:scale(1)}}
+@keyframes spMoving{0%{opacity:0}8%{opacity:1}85%,100%{opacity:0}}
+@keyframes spStill{0%{opacity:1}8%{opacity:0}85%,100%{opacity:1}}
+@media (prefers-color-scheme:dark){
+  .sp{background:#0b0b0b;color:#fff;border-color:#fff;box-shadow:8px 8px 0 #ff3b00}
+  .sp-map{background:#0b0b0b;border-color:#fff}.sp-grid line{stroke:#2c2c2c}.sp-old,.sp-new{stroke:#fff}
+  .sp-icon{border-color:#fff}.sp-body p{color:#b5b5b5}
+  .sp-play{background:#fff;color:#000}.sp-play.soon{background:transparent;color:#fff;border-color:#fff}
+  .sp-more{color:#fff}
+}
+@media (prefers-reduced-motion:reduce){.sp-floor,.sp-new,.sp-you,.sp-word b{animation:none}.sp-new{stroke-dashoffset:0}.sp-word b:first-child{opacity:0}.sp-play{transition:none}}
 </style>
 </head>
 <body>
@@ -228,6 +269,26 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
   <h2>Our games and apps</h2>
   <p class="lead">Free on Android phones and tablets.</p>
   <div class="grid">
+    <article class="sp" aria-labelledby="sp-title">
+      <a class="sp-map" href="stillpoint/" tabindex="-1" aria-hidden="true">
+        <svg viewBox="0 0 300 138" preserveAspectRatio="xMidYMid slice">
+          <g class="sp-floor"><g class="sp-grid"><line x1="-15" y1="0" x2="-15" y2="138"/><line x1="15" y1="0" x2="15" y2="138"/><line x1="45" y1="0" x2="45" y2="138"/><line x1="75" y1="0" x2="75" y2="138"/><line x1="105" y1="0" x2="105" y2="138"/><line x1="135" y1="0" x2="135" y2="138"/><line x1="165" y1="0" x2="165" y2="138"/><line x1="195" y1="0" x2="195" y2="138"/><line x1="225" y1="0" x2="225" y2="138"/><line x1="255" y1="0" x2="255" y2="138"/><line x1="285" y1="0" x2="285" y2="138"/><line x1="315" y1="0" x2="315" y2="138"/><line x1="345" y1="0" x2="345" y2="138"/><line x1="375" y1="0" x2="375" y2="138"/><line x1="405" y1="0" x2="405" y2="138"/><line x1="-60" y1="9" x2="420" y2="9"/><line x1="-60" y1="39" x2="420" y2="39"/><line x1="-60" y1="69" x2="420" y2="69"/><line x1="-60" y1="99" x2="420" y2="99"/><line x1="-60" y1="129" x2="420" y2="129"/></g><rect class="sp-old" x="120" y="39" width="60" height="60"/></g>
+          <path class="sp-new" d="M150 39H180V99H120V39Z"/>
+          <rect class="sp-you" x="143" y="62" width="14" height="14"/>
+        </svg>
+        <span class="sp-word"><b>MOVING</b><b>STILL</b></span>
+        <img class="sp-icon" src="assets/stillpoint.png" alt="" width="64" height="64">
+      </a>
+      <div class="sp-body">
+        <p class="sp-kicker">New · Focus</p>
+        <h3 id="sp-title"><a href="stillpoint/">Stillpoint<span>Focus App Blocker</span></a></h3>
+        <p>Sit still and your social apps go offline. Walk, and they're back. A distraction-free desk, without willpower.</p>
+        <div class="sp-cta">
+          <span class="sp-play soon">Coming soon to Google Play</span>
+          <a class="sp-more" href="stillpoint/">Take a walk →</a>
+        </div>
+      </div>
+    </article>
     <article class="card rt" aria-labelledby="rt-title">
       <div class="rt-top">
         <a class="rt-icon" href="reel-tracker/"><img src="assets/reel-tracker.png" alt="Reel Tracker icon" width="64" height="64"></a>
@@ -332,7 +393,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex-wrap:wra
 
 <footer><div class="wrap">
   <span>© 2026 MB Apps Co. All rights reserved.</span>
-  <ul aria-label="Privacy policies"><li><a href="teeter-smash/privacy-policy.html">Teeter Smash privacy</a></li><li><a href="fart-together/privacy-policy.html">Fart, Race, Laugh Together privacy</a></li><li><a href="box-count/privacy-policy.html">Box Count privacy</a></li><li><a href="hush/privacy-policy.html">Hush privacy</a></li><li><a href="screen-distance/privacy-policy.html">Screen Distance privacy</a></li><li><a href="reel-tracker/privacy-policy.html">Reel Tracker privacy</a></li></ul>
+  <ul aria-label="Privacy policies"><li><a href="teeter-smash/privacy-policy.html">Teeter Smash privacy</a></li><li><a href="fart-together/privacy-policy.html">Fart, Race, Laugh Together privacy</a></li><li><a href="box-count/privacy-policy.html">Box Count privacy</a></li><li><a href="hush/privacy-policy.html">Hush privacy</a></li><li><a href="screen-distance/privacy-policy.html">Screen Distance privacy</a></li><li><a href="reel-tracker/privacy-policy.html">Reel Tracker privacy</a></li><li><a href="stillpoint/privacy-policy.html">Stillpoint privacy</a></li></ul>
 </div></footer>
 <script>
 document.querySelectorAll('.hush-cam').forEach(cam => {
