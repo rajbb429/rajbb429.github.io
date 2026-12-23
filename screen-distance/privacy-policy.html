@@ -60,7 +60,7 @@ footer a{color:var(--soft)}
   <div class="top"><a class="mark" href="./"><img src="../assets/screen-distance.png" alt="" width="30" height="30">Screen Distance</a><a href="../">MB Apps Co. →</a></div>
   <svg width="56" height="43" viewBox="0 0 300 230" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="34"><path d="M28 82 L150 18 L272 82" stroke="#2F7BF5"/><path d="M28 146 L150 82 L272 146" stroke="#6EA4F7"/><path d="M28 210 L150 146 L272 210" stroke="#A8C8FA"/></g></svg>
   <h1>Privacy policy</h1>
-  <p class="when">Screen Distance for Android · Effective 18 December 2026</p>
+  <p class="when">Screen Distance for Android · Effective 23 December 2026</p>
   <div class="glance">
     <div><b>No personal data collected</b><span>Nothing about you is collected or shared.</span></div>
     <div><b>No internet access</b><span>The app can't send data anywhere.</span></div>
@@ -85,7 +85,7 @@ footer a{color:var(--soft)}
     <li><a href="#s13"><span>13</span>Contact</a></li>
   </ol></nav>
   <main>
-    <p class="intro">Screen Distance for Android (“the app”) helps reduce eye strain by reminding you when you hold your phone or tablet too close to your eyes. This policy explains what the app does with information on your device. In short: <b>the app does not collect or share any personal data, and it cannot connect to the internet.</b> The little it keeps (your settings and simple daily counts) stays on your device.</p>
+    <p class="intro">Screen Distance for Android (“the app”) helps reduce eye strain by reminding you when you hold your phone or tablet too close to your eyes. This policy explains what the app does with information on your device. In short: <b>the app does not collect or share any personal data, and it cannot connect to the internet.</b> The little it keeps (your settings and simple daily totals) stays on your device.</p>
     <p>The app is published by <b>MB Apps Co.</b> (“we”, “us”). If you have a question, write to <a href="mailto:mbapps.co@gmail.com">mbapps.co@gmail.com</a>.</p>
     <section class="sec" id="s1"><h2><span class="no">1</span>Summary</h2>
 <table>
@@ -103,29 +103,29 @@ footer a{color:var(--soft)}
   <li>Camera frames are analysed <b>on your device, in memory, in real time</b>, using Google’s ML Kit face detection library, which is built into the app and runs offline.</li>
   <li>From each frame, the app works out only the approximate position of your eyes to calculate a single number: the estimated viewing distance.</li>
   <li>Each frame is <b>discarded immediately</b> after analysis. <b>No photos, videos or face data are saved</b>, and nothing is used to identify you. The app does not perform facial recognition.</li>
-  <li>To save battery, the camera runs only in brief checks (about a second each) while the screen is on and unlocked, and checks are spaced out while you’re at a healthy distance. In Bedtime mode (Pro) checks run more often during the hours you choose. The camera never runs while the screen is off. Android shows its green camera indicator whenever the camera is in use.</li>
+  <li>To save battery, the camera runs only in brief checks (about a second each) while the screen is on and unlocked, and checks are spaced out while you’re at a healthy distance. It stays on longer only while you’re too close, until you move back, and while the live reading in the app is awake. In Bedtime mode (Pro) checks run more often during the hours you choose. The camera never runs while the screen is off. Android shows its green camera indicator whenever the camera is in use.</li>
 </ul>
 </section>
     <section class="sec" id="s3"><h2><span class="no">3</span>Motion and proximity sensors</h2>
 <p>The app reads the accelerometer and proximity sensor to decide when a distance check is worth doing, for example skipping checks while the device is resting on a table or held still. These readings are processed in memory and are not stored.</p>
 </section>
     <section class="sec" id="s4"><h2><span class="no">4</span>Which app is open (optional)</h2>
-<p>This is used only if you turn on <b>Only in selected apps</b> or add <b>per-app settings</b> (both Pro). The app then uses Android’s <i>Usage access</i> to see which app is currently on screen, so it can check your distance only in the apps you picked, or apply that app’s own distance and delay.</p>
+<p>This is used only if you give the app Android’s <i>Usage access</i>. The app then sees which app is currently on screen, so it can <b>leave certain apps alone</b> (map apps by default, so directions are never covered), check <b>only in selected apps</b> (Pro), or apply <b>per-app settings</b> (Pro).</p>
 <ul>
   <li>It reads only the name of the app in front, on your device, at the moment of a check.</li>
   <li>It does not read anything inside other apps, keep a history of your app use, or send it anywhere.</li>
-  <li>Your list of selected apps and per-app settings is stored on your device.</li>
+  <li>Your lists of apps and per-app settings are stored on your device.</li>
   <li>You can turn these features off, or remove Usage access in your device settings, at any time.</li>
 </ul>
 </section>
     <section class="sec" id="s5"><h2><span class="no">5</span>Phone calls</h2>
-<p>To avoid covering the screen during a call, the app checks whether the device’s audio is currently in call mode. It does <b>not</b> have access to your calls, contacts, phone number or call history, and it requests no phone permissions.</p>
+<p>To avoid covering the screen during a call, the app checks whether the device’s audio is currently in call mode. It does <b>not</b> have access to your calls, contacts, phone number or call history, and it requests no phone permissions. In the same way it checks whether the device is in Android’s car mode, and pauses if so.</p>
 </section>
     <section class="sec" id="s6"><h2><span class="no">6</span>Information stored on your device</h2>
 <p>The app saves a small amount of information <b>locally on your device only</b>:</p>
 <ul>
-  <li><b>Settings:</b> on/off state, alert distance, delay, check frequency, units, calibration factor, bedtime hours, per-app distance and delay, and the apps you chose for “Only in selected apps”.</li>
-  <li><b>Daily summaries:</b> simple counters per day (number of checks at a healthy distance, number of checks that were too close, and how many times the reminder appeared), kept for the last five weeks to show your weekly summary, then deleted automatically.</li>
+  <li><b>Settings:</b> on/off state, alert distance, delay, warnings, check frequency, units, who mostly uses the device (young child, older child, or teen/adult), calibration factor, pause, break reminders, kids mode, bedtime hours, per-app distance and delay, and the apps you chose to check or leave alone.</li>
+  <li><b>Daily summaries:</b> simple totals per day (time and number of checks at a healthy distance and too close, how many times the reminder appeared, how long the camera and the screen were on, and any outdoor time you log yourself), kept for the last five weeks, then deleted automatically.</li>
   <li><b>Parent lock PIN (optional):</b> stored only as a salted cryptographic hash, never as the PIN itself.</li>
   <li><b>Pro status:</b> whether the one-time Pro upgrade has been purchased.</li>
 </ul>
@@ -143,8 +143,9 @@ footer a{color:var(--soft)}
   <tr><td>Notifications (optional)</td><td>Show that monitoring is on, a “Tap to resume” message if Android paused it, and (Pro) a weekly summary on Sunday evenings.</td></tr>
   <tr><td>Run in the background (foreground service)</td><td>Keep monitoring while you use other apps.</td></tr>
   <tr><td>Start at boot</td><td>Resume monitoring after your device restarts.</td></tr>
+  <tr><td>Vibration</td><td>An optional buzz before the reminder appears.</td></tr>
   <tr><td>Google Play billing</td><td>Offer the optional one-time Pro upgrade.</td></tr>
-  <tr><td>Usage access (optional)</td><td>Only for “Only in selected apps” or per-app settings: to see which app is on screen (see section 4).</td></tr>
+  <tr><td>Usage access (optional)</td><td>To see which app is on screen, for apps left alone, “Only in selected apps” and per-app settings (see section 4).</td></tr>
 </table>
 <p>The app does <b>not</b> request internet, location, contacts, storage, microphone or phone permissions.</p>
 </section>
@@ -152,7 +153,7 @@ footer a{color:var(--soft)}
 <p>The app includes Google’s <b>ML Kit</b> (on-device face detection) and the <b>Google Play Billing Library</b>. ML Kit runs fully offline inside the app. Because the app has no internet permission, neither component can send data from the app over the network. Billing requests go through the separately installed Google Play Store app.</p>
 </section>
     <section class="sec" id="s10"><h2><span class="no">10</span>Children</h2>
-<p>Screen Distance is designed to be safe for families and children. The app does not collect personal information from anyone, including children, and contains no ads, no analytics, no social features and no links that collect data. The optional features that look at which app is open (section 4) are off by default, are set up by the device owner or a parent, and work entirely on the device.</p>
+<p>Screen Distance is designed to be safe for families and children. The app does not collect personal information from anyone, including children, and contains no ads, no analytics, no social features and no links that collect data. The optional features that look at which app is open (section 4) need a permission that is off by default, are set up by the device owner or a parent, and work entirely on the device.</p>
 </section>
     <section class="sec" id="s11"><h2><span class="no">11</span>Security</h2>
 <p>Because no data leaves your device and nothing sensitive is stored, there is no account, server or database that could be breached. The optional parent PIN is stored only as a salted hash. Data stored by the app is protected by Android’s normal app sandbox, so other apps can’t read it.</p>
