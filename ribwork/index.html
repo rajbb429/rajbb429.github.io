@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ribwork: 4-7-8, Box Breathing &amp; Breath Hold Practice · Free for Android</title>
+<meta name="description" content="A calm, uncluttered breathing app. Follow a drawing of your ribs through 4-7-8, box, equal and 4-7-6-6 breathing, make your own breath, and grow a longer breath hold a few seconds at a time. No ads, no account, works offline.">
+<link rel="canonical" href="https://rajbb429.github.io/ribwork/">
+<link rel="icon" href="../assets/ribwork.png">
+<meta name="theme-color" content="#11141c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MB Apps Co.">
+<meta property="og:title" content="Ribwork: breathe slower, hold longer">
+<meta property="og:description" content="4-7-8, box and equal breathing, plus breath-hold practice that grows with you. Free on Google Play.">
+<meta property="og:url" content="https://rajbb429.github.io/ribwork/">
+<meta property="og:image" content="https://rajbb429.github.io/ribwork/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"4-7-8 & Box Breathing: Ribwork","url":"https://rajbb429.github.io/ribwork/","image":"https://rajbb429.github.io/assets/ribwork.png","operatingSystem":"Android","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=io.github.rajbb429.ribwork","publisher":{"@type":"Organization","name":"MB Apps Co.","url":"https://rajbb429.github.io/"}}
+</script>
+<style>
+@font-face{font-family:Marcellus;src:url(fonts/marcellus-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--bg:#11141c;--bg2:#161a26;--hi:#2a3150;--panel:rgba(238,241,246,.045);--edge:rgba(238,241,246,.12);--ink:#eef1f6;--soft:#97a3ba;--rib:#d3dae8;--accent:#b9c9e8;--warm:#f0d9b5;--in:#a9c7ee;--hold:#d8c6f0;--out:#9fd6cf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.65 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.serif{font-family:Marcellus,Georgia,serif;font-weight:400}
+/* top bar */
+.bar{position:absolute;inset:0 0 auto;z-index:3}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.bar .me{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 20px Marcellus,Georgia,serif;letter-spacing:.03em;color:var(--ink)}
+.bar .me img{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 1px var(--edge)}
+.bar .back{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;background:rgba(255,255,255,.06);padding:6px 12px;border-radius:99px}
+.bar .back:hover{background:rgba(255,255,255,.12)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(70% 80% at 72% 46%,var(--hi),var(--bg2) 60%,var(--bg));padding:112px 0 64px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,76px);line-height:1.02;margin:0 0 18px;letter-spacing:.005em}
+.hero h1 em{font-style:normal;color:var(--warm)}
+.sub{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:470px;margin:0 0 28px}
+.cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.gp{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#151927;text-decoration:none;font-weight:700;font-size:17px;padding:14px 24px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(185,201,232,.55);transition:transform .2s}
+.gp:hover{transform:translateY(-2px)}
+.gp svg{width:20px;height:20px}
+.free{font-weight:600;color:var(--soft);font-size:15px}
+/* breathe-along */
+.toy{width:min(440px,100%);justify-self:center;text-align:center}
+.stage{position:relative;height:270px;display:grid;place-items:center}
+.stage svg{width:min(340px,92%);height:100%;overflow:visible}
+.word{font:400 30px/1.2 Marcellus,Georgia,serif;letter-spacing:.03em;margin:18px 0 0;min-height:36px}
+.hint{color:var(--soft);font-size:15px;margin:2px 0 18px;min-height:25px}
+.picks{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.picks button{font:inherit;font-size:14px;font-weight:600;color:var(--soft);background:transparent;border:1px solid var(--edge);border-radius:99px;padding:6px 14px;cursor:pointer}
+.picks button[aria-pressed="true"]{color:#151927;background:var(--accent);border-color:var(--accent)}
+.begin{font:inherit;font-weight:600;font-size:16px;color:var(--ink);background:transparent;border:1px solid rgba(214,220,232,.3);border-radius:999px;padding:11px 30px;cursor:pointer;min-height:48px}
+.begin:hover{background:rgba(255,255,255,.06)}
+.progress{height:3px;width:min(260px,80%);margin:14px auto 0;background:rgba(238,241,246,.1);border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--accent);border-radius:99px}
+/* sections */
+section{padding:80px 0}
+h2{font:400 clamp(30px,4.2vw,46px)/1.1 Marcellus,Georgia,serif;margin:0 0 12px}
+h2 em{font-style:normal;color:var(--warm)}
+.lead{color:var(--soft);font-size:18px;margin:0 0 36px;max-width:640px}
+.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;margin:0 -4px}
+.shot{flex:none;width:220px;scroll-snap-align:start;margin:0}
+.shot figcaption{color:var(--soft);font-size:14px;margin-top:12px;text-align:center}
+.phone{background:#0a0c12;padding:8px;border-radius:30px;border:1px solid var(--edge);box-shadow:0 18px 34px -12px rgba(0,0,0,.6);transition:transform .3s}
+.shot:hover .phone{transform:translateY(-6px)}
+.phone img{display:block;width:100%;height:auto;border-radius:22px;aspect-ratio:9/16}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
+.group{background:var(--panel);border:1px solid var(--edge);border-radius:22px;padding:24px 24px 14px}
+.group h3{font:400 13px/1 Figtree,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 10px;display:flex;justify-content:space-between}
+.group h3 b{color:var(--warm);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid rgba(238,241,246,.07)}
+.row:first-of-type{border-top:0}
+.row span:first-child{font:400 21px Marcellus,Georgia,serif}
+.row span:last-child{color:var(--soft);font-size:14px;text-align:right}
+/* hold growth */
+.hold{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.log{background:var(--panel);border:1px solid var(--edge);border-radius:22px;padding:22px 24px}
+.log-top{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;margin:18px 0 8px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--hold),rgba(216,198,240,.35));height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bars b{font-size:13px;color:var(--ink);font-weight:600}
+.bars.go i{height:var(--h)}
+.log small{color:var(--soft);font-size:13px;display:block;text-align:center}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:12px;color:var(--soft)}
+.steps li b{color:var(--ink);font-weight:600}
+.steps li::before{content:attr(data-n);font:400 20px Marcellus,Georgia,serif;color:var(--warm)}
+/* calm by design */
+.calm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px}
+.calm div{background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:20px}
+.calm b{display:block;font:400 20px Marcellus,Georgia,serif;margin-bottom:4px}
+.calm span{color:var(--soft);font-size:15px}
+/* full app */
+.pro{background:radial-gradient(80% 120% at 100% 0%,rgba(240,185,138,.16),transparent 60%),linear-gradient(160deg,#1c2133,#131722);border:1px solid rgba(240,217,181,.25);border-radius:30px;padding:40px clamp(22px,5vw,52px)}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px 28px;list-style:none;padding:0;margin:24px 0 0}
+.perks li{padding-left:26px;position:relative;color:#cfd5e3}
+.perks li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--warm);box-shadow:0 0 10px rgba(240,217,181,.6)}
+.perks b{color:var(--ink);font-weight:600}
+/* faq */
+details{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:0 20px;margin-bottom:12px}
+summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 22px/1 Marcellus,Georgia,serif;color:var(--warm)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--soft)}
+.closer{text-align:center;padding:70px 20px 90px;background:radial-gradient(60% 90% at 50% 100%,var(--hi),var(--bg) 70%)}
+.closer h2{margin-bottom:26px}
+footer{background:#0b0d13;color:var(--soft);font-size:14px;padding:26px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--ink)}
+@media (max-width:860px){.hero .wrap,.hold{grid-template-columns:1fr}.hero{text-align:center;padding-top:96px}.sub{margin-left:auto;margin-right:auto}.cta{justify-content:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gp,.phone,.bars i{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a class="me" href="./"><img src="../assets/ribwork.png" alt="" width="38" height="38">ribwork</a>
+  <a class="back" href="../">MB Apps Co. →</a>
+</div></div>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="serif">Breathe slower.<br><em>Hold longer.</em></h1>
+      <p class="sub">A quiet breathing app. Tap anywhere and follow a drawing of your ribs as it widens on the breath in. Then build a longer, calmer breath hold, a few seconds at a time.</p>
+      <div class="cta">
+        <a class="gp" href="https://play.google.com/store/apps/details?id=io.github.rajbb429.ribwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+        <span class="free">Free · No ads · Works offline</span>
+      </div>
+    </div>
+    <div class="toy" aria-label="Breathe along with Ribwork">
+      <div class="picks" role="group" aria-label="Choose a breath">
+        <button type="button" data-b="478" aria-pressed="true">4-7-8</button>
+        <button type="button" data-b="box" aria-pressed="false">Box</button>
+        <button type="button" data-b="equal" aria-pressed="false">Equal</button>
+      </div>
+      <div class="stage">
+        <svg viewBox="-10 0 320 260" aria-hidden="true">
+          <defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#cdd6ea" stop-opacity=".22"/><stop offset="1" stop-color="#cdd6ea" stop-opacity="0"/></radialGradient></defs>
+          <ellipse id="glowEl" cx="150" cy="126" rx="160" ry="134" fill="url(#glow)"/>
+          <g id="ribs" fill="none" stroke="#d3dae8" stroke-opacity=".78" stroke-width="2.2" stroke-linecap="round"></g>
+        </svg>
+      </div>
+      <p class="word" id="word" role="status" aria-live="polite">4-7-8</p>
+      <p class="hint" id="hint">in for 4, hold for 7, out for 8</p>
+      <button class="begin" id="begin" type="button">Breathe one round</button>
+      <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+    </div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <h2>Nothing on screen <em>but your breath</em></h2>
+  <p class="lead">No timers shouting at you and no busy menus. The controls stay out of the way until you touch the screen, and a calm recorded voice can guide you with your eyes closed.</p>
+  <div class="shots">
+    <figure class="shot"><div class="phone"><img src="img/shot-1.webp" alt="The home screen: a drawing of ribs, 4-7-8 breathing, tap anywhere to begin" width="540" height="960" loading="lazy"></div><figcaption>Tap anywhere to begin</figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/shot-2.webp" alt="A 4-7-8 session, breathing out" width="540" height="960" loading="lazy"></div><figcaption>Follow your ribs</figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/shot-3.webp" alt="The list of breaths, grouped by what they are for" width="540" height="960" loading="lazy"></div><figcaption>A breath for every moment</figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/shot-4.webp" alt="Make your own breath with in, hold, out and hold counts" width="540" height="960" loading="lazy"></div><figcaption>Make your own</figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/shot-5.webp" alt="Breath-hold practice, holding, with a Breathe now button" width="540" height="960" loading="lazy"></div><figcaption>Breath-hold practice</figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/shot-6.webp" alt="The hold check result: 48 seconds, practice starts at 24" width="540" height="960" loading="lazy"></div><figcaption>Hold check</figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/shot-7.webp" alt="A Valsalva session in the Moss theme" width="540" height="960" loading="lazy"></div><figcaption>Rib and core training</figcaption></figure>
+    <figure class="shot"><div class="phone"><img src="img/shot-8.webp" alt="Equal breathing in the light Dawn theme" width="540" height="960" loading="lazy"></div><figcaption>Four calm themes</figcaption></figure>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2>Choose a <em>breath</em></h2>
+  <p class="lead">Everything in the first two lists is free, for good.</p>
+  <div class="groups">
+    <div class="group">
+      <h3>To settle <b>Free</b></h3>
+      <div class="row"><span>4-7-8</span><span>for sleep</span></div>
+      <div class="row"><span>4-7-6-6</span><span>to slow right down</span></div>
+      <div class="row"><span>Box</span><span>to steady</span></div>
+      <div class="row"><span>Equal</span><span>to balance</span></div>
+      <div class="row"><span>Make your own</span><span>your counts, your name</span></div>
+    </div>
+    <div class="group">
+      <h3>To build <b>Free</b></h3>
+      <div class="row"><span>Breath-hold practice</span><span>holds that grow</span></div>
+      <div class="row"><span>Hold check</span><span>find where to start</span></div>
+      <h3 style="margin-top:22px">Full app <b>One-time</b></h3>
+      <div class="row"><span>Resisted breathing</span><span>breath strength</span></div>
+      <div class="row"><span>Belt breaths</span><span>rib expansion</span></div>
+      <div class="row"><span>Valsalva &amp; Müller</span><span>bracing and control</span></div>
+      <div class="row"><span>Bunny · Yahweh</span><span>to reset, to pray</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap hold">
+  <div>
+    <h2>A longer hold, <em>without the strain</em></h2>
+    <p class="lead" style="margin-bottom:0">Most breath-hold trainers are built for freedivers. Ribwork's is built for calm: easy holds after a normal breath, with easy breathing in between.</p>
+    <ol class="steps">
+      <li data-n="1"><span><b>Check your hold.</b> Hold until the first real urge to breathe. Practice starts at half of it.</span></li>
+      <li data-n="2"><span><b>Practise.</b> A few holds a session, with 40 seconds of easy breathing between each one.</span></li>
+      <li data-n="3"><span><b>Grow.</b> Finish a session without stopping early and the next one's holds are about a tenth longer.</span></li>
+      <li data-n="4"><span><b>Breathe whenever you like.</b> Tap Breathe now at any time. Your next session simply stays the same.</span></li>
+    </ol>
+  </div>
+  <div class="log" aria-label="An example of how practice holds grow over eight sessions">
+    <div class="log-top"><span>Your holds</span><span>8 sessions</span></div>
+    <div class="bars" id="bars"></div>
+    <small>Seconds per hold, starting from a 30-second hold check</small>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2>Calm <em>by design</em></h2>
+  <p class="lead">Built to feel like a deep breath, not another app asking for attention.</p>
+  <div class="calm">
+    <div><b>No ads, ever</b><span>Not in the free version, not anywhere. No subscription either.</span></div>
+    <div><b>No account</b><span>Open it and breathe. Your streaks and minutes stay on your phone.</span></div>
+    <div><b>Eyes closed</b><span>A calm recorded voice, a singing bowl or breath tone, and gentle vibration keep the rhythm.</span></div>
+    <div><b>Daily reminder</b><span>One quiet nudge at the time you choose. Nothing else.</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="pro">
+    <h2>The full app: <em>train your ribs</em></h2>
+    <p class="lead" style="margin-bottom:0;color:#c3cadb">One purchase unlocks breath and ribcage training. No subscription, and every exercise added later is included.</p>
+    <ul class="perks">
+      <li><b>Resisted breathing:</b> slow 12-second breaths through a pinched nose or a pinhole in your fist</li>
+      <li><b>Belt breaths:</b> a belt around your upper ribs, then breaths into it with arm raises, twists and side reaches</li>
+      <li><b>Valsalva &amp; Müller:</b> breathe, brace or pull in, then recover, with a 3-2-1 countdown</li>
+      <li><b>Bunny breathing:</b> quick sniffs in and bursts out to wake up and refocus</li>
+      <li><b>Yahweh breath prayer:</b> a slow, contemplative breath through the nose</li>
+      <li><b>Advanced progressions:</b> head positions built in, with the voice talking you through every step</li>
+    </ul>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap" style="max-width:780px">
+  <h2>Questions</h2>
+  <details><summary>What's free?</summary><p>4-7-8, 4-7-6-6, box and equal breathing, making your own breaths, breath-hold practice, the hold check, the daily reminder, the voice guide, sounds and all four themes. The rib and core training exercises are a one-time unlock.</p></details>
+  <details><summary>Are there ads or a subscription?</summary><p>No ads at all, and no subscription. The full app is a single optional purchase through Google Play.</p></details>
+  <details><summary>Does it work offline?</summary><p>Yes. Everything, including the voice guide, is built into the app. It only goes online through Google Play when you buy the full app.</p></details>
+  <details><summary>Are breath holds safe?</summary><p>The holds are gentle and you can breathe at any moment. Never practise breath holds in or near water, in the bath, while driving or standing. Talk to your doctor first if you have a heart, lung, blood pressure or eye condition, or are pregnant. Ribwork guides the timing of breathing exercises; it is not a medical device and doesn't give medical advice.</p></details>
+  <details><summary>What data does it collect?</summary><p>None. No account, no analytics, no tracking. Your settings and practice history stay on your device. See the <a href="privacy-policy.html">privacy policy</a>.</p></details>
+</div></section>
+
+<div class="closer">
+  <h2>Take one <em>slow breath</em></h2>
+  <a class="gp" href="https://play.google.com/store/apps/details?id=io.github.rajbb429.ribwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 MB Apps Co.</span>
+  <span><a href="privacy-policy.html">Privacy policy</a> · <a href="mailto:mbapps.co@gmail.com">mbapps.co@gmail.com</a> · <a href="../">More from MB Apps Co.</a></span>
+</div></footer>
+
+<script>
+// Breathe along: the same ribs as the app, widening on the breath in and settling on the breath out.
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const ribsEl = $('ribs'), glow = $('glowEl'), word = $('word'), hint = $('hint'), begin = $('begin'), prog = $('prog');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // half-widths and heights of six rib pairs, top to bottom
+  const RIBS = [[150, 34, 69, 27], [150, 66, 93, 27], [150, 97, 105, 27], [150, 129, 109, 27], [150, 161, 103, 27], [150, 193, 86, 27]];
+  function draw(l) { // l: 0 empty, 1 full
+    const k = 1 + 0.2 * l, gap = 1 + 0.08 * l;
+    let d = '';
+    RIBS.forEach(([cx, y0, w, drop], i) => {
+      const y = 126 + (y0 - 126) * gap, ww = w * k;
+      for (const s of [1, -1]) d += `M${cx} ${y.toFixed(1)} C${(cx + s * 0.4 * ww).toFixed(1)} ${(y - 14).toFixed(1)} ${(cx + s * 0.98 * ww).toFixed(1)} ${(y + 2).toFixed(1)} ${(cx + s * 0.93 * ww).toFixed(1)} ${(y + drop + 2 * l).toFixed(1)}`;
+    });
+    ribsEl.innerHTML = `<path d="${d}"/>`;
+    glow.setAttribute('opacity', (0.55 + 0.45 * l).toFixed(2));
+  }
+  const IN = { w: 'Breathe in', h: 'slow and smooth, through the nose', from: 0, to: 1 };
+  const HOLD = { w: 'Hold', h: 'soft shoulders, soft jaw', from: 1, to: 1 };
+  const OUT = { w: 'Breathe out', h: 'slowly, all the way out', from: 1, to: 0 };
+  const REST = { w: 'Hold', h: 'resting, empty', from: 0, to: 0 };
+  const BREATHS = {
+    '478': { idle: ['4-7-8', 'in for 4, hold for 7, out for 8'], ph: [[IN, 4], [HOLD, 7], [OUT, 8]], rounds: 2 },
+    box: { idle: ['Box', 'in, hold, out and hold for 4 each'], ph: [[IN, 4], [HOLD, 4], [OUT, 4], [REST, 4]], rounds: 2 },
+    equal: { idle: ['Equal', 'in for 5, out for 5'], ph: [[IN, 5], [OUT, 5]], rounds: 3 },
+  };
+  const ease = (t) => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  let pick = '478', raf = 0, t0 = 0, plan = [], total = 0, lastWord = '';
+  function idle() {
+    cancelAnimationFrame(raf); raf = 0;
+    const b = BREATHS[pick]; word.textContent = b.idle[0]; hint.textContent = b.idle[1];
+    begin.textContent = 'Breathe one round'; prog.style.width = '0'; draw(0.35);
+  }
+  function start() {
+    const b = BREATHS[pick];
+    plan = []; total = 0;
+    for (let r = 0; r < b.rounds; r++) for (const [p, d] of b.ph) { plan.push({ p, d, at: total }); total += d; }
+    t0 = performance.now(); lastWord = ''; begin.textContent = 'Stop';
+    tick();
+  }
+  function tick() {
+    const t = (performance.now() - t0) / 1000;
+    if (t >= total) { draw(0); word.textContent = 'Well breathed.'; hint.textContent = 'Notice how you feel.'; begin.textContent = 'Again'; prog.style.width = '100%'; raf = 0; return; }
+    const s = plan.findLast ? plan.findLast((x) => x.at <= t) : plan.filter((x) => x.at <= t).pop();
+    const f = (t - s.at) / s.d, l = still ? s.p.to : s.p.from + (s.p.to - s.p.from) * ease(f);
+    draw(l);
+    if (s.p.w !== lastWord) { word.textContent = s.p.w; hint.textContent = s.p.h; lastWord = s.p.w; }
+    prog.style.width = (100 * t / total).toFixed(1) + '%';
+    raf = requestAnimationFrame(tick);
+  }
+  begin.onclick = () => { if (raf) idle(); else start(); };
+  document.querySelectorAll('.picks button').forEach((b) => b.onclick = () => {
+    document.querySelectorAll('.picks button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    pick = b.dataset.b; idle();
+  });
+  idle();
+  // a gentle idle breath until the visitor begins
+  if (!still) { const i0 = performance.now(); (function idleBreath() { if (!raf) draw(0.35 + 0.25 * Math.sin((performance.now() - i0) / 1600)); requestAnimationFrame(idleBreath); })(); }
+
+  // hold growth chart: a 30 s hold check starts practice at 15 s; each easy session adds about a tenth (at least 2 s)
+  const bars = $('bars'); let lv = 15; const holds = [];
+  for (let i = 0; i < 8; i++) { holds.push(lv); lv = Math.min(120, lv + Math.max(2, Math.round(lv * 0.1))); }
+  const top = holds[holds.length - 1];
+  bars.innerHTML = holds.map((h) => `<div><b>${h}</b><i style="--h:${(h / top * 82).toFixed(0)}%"></i></div>`).join('');
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { bars.classList.add('go'); io.disconnect(); } }), { threshold: 0.4 }) : null;
+  if (io) io.observe(bars); else bars.classList.add('go');
+})();
+</script>
+</body>
+</html>

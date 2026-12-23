@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiraya · Rent and tenant manager for landlords</title>
+<meta name="description" content="Kiraya keeps track of who has paid rent and who hasn't, sends WhatsApp reminders and receipts, and works out electricity bills from meter readings. Free for one property and up to 10 tenants.">
+<link rel="canonical" href="https://rajbb429.github.io/kiraya/">
+<link rel="icon" href="../assets/kiraya.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/kiraya.png">
+<meta name="theme-color" content="#0a3b37">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MB Apps Co.">
+<meta property="og:title" content="Kiraya · Rent and tenant manager for landlords">
+<meta property="og:description" content="See who has paid, remind who hasn't on WhatsApp, and send receipts. Free for one property and up to 10 tenants.">
+<meta property="og:url" content="https://rajbb429.github.io/kiraya/">
+<meta property="og:image" content="https://rajbb429.github.io/assets/kiraya/feature.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Kiraya: Rent & Tenant Manager","operatingSystem":"Android","applicationCategory":"BusinessApplication","image":"https://rajbb429.github.io/assets/kiraya.png","url":"https://rajbb429.github.io/kiraya/","installUrl":"https://play.google.com/store/apps/details?id=com.getkiraya.app","inLanguage":["en","hi"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"MB Apps Co.","url":"https://rajbb429.github.io/"}}
+</script>
+<style>
+@font-face{font-family:Jakarta;src:url(fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Jakarta;src:url(fonts/plus-jakarta-sans-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{
+  --dusk:#0a3b37;--dusk2:#062522;--teal:#0d9488;--mint:#5eead4;--lime:#c8f542;--lit:#ffd978;
+  --bg:#f2f8f6;--paper:#fff;--ink:#0b2523;--soft:#48625e;--line:#d3e3df;--link:#0b7a70;--tint:#dcefeb;--late:#c2331f;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#081816;--paper:#0f2623;--ink:#e9f5f2;--soft:#a0bbb5;--line:#1f3d38;--link:#5eead4;--tint:#143531;--late:#ff8d78;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jakarta,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+section:not(.end) :focus-visible{outline-color:var(--teal)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+button{font:inherit}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:#10231f;text-decoration:none;border-radius:999px 999px 999px 16px;padding:14px 24px;font-weight:750;font-size:16px;transition:transform .15s}
+.play:hover{transform:translateY(-2px)}
+.play svg{width:20px;height:20px}
+
+/* Hero: the building at dusk */
+.hero{position:relative;color:#eefaf7;background:linear-gradient(180deg,var(--dusk2) 0%,var(--dusk) 55%,#12655d 100%);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;height:68px}
+.top a{color:#b9dcd5;text-decoration:none;font-weight:600;font-size:15px}
+.top a:hover{color:#fff}
+.top .mark{display:flex;align-items:center;gap:10px;color:#fff;font-weight:750}
+.mark img{width:32px;height:32px;border-radius:9px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:52px;align-items:end;padding-top:36px}
+.pitch{align-self:center;padding-bottom:64px}
+h1{font-size:clamp(40px,5.6vw,66px);line-height:1.04;letter-spacing:-.035em;font-weight:750;margin:0 0 20px;text-wrap:balance}
+.pitch p{font-size:clamp(17px,1.9vw,20px);color:#c0ded8;margin:0 0 28px;max-width:30em}
+.cta{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.cta a.web{color:#fff;font-weight:650}
+.fine{display:block;margin-top:16px;font-size:14px;color:#9fc8c0}
+
+.stage{display:flex;flex-direction:column;min-width:0}
+.ledger{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:14px}
+.sum b{display:block;font-size:clamp(34px,4.4vw,46px);font-weight:750;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.sum span{font-size:14px;color:#b9dcd5}
+.remind{border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:999px;padding:10px 16px;font-weight:650;font-size:14px;cursor:pointer;white-space:nowrap}
+.remind:hover{border-color:var(--lime);color:var(--lime)}
+.remind[disabled]{opacity:.45;cursor:default;border-color:rgba(255,255,255,.35);color:#fff}
+.house{position:relative;filter:drop-shadow(0 -10px 40px rgba(0,0,0,.25))}
+.roof{display:block;width:100%;height:58px}
+.walls{background:#f6f4ee;padding:6px 16px 0}
+.flats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.flat{position:relative;display:flex;align-items:flex-start;border:0;cursor:pointer;padding:0;border-radius:10px;min-height:92px;background:#234a46;color:#d5eae6;text-align:left;overflow:hidden;transition:background .35s,color .35s,box-shadow .35s}
+.flat::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.1) 0 0) 50% 0/2px 100% no-repeat}
+.flat span{position:relative;display:block;padding:9px 10px}
+.flat b{display:block;font-size:15px;font-weight:750;line-height:1.2}
+.flat small{display:block;font-size:12px;line-height:1.35;margin-top:2px}
+.flat i{position:absolute;left:10px;bottom:9px;font-style:normal;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.flat:hover{background:#2c5d57}
+.flat[aria-pressed=true]{background:var(--lit);color:#4a3405;box-shadow:0 0 22px rgba(255,201,74,.55)}
+.flat[data-late]:not([aria-pressed=true]) i{color:#ffb3a4}
+.ground{display:grid;grid-template-columns:1fr 132px;gap:16px;align-items:end;min-height:176px;padding-top:16px}
+.slot{align-self:stretch;overflow:hidden;position:relative;border-top:7px solid #0b2523;border-radius:4px 4px 0 0}
+.rcpt{background:#fff;color:#0b2523;margin:0 10px;padding:14px 16px 26px;font-size:13px;line-height:1.5;box-shadow:0 8px 18px rgba(6,37,34,.18);
+  --z:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;-webkit-mask:var(--z);mask:var(--z)}
+.rcpt.print{animation:print .7s cubic-bezier(.2,.8,.3,1)}
+@keyframes print{from{transform:translateY(-105%)}}
+.rcpt strong{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.rcpt div{display:flex;justify-content:space-between;gap:10px;color:#48625e}
+.rcpt .amt{color:#0b2523;font-weight:750;font-size:20px;letter-spacing:-.02em;margin-top:4px}
+.rcpt p{margin:0;color:#48625e}
+.door{height:138px;background:var(--teal);border-radius:66px 66px 0 0;position:relative;display:grid;place-items:center}
+.door img{width:46px;height:46px;border-radius:12px}
+.door::after{content:"";position:absolute;right:16px;top:86px;width:9px;height:9px;border-radius:50%;background:var(--lime)}
+.bubble{position:absolute;left:16px;right:16px;bottom:24px;background:#e2fbd3;color:#12261c;border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:14px;line-height:1.5;box-shadow:0 18px 40px rgba(4,25,23,.35);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility .25s}
+.bubble.on{opacity:1;visibility:visible;transform:none}
+.bubble button{border:0;background:#12261c;color:#fff;border-radius:99px;padding:6px 14px;font-weight:650;font-size:13px;margin-top:8px;cursor:pointer}
+
+/* Body */
+section{padding:84px 0}
+h2{font-size:clamp(29px,4vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:750;margin:0 0 14px;text-wrap:balance}
+.sub{color:var(--soft);font-size:18px;max-width:36em;margin:0 0 36px}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:700}
+
+.days{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none;border-top:3px solid var(--teal)}
+.days li{position:relative;padding:26px 22px 0 0}
+.days li::before{content:"";position:absolute;box-sizing:border-box;top:-10px;left:-4px;width:17px;height:17px;border-radius:50%;background:var(--teal);border:4px solid var(--bg)}
+.days li:last-child::before{background:var(--late)}
+.days b{font-size:22px;letter-spacing:-.02em;font-weight:750;display:block}
+.days p{margin:4px 0 0;color:var(--soft);font-size:15.5px}
+
+.meter{background:var(--tint)}
+.meter .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.meter .sub{margin-bottom:0}
+.calc{background:var(--paper);border-radius:28px;padding:28px}
+.calc label{display:flex;justify-content:space-between;gap:12px;font-weight:650;font-size:15px}
+.calc output{font-variant-numeric:tabular-nums}
+.calc input{width:100%;margin:12px 0 22px;accent-color:var(--teal);height:26px;cursor:pointer}
+.bill{border-top:1px dashed var(--line);padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.bill span{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
+.bill b{font-size:42px;line-height:1;letter-spacing:-.03em;font-weight:750;font-variant-numeric:tabular-nums}
+
+.does{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin:0}
+.does div{padding:22px 0;border-top:1px solid var(--line)}
+.does dt{font-weight:700;font-size:18px}
+.does dd{margin:4px 0 0;color:var(--soft);font-size:16px}
+
+.price{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:28px}
+.plan.pro{background:var(--dusk);color:#eefaf7;border-color:transparent}
+.plan .cost{font-size:38px;letter-spacing:-.03em;font-weight:750;line-height:1.15;margin:2px 0}
+.plan .per{color:var(--soft);font-size:15px;margin:0 0 16px}
+.plan.pro .per{color:#b9dcd5}
+.plan ul{margin:0;padding:0 0 0 19px}
+.plan li{margin:7px 0}
+.after{color:var(--soft);font-size:16px;max-width:44em;margin:22px 0 0}
+
+.faq{max-width:760px;border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--link);font-size:22px;line-height:1.2}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 20px;color:var(--soft);max-width:42em}
+
+.end{background:linear-gradient(180deg,#12655d,var(--dusk2));color:#eefaf7;text-align:center}
+.end p{color:#c0ded8;margin:0 auto 26px;font-size:18px;max-width:32em}
+footer{padding:28px 0 40px;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero-grid,.meter .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .pitch{padding-bottom:8px}
+  .days{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--teal);margin-left:8px}
+  .days li{padding:0 0 28px 26px}.days li:last-child{padding-bottom:0}
+  .days li::before{top:6px;left:-10px}
+}
+@media (max-width:640px){
+  section{padding:60px 0}
+  .does,.price{grid-template-columns:minmax(0,1fr)}
+  .walls{padding:6px 10px 0}.flats{gap:8px}
+  .flat{min-height:88px}.flat span{padding:8px}.flat i{left:8px;font-size:12px}
+  .ground{grid-template-columns:minmax(0,1fr) 92px;gap:10px}
+  .door{height:120px;border-radius:46px 46px 0 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rcpt.print{animation:none}.flat,.play,.bubble{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><div class="wrap">
+  <header class="top">
+    <a class="mark" href="./"><img src="../assets/kiraya.png" alt="" width="32" height="32">Kiraya</a>
+    <a href="../">MB Apps Co. →</a>
+  </header>
+  <div class="hero-grid">
+    <div class="pitch">
+      <h1>Know who's paid. Remind who hasn't.</h1>
+      <p>Kiraya is a rent manager for landlords. It keeps track of every flat and shop, sends reminders and receipts on WhatsApp, and works out the electricity bill.</p>
+      <div class="cta">
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.getkiraya.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+        <a class="web" href="https://kiraya-two.vercel.app/">Open it on the web</a>
+      </div>
+      <span class="fine">Free for one property and up to 10 tenants. English and Hindi.</span>
+    </div>
+
+    <div class="stage" role="group" aria-label="Demo: tap a flat to collect its rent">
+      <div class="ledger">
+        <div class="sum"><b id="total">₹0</b><span id="left">Tap a flat to collect its rent</span></div>
+        <button class="remind" id="remind" type="button">Remind the rest</button>
+      </div>
+      <div class="house">
+        <svg class="roof" viewBox="0 0 520 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58 L260 2 L520 58Z" fill="#f6f4ee"/></svg>
+        <div class="walls">
+          <div class="flats" id="flats"></div>
+          <div class="ground">
+            <div class="slot" aria-live="polite"><div class="rcpt" id="rcpt"><p>Receipts print here.</p></div></div>
+            <div class="door" aria-hidden="true"><img src="../assets/kiraya.png" alt="" width="46" height="46"></div>
+          </div>
+        </div>
+        <div class="bubble" id="bubble" role="status"><span id="msg"></span><br><button type="button" id="sent">Got it</button></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>The awkward part, on a schedule</h2>
+  <p class="sub">Asking for rent is nobody's favourite job. Kiraya tells you who to remind and when, writes the message with exactly what's due, and opens it in WhatsApp. You press send.</p>
+  <ol class="days">
+    <li><b>Due day</b><p>A plain note that rent is due today, with the amount.</p></li>
+    <li><b>3 days later</b><p>A gentle nudge, only if it's still unpaid.</p></li>
+    <li><b>7 days later</b><p>A last reminder before the payment counts as late. You choose how many days that is.</p></li>
+    <li><b>After that</b><p>Weekly until it's paid. At a month, Kiraya suggests you call instead.</p></li>
+  </ol>
+</div></section>
+
+<section class="meter"><div class="wrap">
+  <div>
+    <h2>Type the reading, get the bill</h2>
+    <p class="sub">Kiraya remembers last month's reading and your rate for each property, then adds the electricity to what the tenant owes. Tenants can send you their own reading, with a photo.</p>
+  </div>
+  <div class="calc">
+    <label for="read"><span>This month's reading</span><output id="readOut" for="read">12,589</output></label>
+    <input id="read" type="range" min="12040" max="13040" value="12589">
+    <div class="bill"><span id="work">12,589 − 12,040 = 549 units × ₹10</span><b id="bill">₹5,490</b></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The rest of the register</h2>
+  <p class="sub">Everything the notebook in the drawer was doing, plus the sums.</p>
+  <dl class="does">
+    <div><dt>Part payments</dt><dd>Record what came in. The balance stays against the right month.</dd></div>
+    <div><dt>A page for each tenant</dt><dd>A private link with their dues, receipts and how to pay. They don't need the app.</dd></div>
+    <div><dt>Every rupee in and out</dt><dd>Rent, electricity and expenses in one ledger, and the profit each property made.</dd></div>
+    <div><dt>Empty units</dt><dd>See which flats and shops are vacant, and since when.</dd></div>
+    <div><dt>Agreements and rent rises</dt><dd>Start and end dates, signed copies, and a heads-up when a rise is due.</dd></div>
+    <div><dt>Moving out</dt><dd>Rent for only the days stayed, and how much of the deposit to give back.</dd></div>
+  </dl>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Free until you outgrow it</h2>
+  <p class="sub">New accounts start with 14 days of Pro. No card needed.</p>
+  <div class="price">
+    <div class="plan">
+      <h3>Free</h3>
+      <p class="cost">₹0</p><p class="per">For as long as you like</p>
+      <ul><li>1 property, up to 10 tenants</li><li>Payments, receipts and electricity</li><li>WhatsApp reminders you send yourself</li></ul>
+    </div>
+    <div class="plan pro">
+      <h3>Pro</h3>
+      <p class="cost">₹1,799 a year</p><p class="per">About ₹150 a month, or ₹199 paid monthly</p>
+      <ul><li>Unlimited properties and tenants</li><li>Notifications on each reminder day</li><li>Ledger and profit exports</li></ul>
+    </div>
+  </div>
+  <p class="after">If Pro ends, nothing is deleted. You can still see everything and record payments. Adding and editing tenants waits until you're back within the free limits or on Pro.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Questions landlords ask</h2>
+  <div class="faq">
+    <details><summary>Does Kiraya message my tenants by itself?</summary><p>No. It prepares each message and opens it in your own WhatsApp, so nothing is sent until you press send.</p></details>
+    <details><summary>Does Kiraya collect the rent money?</summary><p>No. Tenants pay you directly, by UPI, bank transfer, cash or cheque, and you record it. Kiraya never holds your money.</p></details>
+    <details><summary>Do my tenants need to install anything?</summary><p>No. Reminders and receipts arrive on WhatsApp, and their page opens in any browser.</p></details>
+    <details><summary>What happens if I change phones?</summary><p>Sign in on the new one. Your records are saved to your account, and the same account works on the web.</p></details>
+    <details><summary>Does it work without internet?</summary><p>You can record a payment offline. It's saved to your account when you're back online.</p></details>
+    <details><summary>I'm a tenant and need rent receipts for HRA.</summary><p>Use the <a href="https://kiraya-two.vercel.app/rent-receipt-generator/">free rent receipt generator</a>. It makes the whole year at once, in English or Hindi, with no sign-up.</p></details>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>Get every window lit.</h2>
+  <p>Add your first property and tenant in a few minutes.</p>
+  <a class="play" href="https://play.google.com/store/apps/details?id=com.getkiraya.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Get it on Google Play</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 MB Apps Co.</span>
+  <span><a href="privacy-policy.html">Privacy policy</a> · <a href="mailto:support.kiraya@gmail.com">support.kiraya@gmail.com</a> · <a href="../">More from MB Apps Co.</a></span>
+</div></footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inr = n => '₹' + n.toLocaleString('en-IN');
+
+  /* The building: tap a flat, its window lights and a receipt prints. */
+  const flats = [
+    ['301', 'Meera', 18000], ['302', 'Farhan', 17500], ['303', 'Joseph', 18000, 1], ['304', 'Kavya', 19000],
+    ['201', 'Arjun', 16000], ['202', 'Simran', 16500, 1], ['203', 'Dev', 16000], ['204', 'Nisha', 17000]
+  ].map(([no, who, rent, late]) => ({ no, who, rent, late, paid: false }));
+  let count = 0, touched = false, shown = 0, raf = 0;
+  const month = new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+
+  flats.forEach(f => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'flat';
+    if (f.late) b.dataset.late = '';
+    b.innerHTML = '<span><b>' + f.no + '</b><small>' + f.who + '</small></span><i></i>';
+    b.addEventListener('click', () => { touched = true; toggle(f); });
+    f.el = b; $('flats').appendChild(b);
+  });
+
+  function draw() {
+    flats.forEach(f => {
+      f.el.setAttribute('aria-pressed', f.paid);
+      f.el.querySelector('i').textContent = f.paid ? 'Paid' : inr(f.rent);
+      f.el.setAttribute('aria-label', 'Flat ' + f.no + ', ' + f.who + ', ' + inr(f.rent) + (f.paid ? ', paid' : f.late ? ', late' : ', due'));
+    });
+    const owing = flats.filter(f => !f.paid);
+    countTo(flats.reduce((n, f) => n + (f.paid ? f.rent : 0), 0));
+    $('left').textContent = !owing.length ? 'All rent in. Every window lit.'
+      : owing.length === flats.length ? 'Tap a flat to collect its rent'
+      : inr(owing.reduce((n, f) => n + f.rent, 0)) + ' to come from ' + owing.length + (owing.length === 1 ? ' flat' : ' flats');
+    $('remind').disabled = !owing.length;
+  }
+  function countTo(to) {
+    cancelAnimationFrame(raf);
+    if (reduce) { shown = to; $('total').textContent = inr(to); return; }
+    const from = shown, t0 = performance.now();
+    (function step(t) {
+      const k = Math.min(1, Math.max(0, (t - t0) / 450)); shown = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      $('total').textContent = inr(shown);
+      if (k < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  function toggle(f) {
+    f.paid = !f.paid; hide();
+    const r = $('rcpt');
+    if (f.paid) {
+      r.innerHTML = '<strong><span>Rent receipt</span><span>No. ' + String(++count).padStart(3, '0') + '</span></strong><div><span>' + f.who + '</span><span>Flat ' + f.no + '</span></div><div><span>' + month + '</span><span>UPI</span></div><div class="amt"><span>' + inr(f.rent) + '</span></div>';
+      r.classList.remove('print'); void r.offsetWidth; r.classList.add('print');
+    } else r.innerHTML = '<p>Flat ' + f.no + ' is marked unpaid again.</p>';
+    draw();
+  }
+
+  /* Remind the rest: the WhatsApp message for the first flat still owing. */
+  const hide = () => $('bubble').classList.remove('on');
+  $('remind').addEventListener('click', () => {
+    touched = true;
+    const owing = flats.filter(f => !f.paid), f = owing.find(x => x.late) || owing[0];
+    if (!f) return;
+    $('msg').textContent = 'Hi ' + f.who + ', rent for flat ' + f.no + ' (' + month + ') is ' + inr(f.rent) + (f.late ? '. It was due a few days ago, please pay when you can.' : ' and is due now.') + ' Thank you.';
+    $('bubble').classList.add('on');
+  });
+  $('sent').addEventListener('click', hide);
+  draw();
+
+  /* Two flats pay by themselves, so the idea is clear before a tap. */
+  if (reduce) { [0, 5].forEach(i => { flats[i].paid = true; }); draw(); }
+  else [0, 6].forEach((i, k) => setTimeout(() => { if (!touched) toggle(flats[i]); }, 900 + k * 1300));
+
+  /* Electricity: reading in, bill out. */
+  const LAST = 12040, RATE = 10, n = x => x.toLocaleString('en-IN');
+  $('read').addEventListener('input', e => {
+    const v = +e.target.value, u = v - LAST;
+    $('readOut').textContent = n(v);
+    $('work').textContent = n(v) + ' − ' + n(LAST) + ' = ' + n(u) + (u === 1 ? ' unit' : ' units') + ' × ₹' + RATE;
+    $('bill').textContent = inr(u * RATE);
+  });
+})();
+</script>
+</body>
+</html>
