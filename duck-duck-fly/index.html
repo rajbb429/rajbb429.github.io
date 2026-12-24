@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duck Duck Fly · A circle puzzle with ducklings</title>
+<meta name="description" content="Every duckling walks where its beak points. Get four or more walking in a circle and they all take off. 300 levels, a daily pond and an endless one. Try it in your browser. Coming soon to Android.">
+<link rel="canonical" href="https://rajbb429.github.io/duck-duck-fly/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/duck-duck-fly.png">
+<meta name="theme-color" content="#d9f3ef">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MB Apps Co.">
+<meta property="og:title" content="Duck Duck Fly: get them walking in a circle">
+<meta property="og:description" content="A puzzle about ducklings who take off when they walk in a circle. Try it in your browser.">
+<meta property="og:url" content="https://rajbb429.github.io/duck-duck-fly/">
+<meta property="og:image" content="https://rajbb429.github.io/assets/duck-duck-fly/feature.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Duck Duck Fly: Circle Puzzle","operatingSystem":"Android","applicationCategory":"GameApplication","genre":"Puzzle","image":"https://rajbb429.github.io/assets/duck-duck-fly.png","screenshot":"https://rajbb429.github.io/assets/duck-duck-fly/feature.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MB Apps Co.","url":"https://rajbb429.github.io/"}}
+</script>
+<style>
+@font-face{font-family:DDFBagel;src:url(fonts/bagel-fat-one-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DDFFigtree;src:url(fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--bg:#d9f3ef;--pond:#79d0cd;--cell:#5dbfbd;--ink:#0f3f49;--soft:#2f5f68;--card:#fff;--hot:#ff6a4d;--sun:#ffc531;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 DDFFigtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink)}
+img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;font-size:15px;font-weight:700}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
+h1,h2,h3{font-family:DDFBagel,ui-rounded,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
+h3{font-size:25px;margin-bottom:6px}
+section{padding:64px 0}
+.sub{margin:0 0 32px;max-width:34em;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:27px;font:400 20px DDFBagel,ui-rounded,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--hot);color:#350b00;box-shadow:0 5px 0 #c9432a;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c9432a}
+.soon{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:27px;background:var(--card);font-weight:700;font-size:16px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+/* hero: the logo, and four ducklings doing the thing the game is about */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:24px 20px 56px}
+.logo svg{display:block;width:min(100%,470px);height:auto;overflow:visible;margin:0 0 26px -14px;filter:drop-shadow(0 5px 0 #0f3f491f)}
+.lead{font-size:clamp(19px,2.2vw,23px);line-height:1.45;margin:0 0 28px;max-width:25em}
+.pond{position:relative;aspect-ratio:1;width:min(100%,470px);margin:0 auto;border-radius:50%;background:var(--cell);border:26px solid var(--pond)}
+.ring{position:absolute;inset:0;animation:walk 9s linear infinite}
+.ring img{position:absolute;width:42%;height:auto}
+.ring .d1{left:29%;top:3%}.ring .d2{right:3%;top:29%}.ring .d3{left:29%;bottom:3%}.ring .d0{left:3%;top:29%}
+@keyframes walk{to{transform:rotate(360deg)}}
+
+/* the demo sits in a phone */
+.try{background:var(--card);border-radius:48px;margin:0 max(0px,calc(50vw - 640px))}
+.trybox{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center}
+.phone{position:relative;width:min(100%,400px);height:760px;max-height:calc(100dvh - 40px);min-height:560px;margin:0 auto;border-radius:44px;border:10px solid var(--ink);background:var(--bg);overflow:hidden}
+.phone iframe{display:block;width:100%;height:100%;border:0}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:24px}
+.cover img{width:210px}
+ol.rules{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:22px}
+ol.rules li{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:center}
+ol.rules img{width:76px;height:76px;padding:6px;border-radius:20px;background:var(--cell)}
+ol.rules b{display:block;font:400 21px/1.2 DDFBagel,ui-rounded,system-ui,sans-serif}
+ol.rules span{color:var(--soft);font-size:16px;line-height:1.45;display:block}
+
+.modes{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.mode{border-radius:32px;padding:28px;background:var(--c);color:var(--t)}
+.mode p{margin:0;font-size:17px;max-width:30em}
+.mode.big{grid-row:span 3;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px}
+.mode.big h3{font-size:clamp(56px,9vw,104px);line-height:.9;margin-bottom:18px}
+
+.hats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 12px;text-align:center;font-size:15px;font-weight:700}
+.hats img{display:block;width:min(100%,130px);margin:0 auto 6px;transition:transform .2s}.hats li:hover img{transform:translateY(-8px) rotate(-3deg)}
+
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 20px;margin:0 -20px}
+.shots figure{margin:0;flex:0 0 min(62%,236px);scroll-snap-align:center}
+.shots img{display:block;width:100%;border-radius:28px;border:6px solid var(--card)}
+.shots figcaption{font-size:15px;font-weight:700;text-align:center;margin-top:10px;line-height:1.35}
+
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:18px 48px;margin:0}
+.cost dt{font:400 21px/1.2 DDFBagel,ui-rounded,system-ui,sans-serif}.cost dd{margin:4px 0 0;color:var(--soft);font-size:17px}
+footer{padding:32px 0 48px;font-size:15px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:4px}.pond{width:min(84%,360px);border-width:20px}
+  .trybox{grid-template-columns:1fr;gap:36px}.try{border-radius:36px}
+  .modes,.cost{grid-template-columns:1fr}.mode.big{min-height:240px}
+  .hats{display:flex;overflow-x:auto;margin:0 -20px;padding:4px 20px 12px;gap:8px}.hats li{flex:0 0 118px}
+}
+@media (max-width:460px){.try .wrap{padding:0 14px}section{padding:52px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a href="../">← MB Apps Co.</a><a href="privacy-policy.html">Privacy policy</a></div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1 class="logo" aria-label="Duck Duck Fly"><svg viewBox="0 0 340 156" aria-hidden="true"><g font-family="DDFBagel,ui-rounded,sans-serif" text-anchor="middle" stroke="#fff" stroke-width="13" stroke-linejoin="round" paint-order="stroke"><g fill="#ffc531"><path d="M118 118C96 122 66 112 58 88c12 6 20 5 26 2-10-5-15-13-15-22 14 9 32 11 47 20z"/><path d="M222 118c22 4 52-6 60-30-12 6-20 5-26 2 10-5 15-13 15-22-14 9-32 11-47 20z"/></g><text x="90" y="62" font-size="66" fill="#ff6a4d" transform="rotate(-4 90 50)">Duck</text><text x="250" y="62" font-size="66" fill="#f79a10" transform="rotate(4 250 50)">Duck</text><text x="170" y="138" font-size="84" fill="#7853ec">Fly</text></g></svg></h1>
+    <p class="lead">Every duckling walks where its beak points. Get four or more walking in a circle and they get so excited they take off.</p>
+    <div class="row"><a class="btn" href="#try">Play it here</a><span class="soon">Coming soon to Google Play</span></div>
+  </div>
+  <div class="pond" aria-hidden="true"><div class="ring"><img class="d0" src="../assets/duck-duck-fly/duck-0.webp" alt="" width="180" height="180"><img class="d1" src="../assets/duck-duck-fly/duck-1.webp" alt="" width="180" height="180"><img class="d2" src="../assets/duck-duck-fly/duck-2.webp" alt="" width="180" height="180"><img class="d3" src="../assets/duck-duck-fly/duck-3.webp" alt="" width="180" height="180"></div></div>
+</div>
+
+<section id="try" class="try"><div class="wrap trybox">
+  <div>
+    <h2>Try eight levels</h2>
+    <p class="sub">This is the real game, in your browser. The first few levels teach you everything.</p>
+    <ol class="rules">
+      <li><img src="../assets/duck-duck-fly/duck-1.webp" alt="" width="180" height="180"><div><b>Follow the beaks</b><span>Drag a duckling onto the pond. It walks the way it faces.</span></div></li>
+      <li><img src="../assets/duck-duck-fly/duck-0.webp" alt="" width="180" height="180"><div><b>Four in a circle fly</b><span>Anyone following the circle goes too, so add the followers first.</span></div></li>
+      <li><img src="../assets/duck-duck-fly/sad.webp" alt="" width="180" height="180"><div><b>Leave no one behind</b><span>Close the circle too soon and somebody stays on the pond, in tears.</span></div></li>
+    </ol>
+  </div>
+  <div class="phone" id="phone"><div class="cover"><img src="../assets/duck-duck-fly/mascot.webp" alt="A happy duckling flapping its wings" width="420" height="460"><button class="btn" id="go" type="button">Start playing</button></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>One rule, a lot to do with it</h2>
+  <p class="sub">The trouble starts when you want just one more follower.</p>
+  <div class="modes">
+    <div class="mode big" style="--c:#7853ec;--t:#fff"><h3>300<br>levels</h3><p>Short puzzles that take a minute or two. Hard ones are followed by easier ones, and hints are there when you are stuck.</p></div>
+    <div class="mode" style="--c:#a9b0ff;--t:#1d1a55"><h3>Daily Challenge</h3><p>Forty ducklings, one go, and the same pond for everyone in the world.</p></div>
+    <div class="mode" style="--c:#ffc531;--t:#3d2b00"><h3>Endless Mode</h3><p>Four make a small flock. Nineteen make a glorious one. How long can you wait?</p></div>
+    <div class="mode" style="--c:#ff6a4d;--t:#350b00"><h3>Daily Goal</h3><p>Chase your own best day, and earn a free hint on the way.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ten hats to earn</h2>
+  <p class="sub">Presents arrive as your ducklings fly. There are five ponds to unlock as well.</p>
+  <ul class="hats"><li><img src="../assets/duck-duck-fly/hat-1.webp" alt="Duckling wearing: Daisy" width="260" height="401" loading="lazy"><span>Daisy</span></li><li><img src="../assets/duck-duck-fly/hat-2.webp" alt="Duckling wearing: Red bow" width="260" height="401" loading="lazy"><span>Red bow</span></li><li><img src="../assets/duck-duck-fly/hat-3.webp" alt="Duckling wearing: Lucky leaf" width="260" height="401" loading="lazy"><span>Lucky leaf</span></li><li><img src="../assets/duck-duck-fly/hat-4.webp" alt="Duckling wearing: Party hat" width="260" height="401" loading="lazy"><span>Party hat</span></li><li><img src="../assets/duck-duck-fly/hat-5.webp" alt="Duckling wearing: Straw hat" width="260" height="401" loading="lazy"><span>Straw hat</span></li><li><img src="../assets/duck-duck-fly/hat-6.webp" alt="Duckling wearing: Strawberry" width="260" height="401" loading="lazy"><span>Strawberry</span></li><li><img src="../assets/duck-duck-fly/hat-7.webp" alt="Duckling wearing: Bobble hat" width="260" height="401" loading="lazy"><span>Bobble hat</span></li><li><img src="../assets/duck-duck-fly/hat-8.webp" alt="Duckling wearing: Star" width="260" height="401" loading="lazy"><span>Star</span></li><li><img src="../assets/duck-duck-fly/hat-9.webp" alt="Duckling wearing: Crown" width="260" height="401" loading="lazy"><span>Crown</span></li><li><img src="../assets/duck-duck-fly/hat-10.webp" alt="Duckling wearing: Wizard hat" width="260" height="401" loading="lazy"><span>Wizard hat</span></li></ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>On your phone</h2>
+  <p class="sub">Swipe along for a look around.</p>
+  <div class="shots" tabindex="0" role="region" aria-label="Screenshots"><figure><img src="../assets/duck-duck-fly/screen-1.webp" alt="Nineteen take off at once" width="540" height="1080" loading="lazy"><figcaption>Nineteen take off at once</figcaption></figure><figure><img src="../assets/duck-duck-fly/screen-2.webp" alt="A level: who goes where?" width="540" height="1080" loading="lazy"><figcaption>A level: who goes where?</figcaption></figure><figure><img src="../assets/duck-duck-fly/screen-3.webp" alt="Endless Mode keeps filling up" width="540" height="1080" loading="lazy"><figcaption>Endless Mode keeps filling up</figcaption></figure><figure><img src="../assets/duck-duck-fly/screen-4.webp" alt="Hats and ponds to collect" width="540" height="1080" loading="lazy"><figcaption>Hats and ponds to collect</figcaption></figure><figure><img src="../assets/duck-duck-fly/screen-5.webp" alt="Left behind, and very sad about it" width="540" height="1080" loading="lazy"><figcaption>Left behind, and very sad about it</figcaption></figure></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What it costs</h2>
+  <dl class="cost">
+    <div><dt>Free, with ads</dt><dd>A small banner under the pond, and a short ad between some rounds. Videos for extra hints or hearts are always your choice.</dd></div>
+    <div><dt>One purchase removes them</dt><dd>Remove ads is a single payment. The banner and the ads between rounds go away for good.</dd></div>
+    <div><dt>No account needed</dt><dd>World leaderboards use Google Play Games, only if you want them.</dd></div>
+    <div><dt>Plays offline</dt><dd>Levels, Endless Mode and the Daily Challenge work without a connection.</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 MB Apps Co.</span><span><a href="privacy-policy.html">Privacy policy</a> · <a href="mailto:mbapps.co@gmail.com">mbapps.co@gmail.com</a></span></div></footer>
+<script>
+document.getElementById('go').onclick = () => {
+  const f = document.createElement('iframe');
+  f.src = 'demo.html'; f.title = 'Duck Duck Fly, playable demo'; f.allow = 'autoplay';
+  document.getElementById('phone').replaceChildren(f);
+  f.onload = () => f.contentWindow.focus();
+};
+</script>
+</body>
+</html>
