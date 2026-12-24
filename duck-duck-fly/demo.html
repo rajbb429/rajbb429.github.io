@@ -48,11 +48,11 @@ h1,h2,.big{font-family:"Bagel Fat One",Figtree,sans-serif;font-weight:400;margin
 #stage{flex:1;position:relative;min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:16px}
 #hero canvas{touch-action:auto}
-#bar{display:flex;justify-content:center;gap:26px;padding-top:4px}#bar button{position:relative;width:88px;padding:0;background:none;font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}#bar svg{box-sizing:border-box;width:58px;height:58px;padding:14px;border-radius:50%;background:var(--card);box-shadow:0 3px 0 #0f3f491c}
-#bar em{position:absolute;left:50%;margin-left:13px;top:-5px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#d92843;color:#fff;font:700 14px/24px Figtree,sans-serif;font-variant-numeric:tabular-nums}#bar em.vid{background:#1f8a3b}#bar em:empty{display:none}
+#bar{display:flex;justify-content:center;gap:10px;padding-top:4px}#bar button{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border-radius:22px;font-size:15px;white-space:nowrap}#bar svg{width:20px;height:20px;flex:none}
+#bar em{position:absolute;right:-5px;top:-7px;min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:#d92843;color:#fff;font:700 13px/21px Figtree,sans-serif;text-align:center;font-variant-numeric:tabular-nums}#bar em.vid{background:#1f8a3b}#bar em:empty{display:none}
 #fakead{position:fixed;left:0;right:0;bottom:0;height:56px;display:grid;place-items:center;background:#e4e7ea;color:#3c4650;font-size:14px;z-index:1}
-.nudge{animation:nudge .7s ease-in-out infinite alternate}.nudge svg{outline:4px solid var(--sun)}@keyframes nudge{to{transform:scale(1.02);outline-offset:3px}}
-#turn[aria-pressed=true] svg{background:var(--sun);color:#332400}
+.nudge{animation:nudge .7s ease-in-out infinite alternate;outline:3px solid var(--sun)}@keyframes nudge{to{transform:scale(1.02);outline-offset:3px}}
+#turn[aria-pressed=true]{background:var(--sun);color:#332400}
 dialog{border:0;border-radius:28px;background:#fff;color:#0f3f49;width:min(440px,calc(100vw - 24px));max-height:calc(88dvh - var(--ban));padding:24px 22px 22px;overflow:auto;margin:auto auto calc(max(var(--safe-area-inset-bottom,env(safe-area-inset-bottom)),12px) + var(--ban));text-align:center}
 dialog[open]{animation:up .32s cubic-bezier(.2,1.3,.5,1)}@keyframes up{from{transform:translateY(60%);opacity:0}}
 dialog::backdrop{background:#06283055}
@@ -80,7 +80,7 @@ dialog.levels p{margin:0 0 10px;font-weight:700}dialog.levels .row{flex-directio
 .heat{background:#0f3f490d;border-radius:20px;padding:12px 16px;margin-bottom:12px;text-align:left}.heat .rt b{font-size:24px}
 #grid.week{display:block;margin-bottom:18px}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-bottom:16px;align-items:end}.days div{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.35}.days i{display:block;border-radius:8px;background:#79d0cd;margin:3px 0}.days .on i{background:#ffc531}
 .rules{display:grid;grid-template-columns:1fr auto;gap:8px 12px;text-align:left;background:#0f3f490d;border-radius:18px;padding:12px 16px;margin:0}.rules dd{margin:0;font-weight:700}
-@media(max-height:739px){#rules{display:none}#home{gap:8px}#home h1 svg{max-height:17dvh}#play{min-height:58px}#daily{min-height:52px}#endless{min-height:46px}}@media(max-height:640px){#say{height:24px;line-height:18px;font-size:15px}#chips{margin-top:4px}}
+@media(max-height:859px){#say{height:40px;line-height:20px;margin-top:2px}#chips{margin-top:6px}}@media(max-height:739px){#home{gap:8px}#home h1 svg{max-height:17dvh}#play{min-height:58px}#daily{min-height:52px}#endless{min-height:46px}}@media(max-height:640px){#say{height:24px;line-height:18px;font-size:15px}#chips{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){dialog[open],.reveal,.nudge{animation:none}*{transition:none!important}}
 #back{visibility:hidden}</style></head><body>
 <div class="screen" id="home">
@@ -138,7 +138,7 @@ const streak=()=>S.last===day()||S.last===day(-1)?S.streak:0;
 /* ---- ads and rankings: live in the Android app, stand-ins on the web ---- */
 const Cap=window.Capacitor,native=!!Cap?.isNativePlatform?.(),IDS=window.KL_IDS||{},Ad=Cap?.Plugins?.AdMob,PG=Cap?.Plugins?.PlayGames;
 /* leave space for the banner, plus a gap so nobody taps it by accident */
-const room=h=>{document.documentElement.style.setProperty('--ban',(h>0?h+16:0)+'px');size()};
+const room=h=>{document.documentElement.style.setProperty('--ban',(h>0?h+8:0)+'px');size()};
 const Ads={ok:false,full:false,gift:false,at:Date.now(),rounds:0,privacy:false,
  async init(){if(!native||!Ad||!IDS.interstitial)return;try{
   let c=await Ad.requestConsentInfo();if(c.isConsentFormAvailable&&c.status==='REQUIRED')c=await Ad.showConsentForm();
@@ -391,9 +391,14 @@ const cv=$('c'),hv=$('hc');let x=cv.getContext('2d');const gx=x,hx=hv.getContext
 const L=()=>PONDS[skin];let skin=0;
 function look(){skin=S.look;PONDS.forEach(p=>p[7]=has(S.hat)?S.hat:'');const l=L();for(const[k,v]of[['--bg',l[2]],['--pond',l[3]],['--cell',l[4]],['--ink',l[5]],['--card',l[6]]])document.documentElement.style.setProperty(k,v);Cap?.Plugins?.SystemBars?.setStyle({style:skin===5?'DARK':'LIGHT'}).catch(()=>{});draw()}
 const fitc=(c,g)=>{const q=c.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,3);c.width=q.width*d;c.height=q.height*d;g.setTransform(d,0,0,d,0,0);return[q.width,q.height]};
-function size(){if($('game').hidden)return;[W,H]=fitc(cv,gx);draw()}
+function size(){if($('game').hidden)return;const e=$('rules'),g=$('stage'),w=g.clientWidth-16,had=!e.hidden;
+ /* judged on the smallest pond, which needs the most height, so it does not come and go between levels */
+ e.hidden=!(mode==='puzzle'&&lvl<4)&&g.clientHeight+(had?e.offsetHeight+9:0)<w/4*(4+1.12)+16+64;
+ [W,H]=fitc(cv,gx);draw()}
 function sizeH(){if($('home').hidden)return;[HW,HH]=fitc(hv,hx);cancelAnimationFrame(hraf);hero()}
-function fit(){cell=Math.min((W-16)/n,(H-16)/(n+1.5));ox=(W-cell*n)/2;const rest=H-cell*n;oy=Math.max(8,(rest-cell*1.45)/3);hs=Math.min(cell*1.12,W/Math.max(3,Math.min(hand.length,5))-15,hand.length>5?cell*.66:1e9);hy=oy+cell*n+(H-oy-cell*n)/2+4}
+/* the row (or two) of ducklings under the pond, measured in pads. Fixed for the whole level so the pond never jumps */
+const tray=()=>(mode==='puzzle'?LEVELS[lvl][2].length:3)>5?1.45:1.12;
+function fit(){cell=Math.min((W-16)/n,(H-16)/(n+tray()));ox=(W-cell*n)/2;const rest=H-cell*n;oy=Math.max(8,(rest-cell*1.45)/3);hs=Math.min(cell*1.12,(H-oy-cell*n-12)/(hand.length>5?2.08:1),W/Math.max(3,Math.min(hand.length,5))-15,hand.length>5?cell*.66:1e9);hy=oy+cell*n+(H-oy-cell*n)/2+3}
 const hpos=(i,k=hand.length)=>{if(hand.length>5){const p=Math.ceil(k/2),row=i<p?0:1,c=row?k-p:p;return[W/2+((row?i-p:i)-(c-1)/2)*(hs+8),hy+(row?.54:-.54)*hs]}return[W/2+(i-(k-1)/2)*(hs+14),hy]};
 const mid=c=>[ox+(c%n+.5)*cell,oy+((c/n|0)+.5)*cell];
 function box(px,py,w,h,q){x.beginPath();x.roundRect(px,py,w,h,q)}
@@ -505,10 +510,12 @@ function topper(h,v){x.save();x.translate(0,-h*1.55);const el=(a,c,p,q,t=0)=>{x.
  x.restore()}
 const myHat=()=>has(S.hat)?S.hat:'';
 function portrait(){const c=document.createElement('canvas'),was=x;c.width=c.height=138;x=c.getContext('2d',{willReadFrequently:true});x.fillStyle=L()[4];x.fillRect(0,0,138,138);chick(69,myHat()?122:112,myHat()?43:50,{hat:myHat()});x=was;return c.toDataURL()}
-let hraf=0,poke=-1e9;function hero(){if($('home').hidden)return;x=hx;const now=performance.now(),t=still?1:now/1000,h=Math.min(HH/(myHat()&&!['flower','bow','star'].includes(myHat())?4.300:3.650),HW*.19),q=Math.min(1,(now-poke)/1100),joy=q<1,hop=joy&&!still?Math.abs(Math.sin(q*9.42))*(1-q*.6):0,cx=HW/2,cy=HH-h*1.750;x.clearRect(0,0,HW,HH);
- x.fillStyle=L()[3];blob(cx,cy+h*1.370,Math.min(HW*.4,h*1.900),h*.360);x.fillStyle=L()[4];blob(cx,cy+h*1.370,Math.min(HW*.33,h*1.500),h*.250);
- chick(cx,cy-hop*h*.550,h,{hat:myHat(),joy,shut:!joy&&t%4.200<.130,see:joy?0:Math.max(-1,Math.min(1,Math.sin(t*.700)*2.500)),tilt:joy?Math.sin(q*18)*.050:Math.sin(t*1.300)*.025,sq:joy?0:Math.sin(t*2.600)*.012,flap:joy&&!still?.9+Math.sin(now*.040)*.7:Math.max(0,Math.sin(t*.900)-.9)*4});
- if(joy&&!still){x.fillStyle='#ff4f6d';for(let i=0;i<6;i++){x.globalAlpha=Math.max(0,1-q*1.100);heart(cx+(i-2.500)*h*.550+Math.sin(q*6+i)*h*.100,cy-h*(1.200+q*1.300+(i%3)*.300),h*.200*(1+(i%2)*.500))}x.globalAlpha=1}
+/* four ducklings walking in a circle on their pond. Tap them and they flap, with hearts */
+let hraf=0,poke=-1e9;function hero(){if($('home').hidden)return;x=hx;const now=performance.now(),t=still?0:now/1000,s=Math.min(HH*.42,HW*.285,190),R=s*.54,cx=HW/2,cy=HH/2,q=Math.min(1,(now-poke)/1100),joy=q<1;x.clearRect(0,0,HW,HH);
+ x.fillStyle=L()[3];blob(cx,cy,s*1.24,s*1.18);x.fillStyle=L()[4];blob(cx,cy+s*.03,s*1.08,s*1.02);
+ const u=(t*.55)%1;for(let i=0;i<4;i++){const p=(i+u)%4,e=p|0,f=p-e,z=[[-1,-1,1],[1,-1,2],[1,1,3],[-1,1,0]],A=z[e],B=z[(e+1)%4],k=f<.7?f/.7:1,turn=f<.7?0:(f-.7)/.3,hop=joy&&!still?Math.abs(Math.sin(q*9.42))*(1-q*.6):0;
+  duck(cx+(A[0]+(B[0]-A[0])*k)*R,cy+(A[1]+(B[1]-A[1])*k)*R*.92,s*.86,A[2],{rot:turn*1.5708+Math.sin(t*12+i)*.06,flap:joy&&!still?Math.sin(now*.045+i)*.7:Math.sin(t*12+i)*.18,happy:joy,sc:1+hop*.13})}
+ if(joy&&!still){x.fillStyle='#ff4f6d';for(let i=0;i<6;i++){x.globalAlpha=Math.max(0,1-q*1.1);heart(cx+(i-2.5)*s*.36+Math.sin(q*6+i)*s*.06,cy-s*(q*1.1+(i%3)*.2-.2),s*.13*(1+(i%2)*.5))}x.globalAlpha=1}
  if(!still&&!document.hidden)hraf=requestAnimationFrame(hero)}
 $('hc').onclick=()=>{wake();poke=performance.now();quack(620,0,.25,.12,1);quack(780,.16,.22,.14,1);buzz(10);if(still){cancelAnimationFrame(hraf);hero();setTimeout(()=>{poke=-1e9;hero()},1100)}};
 
