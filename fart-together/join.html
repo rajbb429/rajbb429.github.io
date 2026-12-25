@@ -21,18 +21,25 @@
 <body>
 <div class="card">
   <h1>🦛💨 You're invited!</h1>
-  <p>Join my room in <b>Fart, Race, Laugh Together</b></p>
+  <p>Join my <span id="what">room</span> in <b>Fart, Race, Laugh Together</b></p>
   <div class="code" id="code">····</div>
   <a class="btn play" id="open" href="#">OPEN IN THE GAME</a>
   <a class="btn store" href="https://play.google.com/store/apps/details?id=com.fartogether.game">GET THE GAME</a>
-  <p>No luck opening it? Open Fart, Race, Laugh Together, tap <b>JOIN</b> and type the code.</p>
+  <p>No luck opening it? Open Fart, Race, Laugh Together, <span id="how">tap <b>JOIN</b></span> and type the code.</p>
 </div>
 <script>
   var c = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  // p=1: a party rather than a river room.
+  var party = new URLSearchParams(location.search).get("p") === "1";
+  if (party) {
+    document.title = "Join my Fart, Race, Laugh Together party";
+    document.getElementById("what").textContent = "party";
+    document.getElementById("how").innerHTML = "tap <b>PARTY</b>, then <b>JOIN</b>";
+  }
   if (c) document.getElementById("code").textContent = c;
   var store = "https://play.google.com/store/apps/details?id=com.fartogether.game";
   // Android: open the game straight into the room, or the Play Store if it isn't installed.
-  var link = "intent://join/" + c + "#Intent;scheme=farttogether;package=com.fartogether.game;S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+  var link = "intent://" + (party ? "party" : "join") + "/" + c + "#Intent;scheme=farttogether;package=com.fartogether.game;S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
   var open = document.getElementById("open");
   open.href = /Android/i.test(navigator.userAgent) ? link : store;
   if (c && /Android/i.test(navigator.userAgent)) setTimeout(function () { location.href = link; }, 300);
